@@ -859,13 +859,19 @@
 
   // --- Ambient Botanical Leaf Drift Canvas ---
   function initBotanicalPetals() {
-    const canvas = document.getElementById('botanicalDriftCanvas');
-    if (!canvas) return;
-
     // Respect user motion preferences
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      canvas.style.display = 'none';
+      const existing = document.getElementById('botanicalDriftCanvas');
+      if (existing) existing.style.display = 'none';
       return;
+    }
+
+    let canvas = document.getElementById('botanicalDriftCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'botanicalDriftCanvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.prepend(canvas);
     }
 
     const ctx = canvas.getContext('2d');
@@ -873,14 +879,17 @@
 
     let width = 0;
     let height = 0;
+    let dpr = 1;
     let animationFrameId = null;
     let isTabVisible = true;
 
     function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     resize();
@@ -902,15 +911,17 @@
       return {
         x: Math.random() * width,
         y: initialY ? Math.random() * height : -20 - Math.random() * 50,
-        size: 7 + Math.random() * 8, // 7 to 15px
-        speedY: 0.35 + Math.random() * 0.45, // gentle slow fall
-        speedX: (Math.random() - 0.5) * 0.3,
+        size: 6.5 + Math.random() * 7.5,
+        speedY: 0.28 + Math.random() * 0.36,
+        speedX: (Math.random() - 0.5) * 0.22,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.015 + Math.random() * 0.02,
-        swayAmplitude: 0.8 + Math.random() * 1.2,
+        swaySpeed: 0.012 + Math.random() * 0.016,
+        swayAmplitude: 0.45 + Math.random() * 0.75,
+        tumblePhase: Math.random() * Math.PI * 2,
+        tumbleSpeed: 0.015 + Math.random() * 0.02,
         rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.02,
-        opacity: 0.28 + Math.random() * 0.35,
+        rotSpeed: (Math.random() - 0.5) * 0.014,
+        opacity: 0.24 + Math.random() * 0.28,
         color: color
       };
     }
@@ -923,6 +934,9 @@
       ctx.save();
       ctx.translate(leaf.x, leaf.y);
       ctx.rotate(leaf.rotation);
+      // Subtle 3D tumbling foreshortening as the leaf turns in air
+      const tilt = 0.58 + 0.42 * Math.cos(leaf.tumblePhase);
+      ctx.scale(tilt, 1);
 
       // Draw graceful organic leaf shape with curved bezier
       ctx.beginPath();
@@ -937,7 +951,7 @@
       ctx.beginPath();
       ctx.moveTo(0, -s * 0.85);
       ctx.lineTo(0, s * 0.85);
-      ctx.strokeStyle = `rgba(${leaf.color.r - 20}, ${leaf.color.g - 20}, ${leaf.color.b - 20}, ${leaf.opacity * 0.7})`;
+      ctx.strokeStyle = `rgba(${leaf.color.r - 20}, ${leaf.color.g - 20}, ${leaf.color.b - 20}, ${leaf.opacity * 0.65})`;
       ctx.lineWidth = 0.75;
       ctx.stroke();
 
@@ -952,6 +966,7 @@
       for (let i = 0; i < leaves.length; i++) {
         const leaf = leaves[i];
         leaf.swayPhase += leaf.swaySpeed;
+        leaf.tumblePhase += leaf.tumbleSpeed;
         leaf.x += Math.sin(leaf.swayPhase) * leaf.swayAmplitude + leaf.speedX;
         leaf.y += leaf.speedY;
         leaf.rotation += leaf.rotSpeed;
@@ -995,6 +1010,10 @@
     const progressLine = document.getElementById('scrollProgressLine');
     const header = document.querySelector('.site-header');
     const leaves = document.querySelectorAll('.falling-leaf');
+    const heroWindow = document.querySelector('.hero-window-wrapper');
+    const heroShelf = document.querySelector('.hero-shelf-wrapper');
+    const heroFurniture = document.querySelector('.hero-furniture-stage');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 1. Intersection Observer for Scroll Reveals
     if ('IntersectionObserver' in window) {
@@ -1039,12 +1058,23 @@
         header.classList.toggle('is-scrolled', scrollTop > 20);
       }
 
-      // Subtle botanical leaf parallax in hero
-      if (leaves.length && scrollTop < window.innerHeight) {
-        leaves.forEach((leaf, i) => {
-          const speed = (i + 1) * 0.14;
-          leaf.style.transform = `translateY(${scrollTop * speed}px) rotate(${scrollTop * 0.04}deg)`;
-        });
+      // Subtle botanical leaf & living-room depth parallax in hero
+      if (!prefersReducedMotion && scrollTop < window.innerHeight * 1.1) {
+        if (leaves.length) {
+          leaves.forEach((leaf, i) => {
+            const speed = (i + 1) * 0.14;
+            leaf.style.transform = `translate3d(0, ${scrollTop * speed}px, 0) rotate(${scrollTop * 0.04}deg)`;
+          });
+        }
+        if (heroWindow) {
+          heroWindow.style.transform = `translate3d(0, ${scrollTop * 0.055}px, 0)`;
+        }
+        if (heroShelf) {
+          heroShelf.style.transform = `translate3d(0, ${scrollTop * 0.045}px, 0)`;
+        }
+        if (heroFurniture) {
+          heroFurniture.style.transform = `translate3d(0, ${scrollTop * -0.025}px, 0)`;
+        }
       }
 
       ticking = false;
