@@ -71,27 +71,40 @@
          ========================================================================== -->
     <section class="home-hero-cozy" aria-labelledby="hero-title">
       <!-- Overhead Fairy Lights Garland (Consistent Signature Element) -->
-      <svg class="fairy-lights-garland" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="fairy-lights-garland hero-fairy-garland" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <defs>
-          <radialGradient id="heroBulbGlow" cx="50%" cy="40%" r="50%">
-            <stop offset="0%" stop-color="#FFFDF0" />
-            <stop offset="35%" stop-color="#FFE180" />
-            <stop offset="70%" stop-color="#D6AD54" />
-            <stop offset="100%" stop-color="#B97950" stop-opacity="0" />
+          <radialGradient id="heroBulbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF2" stop-opacity="0.95" />
+            <stop offset="28%" stop-color="#FFE384" stop-opacity="0.65" />
+            <stop offset="65%" stop-color="#D6AD54" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#D6AD54" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="bulbBodyGrad" cx="45%" cy="38%" r="55%">
+            <stop offset="0%" stop-color="#FFFDF5" />
+            <stop offset="45%" stop-color="#FFE58F" />
+            <stop offset="100%" stop-color="#E5AE3A" />
           </radialGradient>
         </defs>
-        <path class="fairy-light-wire" d="M0,14 Q120,44 240,18 Q360,46 480,18 Q600,44 720,18 Q840,46 960,18 Q1080,44 1200,18 Q1320,46 1440,14" />
-        <g class="fairy-bulb" transform="translate(120, 42)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(240, 18)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(360, 44)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(480, 18)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(600, 42)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(720, 18)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(840, 44)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(960, 18)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(1080, 42)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(1200, 18)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
-        <g class="fairy-bulb" transform="translate(1320, 44)"><rect class="fairy-cap" x="-3" y="-3" width="6" height="5" rx="1.5"/><circle class="fairy-bulb-glass" cx="0" cy="7" r="6.5"/></g>
+        <!-- Graceful draped wire -->
+        <path class="fairy-light-wire" d="M-20,6 Q110,48 240,14 Q370,50 500,14 Q620,46 720,16 Q820,46 940,14 Q1070,50 1200,14 Q1330,48 1460,6" />
+        <!-- Glowing Fairy Bulbs with Ambient Halos -->
+        <g class="fairy-bulb" transform="translate(55, 25)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.72"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(135, 31)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="22" fill="url(#heroBulbGlow)" opacity="0.78"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(215, 19)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="19" fill="url(#heroBulbGlow)" opacity="0.68"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(305, 27)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="21" fill="url(#heroBulbGlow)" opacity="0.75"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(385, 32)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="22" fill="url(#heroBulbGlow)" opacity="0.8"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(475, 19)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="19" fill="url(#heroBulbGlow)" opacity="0.68"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(565, 26)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="21" fill="url(#heroBulbGlow)" opacity="0.74"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(645, 29)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.72"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(720, 16)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.74"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(795, 29)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="21" fill="url(#heroBulbGlow)" opacity="0.76"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(875, 26)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.72"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(965, 19)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="19" fill="url(#heroBulbGlow)" opacity="0.68"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(1055, 32)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="22" fill="url(#heroBulbGlow)" opacity="0.8"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(1135, 27)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.74"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(1225, 19)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="19" fill="url(#heroBulbGlow)" opacity="0.7"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(1305, 31)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="22" fill="url(#heroBulbGlow)" opacity="0.78"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
+        <g class="fairy-bulb" transform="translate(1385, 25)"><g class="fairy-bulb-sway"><circle cx="0" cy="11" r="20" fill="url(#heroBulbGlow)" opacity="0.72"/><rect class="fairy-cap" x="-2.8" y="-1" width="5.6" height="5" rx="1.5"/><path class="fairy-bulb-glass" d="M-3,4 C-5.5,8 -5.5,14 0,16 C5.5,14 5.5,8 3,4 Z" fill="url(#bulbBodyGrad)"/><circle cx="0" cy="10" r="2" fill="#FFFDF7" opacity="0.95"/></g></g>
       </svg>
 
       <!-- Corner Botanical Vines (Top-left & Top-right) -->
@@ -312,131 +325,260 @@
 </div>
         </div>
 
-        <!-- Room Lower Panorama: Two Armchairs, Coffee Table, Teacup, Books, Woven Jute Rug & Floor Cushions -->
+        <!-- Room Lower Panorama: Two 3/4-View Wooden Armchairs, Coffee Table, Teacup, Books, Woven Jute Rug & Plush Floor Cushions -->
         <div class="hero-lounge-stage" aria-hidden="true">
-  <!-- Circular Woven Jute Rug -->
+  <!-- Circular Woven Jute Rug (Centered beneath coffee table & inner chair legs) -->
   <div class="jute-rug-container">
-    <svg class="jute-rug-svg" viewBox="0 0 680 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="340" cy="90" rx="330" ry="85" fill="#F1E5D2"/>
-      <ellipse cx="340" cy="90" rx="320" ry="80" stroke="#DECCAE" stroke-width="3" stroke-dasharray="6,4"/>
-      <ellipse cx="340" cy="90" rx="280" ry="70" stroke="#D2BC98" stroke-width="2.5" stroke-dasharray="5,4"/>
-      <ellipse cx="340" cy="90" rx="240" ry="60" stroke="#DECCAE" stroke-width="2"/>
-      <ellipse cx="340" cy="90" rx="190" ry="48" stroke="#D2BC98" stroke-width="2" stroke-dasharray="4,4"/>
-      <ellipse cx="340" cy="90" rx="130" ry="34" stroke="#DECCAE" stroke-width="2"/>
+    <svg class="jute-rug-svg" viewBox="0 0 520 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="juteRugGrad" cx="50%" cy="48%" r="52%">
+          <stop offset="0%" stop-color="#F5EAD6"/>
+          <stop offset="68%" stop-color="#EAD8BA"/>
+          <stop offset="100%" stop-color="#D9C09A"/>
+        </radialGradient>
+      </defs>
+      <!-- Soft Floor Shadow -->
+      <ellipse cx="260" cy="60" rx="242" ry="44" fill="#38271F" opacity="0.08"/>
+      <!-- Woven Rug Base -->
+      <ellipse cx="260" cy="54" rx="236" ry="42" fill="url(#juteRugGrad)"/>
+      <!-- Braided Outer Rim & Concentric Weave -->
+      <ellipse cx="260" cy="54" rx="234" ry="41" stroke="#CBB088" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <ellipse cx="260" cy="54" rx="216" ry="37" stroke="#D5BC96" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <ellipse cx="260" cy="54" rx="184" ry="31" stroke="#DEC9A8" stroke-width="1.5"/>
+      <ellipse cx="260" cy="54" rx="142" ry="24" stroke="#D2B993" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <ellipse cx="260" cy="54" rx="94" ry="16" stroke="#DEC9A8" stroke-width="1.3"/>
     </svg>
   </div>
 
   <div class="lounge-furniture-flex">
-    <!-- Left Wooden Armchair (Sage/Olive Cushion) + Floor Cushions -->
-    <div class="lounge-chair-wrap chair-left-wrap">
-      <svg class="lounge-armchair-svg" viewBox="0 0 170 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Chair Shadow -->
-        <ellipse cx="85" cy="155" rx="60" ry="10" fill="#38271F" opacity="0.12"/>
-        <!-- Wooden Tapered Legs -->
-        <line x1="42" y1="110" x2="30" y2="152" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="128" y1="110" x2="140" y2="152" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="55" y1="105" x2="48" y2="145" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <line x1="115" y1="105" x2="122" y2="145" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Curved Wooden Spindle Backrest -->
-        <path d="M35,100 C32,45 138,45 135,100" stroke="#BA8C5E" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <line x1="50" y1="92" x2="52" y2="58" stroke="#9E744A" stroke-width="3"/>
-        <line x1="68" y1="90" x2="70" y2="50" stroke="#9E744A" stroke-width="3"/>
-        <line x1="85" y1="88" x2="85" y2="48" stroke="#9E744A" stroke-width="3"/>
-        <line x1="102" y1="90" x2="100" y2="50" stroke="#9E744A" stroke-width="3"/>
-        <line x1="120" y1="92" x2="118" y2="58" stroke="#9E744A" stroke-width="3"/>
-        <!-- Olive / Sage Backrest Pillow -->
-        <rect x="52" y="62" width="66" height="42" rx="10" fill="#687449"/>
-        <rect x="55" y="65" width="60" height="36" rx="8" fill="#758353"/>
-        <!-- Wooden Curved Armrests -->
-        <path d="M28,90 Q50,82 60,95" stroke="#BA8C5E" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-        <path d="M142,90 Q120,82 110,95" stroke="#BA8C5E" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-        <!-- Thick Comfortable Seat Cushion -->
-        <rect x="36" y="98" width="98" height="22" rx="7" fill="#F8F2E8" stroke="#D9D8B9" stroke-width="2"/>
-        <!-- Wooden Seat Frame Base -->
-        <rect x="34" y="116" width="102" height="6" rx="2" fill="#9E744A"/>
+    <!-- Left Floor Cushions (Olive Zafu + Terracotta Linen Pillow) -->
+    <div class="zafu-cushion-cluster left-cushions">
+      <svg class="zafu-svg" viewBox="0 0 130 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadows -->
+        <ellipse cx="42" cy="54" rx="34" ry="7" fill="#38271F" opacity="0.12"/>
+        <ellipse cx="92" cy="55" rx="32" ry="6.5" fill="#38271F" opacity="0.11"/>
+        <!-- Olive Tufted Round Pouf -->
+        <path d="M10,42 C10,27 74,27 74,42 C74,54 10,54 10,42 Z" fill="#687449"/>
+        <ellipse cx="42" cy="37" rx="32" ry="12" fill="#7C8A58"/>
+        <path d="M18,37 Q42,42 66,37" stroke="#5B673E" stroke-width="1.2" opacity="0.55" fill="none"/>
+        <path d="M24,31 Q42,36 60,31" stroke="#8FA06B" stroke-width="1" opacity="0.45" fill="none"/>
+        <circle cx="42" cy="36" r="2.5" fill="#4E5934"/>
+        <!-- Terracotta Rectangular Floor Pillow -->
+        <path d="M62,45 Q64,34 92,35 Q120,36 122,47 Q118,56 92,55 Q64,55 62,45 Z" fill="#B97950"/>
+        <path d="M65,42 Q92,36 118,43 Q112,50 92,49 Q70,50 65,42 Z" fill="#CA8C64"/>
+        <path d="M74,44 Q92,41 110,44" stroke="#9E603B" stroke-width="1" opacity="0.45" fill="none"/>
       </svg>
-      <!-- Floor Cushions beside left chair -->
-      <div class="zafu-cushion-cluster left-cushions">
-        <div class="zafu-pillow pillow-moss"></div>
-        <div class="zafu-pillow pillow-terra"></div>
-      </div>
+    </div>
+
+    <!-- Left 3/4-View Wooden Spindle Armchair (Sage/Olive Pillow) -->
+    <div class="lounge-chair-wrap chair-left-wrap">
+      <svg class="lounge-armchair-svg" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodLightL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D7A97A"/>
+            <stop offset="55%" stop-color="#B98451"/>
+            <stop offset="100%" stop-color="#8C5B32"/>
+          </linearGradient>
+          <linearGradient id="woodDarkL" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9B6A3E"/>
+            <stop offset="100%" stop-color="#704623"/>
+          </linearGradient>
+          <linearGradient id="seatCushionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FCF8EF"/>
+            <stop offset="70%" stop-color="#F2E8D5"/>
+            <stop offset="100%" stop-color="#E2D3BA"/>
+          </linearGradient>
+          <linearGradient id="olivePillowGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#869562"/>
+            <stop offset="65%" stop-color="#687449"/>
+            <stop offset="100%" stop-color="#4F5A35"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ground Contact Shadow -->
+        <ellipse cx="120" cy="186" rx="78" ry="12" fill="#38271F" opacity="0.11"/>
+
+        <!-- Rear Wooden Tapered Legs (Recessed for 3/4 depth) -->
+        <path d="M62,132 L52,174" stroke="url(#woodDarkL)" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M162,130 L174,170" stroke="url(#woodDarkL)" stroke-width="6" stroke-linecap="round"/>
+        <!-- Side Stretcher Bar -->
+        <path d="M58,152 L116,162" stroke="#8C5B32" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- Curved Wooden Backrest Spindles (3/4 Arc) -->
+        <path d="M54,116 L50,62" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70,112 L68,50" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M88,108 L88,44" stroke="#A67447" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M107,108 L109,44" stroke="#A67447" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M126,110 L130,48" stroke="#A67447" stroke-width="4" stroke-linecap="round"/>
+        <path d="M144,114 L150,56" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M160,118 L166,68" stroke="#9B6A3E" stroke-width="3.8" stroke-linecap="round"/>
+
+        <!-- Sculpted Wraparound Top Backrest Rail & Outer Armrests -->
+        <path d="M40,104 C36,44 166,34 178,94" stroke="url(#woodLightL)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M42,101 C39,46 164,37 175,92" stroke="#E0B68A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Olive Throw Pillow (Angled softly in 3/4 seat) -->
+        <path d="M68,66 C88,58 122,60 134,72 C139,88 136,108 128,116 C106,120 78,118 64,112 C60,96 62,76 68,66 Z" fill="url(#olivePillowGrad)"/>
+        <path d="M74,72 C94,68 116,70 128,76" stroke="#99A875" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M72,96 Q98,104 126,100" stroke="#485638" stroke-width="1.5" fill="none" opacity="0.35"/>
+
+        <!-- Plush Contoured Cream Seat Cushion -->
+        <path d="M48,122 C52,110 156,106 184,118 C189,124 188,136 182,140 C148,148 76,148 48,138 C43,134 44,126 48,122 Z" fill="url(#seatCushionGrad)" stroke="#D9CCB4" stroke-width="1.6"/>
+        <!-- Seat Cushion Top Crease & Piping -->
+        <path d="M52,126 C86,133 146,132 180,124" stroke="#E2D4BC" stroke-width="1.5" fill="none"/>
+
+        <!-- Wooden Seat Frame Apron -->
+        <path d="M46,138 C78,148 150,148 184,138 L182,147 C148,156 78,156 48,146 Z" fill="url(#woodLightL)"/>
+
+        <!-- Near/Front Wooden Armrests & Posts -->
+        <!-- Left Armrest curving down to front-left leg -->
+        <path d="M38,104 C44,98 76,100 104,106" stroke="url(#woodLightL)" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+        <path d="M40,102 C48,97 74,99 100,104" stroke="#E2BA8F" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M42,106 L44,142" stroke="#A57245" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Right Armrest curving to front-right leg -->
+        <path d="M178,94 C186,96 190,104 184,116" stroke="url(#woodLightL)" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M180,108 L178,142" stroke="#A57245" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- Front Tapered Splayed Wooden Legs -->
+        <path d="M112,149 L104,188" stroke="url(#woodLightL)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M180,142 L192,182" stroke="url(#woodLightL)" stroke-width="7" stroke-linecap="round"/>
+      </svg>
     </div>
 
     <!-- Center Coffee Table with Tea, Books, Succulent -->
     <div class="coffee-table-wrap">
-      <svg class="coffee-table-svg" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Table Shadow -->
-        <ellipse cx="110" cy="138" rx="80" ry="12" fill="#38271F" opacity="0.12"/>
-        <!-- Flared Wooden Dowel Legs -->
-        <line x1="60" y1="98" x2="42" y2="136" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="160" y1="98" x2="178" y2="136" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="90" y1="98" x2="84" y2="134" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <line x1="130" y1="98" x2="136" y2="134" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Round Wooden Tabletop -->
-        <ellipse cx="110" cy="96" rx="88" ry="18" fill="#C49363"/>
-        <ellipse cx="110" cy="93" rx="88" ry="18" fill="#D8AA78"/>
-        <ellipse cx="110" cy="93" rx="84" ry="16" fill="#ECC394"/>
-        <ellipse cx="110" cy="93" rx="74" ry="13" stroke="#DFB282" stroke-width="1.5" fill="none"/>
-        
-        <!-- Table Items -->
-        <!-- Stack of Books (Center-Left) -->
-        <rect x="68" y="82" width="34" height="7" rx="1.5" fill="#485638"/>
-        <rect x="72" y="76" width="30" height="6" rx="1.5" fill="#B97950"/>
-        
-        <!-- Ceramic Teacup on Saucer with Animated Rising Steam (Center-Right) -->
-        <ellipse cx="125" cy="85" rx="12" ry="3.5" fill="#E8DEC9"/>
-        <path d="M117,76 Q117,84 125,84 Q133,84 133,76 Z" fill="#F8F2E8" stroke="#D9D8B9" stroke-width="1"/>
-        <ellipse cx="125" cy="76" rx="8" ry="2.5" fill="#935733"/>
-        <path d="M133,78 Q138,78 138,81 Q138,84 133,84" stroke="#D9D8B9" stroke-width="1" fill="none"/>
-        <!-- Animated Steam Paths -->
-        <path class="tea-steam-wisp steam-1" d="M123,73 Q121,65 124,58 T122,50" stroke="#B97950" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6"/>
-        <path class="tea-steam-wisp steam-2" d="M127,73 Q129,66 126,60 T128,52" stroke="#B97950" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+      <svg class="coffee-table-svg" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tableTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#EED0A7"/>
+            <stop offset="55%" stop-color="#DCAC79"/>
+            <stop offset="100%" stop-color="#C58F5B"/>
+          </linearGradient>
+        </defs>
+        <!-- Soft Floor Shadow -->
+        <ellipse cx="120" cy="144" rx="84" ry="12" fill="#38271F" opacity="0.12"/>
+        <!-- Back Splayed Legs -->
+        <line x1="94" y1="106" x2="86" y2="140" stroke="#8C5B32" stroke-width="5" stroke-linecap="round"/>
+        <line x1="146" y1="106" x2="154" y2="140" stroke="#8C5B32" stroke-width="5" stroke-linecap="round"/>
+        <!-- Front Splayed Tapered Wooden Legs -->
+        <line x1="66" y1="106" x2="46" y2="144" stroke="#B98451" stroke-width="6" stroke-linecap="round"/>
+        <line x1="174" y1="106" x2="194" y2="144" stroke="#B98451" stroke-width="6" stroke-linecap="round"/>
+        <!-- Beveled Round Oak Tabletop -->
+        <ellipse cx="120" cy="102" rx="94" ry="20" fill="#B57E4C"/>
+        <ellipse cx="120" cy="97" rx="94" ry="19" fill="url(#tableTopGrad)"/>
+        <ellipse cx="120" cy="97" rx="84" ry="15" stroke="#CFA06E" stroke-width="1.2" fill="none" opacity="0.65"/>
 
-        <!-- Miniature Planter with Trailing Succulent (Far Left on table) -->
-        <path d="M48,82 L58,82 L56,92 L50,92 Z" fill="#F1EBDD" stroke="#D9D8B9" stroke-width="1"/>
-        <ellipse cx="53" cy="82" rx="5" ry="1.5" fill="#663A1D"/>
-        <!-- Green Sprout & Tendril -->
-        <path d="M53,82 Q48,74 42,76" stroke="#485638" stroke-width="1.5" fill="none"/>
-        <circle cx="42" cy="76" r="2.5" fill="#687449"/>
-        <circle cx="47" cy="74" r="2" fill="#82905E"/>
-        <path d="M53,82 Q58,72 62,75" stroke="#485638" stroke-width="1.5" fill="none"/>
-        <circle cx="62" cy="75" r="2.5" fill="#687449"/>
+        <!-- Table Items -->
+        <!-- Stack of Hardcover Books (Center) -->
+        <ellipse cx="102" cy="95" rx="22" ry="4" fill="#38271F" opacity="0.12"/>
+        <rect x="82" y="86" width="38" height="8" rx="2" fill="#485638"/>
+        <rect x="84" y="88" width="34" height="3" fill="#687449" opacity="0.45"/>
+        <rect x="87" y="79" width="32" height="7" rx="2" fill="#B97950"/>
+        <rect x="89" y="81" width="28" height="2.5" fill="#DDA078" opacity="0.45"/>
+
+        <!-- Ceramic Teacup on Saucer with Rising Steam (Center-Right) -->
+        <ellipse cx="144" cy="91" rx="14" ry="4" fill="#E6DAC4"/>
+        <path d="M135,81 Q135,90 144,90 Q153,90 153,81 Z" fill="#FAF4E8" stroke="#D5C8B0" stroke-width="1.1"/>
+        <ellipse cx="144" cy="81" rx="9" ry="2.8" fill="#8C512D"/>
+        <path d="M153,83 Q158,83 158,86.5 Q158,90 153,89.5" stroke="#D5C8B0" stroke-width="1.3" fill="none"/>
+        <path class="tea-steam-wisp steam-1" d="M142,77 Q139,69 143,62 T141,53" stroke="#B97950" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.6"/>
+        <path class="tea-steam-wisp steam-2" d="M146,77 Q149,70 145,63 T147,55" stroke="#B97950" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+        <!-- Miniature Ceramic Planter with Trailing Plant (Left) -->
+        <ellipse cx="64" cy="95" rx="10" ry="3" fill="#38271F" opacity="0.1"/>
+        <path d="M56,82 L72,82 L69,95 L59,95 Z" fill="#F1EBDD" stroke="#D9D8B9" stroke-width="1.2"/>
+        <ellipse cx="64" cy="82" rx="8" ry="2.2" fill="#663A1D"/>
+        <path d="M64,82 Q56,72 48,75" stroke="#485638" stroke-width="1.6" fill="none"/>
+        <path d="M46,75 Q50,70 54,75 Q50,79 46,75 Z" fill="#687449"/>
+        <path d="M64,82 Q65,70 69,68" stroke="#485638" stroke-width="1.6" fill="none"/>
+        <path d="M66,68 Q71,64 74,70 Q69,73 66,68 Z" fill="#82905E"/>
+        <path d="M60,82 Q55,89 51,96" stroke="#687449" stroke-width="1.4" fill="none"/>
+        <circle cx="51" cy="96" r="2.4" fill="#687449"/>
       </svg>
     </div>
 
-    <!-- Right Wooden Armchair (Terracotta Cushion) + Floor Cushions -->
+    <!-- Right 3/4-View Wooden Spindle Armchair (Terracotta Pillow) -->
     <div class="lounge-chair-wrap chair-right-wrap">
-      <svg class="lounge-armchair-svg" viewBox="0 0 170 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Chair Shadow -->
-        <ellipse cx="85" cy="155" rx="60" ry="10" fill="#38271F" opacity="0.12"/>
-        <!-- Wooden Tapered Legs -->
-        <line x1="42" y1="110" x2="30" y2="152" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="128" y1="110" x2="140" y2="152" stroke="#9E744A" stroke-width="5" stroke-linecap="round"/>
-        <line x1="55" y1="105" x2="48" y2="145" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <line x1="115" y1="105" x2="122" y2="145" stroke="#7A5633" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Curved Wooden Spindle Backrest -->
-        <path d="M35,100 C32,45 138,45 135,100" stroke="#BA8C5E" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <line x1="50" y1="92" x2="52" y2="58" stroke="#9E744A" stroke-width="3"/>
-        <line x1="68" y1="90" x2="70" y2="50" stroke="#9E744A" stroke-width="3"/>
-        <line x1="85" y1="88" x2="85" y2="48" stroke="#9E744A" stroke-width="3"/>
-        <line x1="102" y1="90" x2="100" y2="50" stroke="#9E744A" stroke-width="3"/>
-        <line x1="120" y1="92" x2="118" y2="58" stroke="#9E744A" stroke-width="3"/>
-        <!-- Terracotta Backrest Pillow -->
-        <rect x="52" y="62" width="66" height="42" rx="10" fill="#B97950"/>
-        <rect x="55" y="65" width="60" height="36" rx="8" fill="#C88A62"/>
-        <!-- Wooden Curved Armrests -->
-        <path d="M28,90 Q50,82 60,95" stroke="#BA8C5E" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-        <path d="M142,90 Q120,82 110,95" stroke="#BA8C5E" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-        <!-- Thick Comfortable Seat Cushion -->
-        <rect x="36" y="98" width="98" height="22" rx="7" fill="#F8F2E8" stroke="#D9D8B9" stroke-width="2"/>
-        <!-- Wooden Seat Frame Base -->
-        <rect x="34" y="116" width="102" height="6" rx="2" fill="#9E744A"/>
+      <svg class="lounge-armchair-svg" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodLightR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D7A97A"/>
+            <stop offset="55%" stop-color="#B98451"/>
+            <stop offset="100%" stop-color="#8C5B32"/>
+          </linearGradient>
+          <linearGradient id="woodDarkR" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9B6A3E"/>
+            <stop offset="100%" stop-color="#704623"/>
+          </linearGradient>
+          <linearGradient id="terraPillowGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#D19169"/>
+            <stop offset="65%" stop-color="#B97950"/>
+            <stop offset="100%" stop-color="#935935"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ground Contact Shadow -->
+        <ellipse cx="120" cy="186" rx="78" ry="12" fill="#38271F" opacity="0.11"/>
+
+        <!-- Rear Wooden Tapered Legs -->
+        <path d="M62,132 L52,174" stroke="url(#woodDarkR)" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M162,130 L174,170" stroke="url(#woodDarkR)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M58,152 L116,162" stroke="#8C5B32" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- Curved Wooden Backrest Spindles -->
+        <path d="M54,116 L50,62" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70,112 L68,50" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M88,108 L88,44" stroke="#A67447" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M107,108 L109,44" stroke="#A67447" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M126,110 L130,48" stroke="#A67447" stroke-width="4" stroke-linecap="round"/>
+        <path d="M144,114 L150,56" stroke="#9B6A3E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M160,118 L166,68" stroke="#9B6A3E" stroke-width="3.8" stroke-linecap="round"/>
+
+        <!-- Sculpted Wraparound Top Backrest Rail -->
+        <path d="M40,104 C36,44 166,34 178,94" stroke="url(#woodLightR)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M42,101 C39,46 164,37 175,92" stroke="#E0B68A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Terracotta Throw Pillow -->
+        <path d="M68,66 C88,58 122,60 134,72 C139,88 136,108 128,116 C106,120 78,118 64,112 C60,96 62,76 68,66 Z" fill="url(#terraPillowGrad)"/>
+        <path d="M74,72 C94,68 116,70 128,76" stroke="#E2AB88" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M72,96 Q98,104 126,100" stroke="#8C5330" stroke-width="1.5" fill="none" opacity="0.35"/>
+
+        <!-- Plush Contoured Cream Seat Cushion -->
+        <path d="M48,122 C52,110 156,106 184,118 C189,124 188,136 182,140 C148,148 76,148 48,138 C43,134 44,126 48,122 Z" fill="url(#seatCushionGrad)" stroke="#D9CCB4" stroke-width="1.6"/>
+        <path d="M52,126 C86,133 146,132 180,124" stroke="#E2D4BC" stroke-width="1.5" fill="none"/>
+
+        <!-- Wooden Seat Frame Apron -->
+        <path d="M46,138 C78,148 150,148 184,138 L182,147 C148,156 78,156 48,146 Z" fill="url(#woodLightR)"/>
+
+        <!-- Near/Front Wooden Armrests & Posts -->
+        <path d="M38,104 C44,98 76,100 104,106" stroke="url(#woodLightR)" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+        <path d="M40,102 C48,97 74,99 100,104" stroke="#E2BA8F" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M42,106 L44,142" stroke="#A57245" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M178,94 C186,96 190,104 184,116" stroke="url(#woodLightR)" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M180,108 L178,142" stroke="#A57245" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- Front Tapered Splayed Wooden Legs -->
+        <path d="M112,149 L104,188" stroke="url(#woodLightR)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M180,142 L192,182" stroke="url(#woodLightR)" stroke-width="7" stroke-linecap="round"/>
       </svg>
-      <!-- Floor Cushions beside right chair -->
-      <div class="zafu-cushion-cluster right-cushions">
-        <div class="zafu-pillow pillow-gold"></div>
-        <div class="zafu-pillow pillow-sage"></div>
-      </div>
+    </div>
+
+    <!-- Right Floor Cushions (Honey Gold Zafu + Sage Linen Pillow) -->
+    <div class="zafu-cushion-cluster right-cushions">
+      <svg class="zafu-svg" viewBox="0 0 130 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="38" cy="55" rx="32" ry="6.5" fill="#38271F" opacity="0.11"/>
+        <ellipse cx="88" cy="54" rx="34" ry="7" fill="#38271F" opacity="0.12"/>
+        <!-- Sage Linen Floor Pillow -->
+        <path d="M8,47 Q10,36 38,35 Q66,34 68,45 Q66,55 38,55 Q12,56 8,47 Z" fill="#9EAA82"/>
+        <path d="M12,43 Q38,36 65,42 Q60,50 38,49 Q18,50 12,43 Z" fill="#B5C199"/>
+        <path d="M20,44 Q38,41 56,44" stroke="#7A865F" stroke-width="1" opacity="0.45" fill="none"/>
+        <!-- Honey Gold Tufted Round Pouf -->
+        <path d="M56,42 C56,27 120,27 120,42 C120,54 56,54 56,42 Z" fill="#C49A40"/>
+        <ellipse cx="88" cy="37" rx="32" ry="12" fill="#D6AD54"/>
+        <path d="M64,37 Q88,42 112,37" stroke="#A68030" stroke-width="1.2" opacity="0.55" fill="none"/>
+        <path d="M70,31 Q88,36 106,31" stroke="#EAD084" stroke-width="1" opacity="0.5" fill="none"/>
+        <circle cx="88" cy="36" r="2.5" fill="#916E24"/>
+      </svg>
     </div>
   </div>
 </div>

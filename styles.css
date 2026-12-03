@@ -829,18 +829,18 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 /* --- Room Lower Panorama: Lounge Furniture & Jute Rug --- */
 .hero-lounge-stage {
   position: relative;
-  max-width: 860px;
-  margin: 20px auto 0;
-  padding-bottom: 6px;
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding-bottom: 10px;
 }
 
 .jute-rug-container {
   position: absolute;
-  bottom: 0;
+  bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
-  max-width: 740px;
+  width: 62%;
+  max-width: 480px;
   z-index: 1;
   pointer-events: none;
 }
@@ -857,21 +857,21 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(10px, 2.5vw, 28px);
+  gap: clamp(8px, 1.8vw, 22px);
   width: 100%;
 }
 
 .lounge-chair-wrap {
   position: relative;
-  flex: 0 1 170px;
-  max-width: 170px;
+  flex: 0 1 225px;
+  max-width: 225px;
 }
 
 .lounge-armchair-svg {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 16px rgba(56, 39, 31, 0.08));
+  filter: drop-shadow(0 10px 18px rgba(56, 39, 31, 0.08));
 }
 
 .chair-right-wrap .lounge-armchair-svg {
@@ -880,9 +880,9 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .coffee-table-wrap {
   position: relative;
-  flex: 0 1 220px;
-  max-width: 220px;
-  margin-bottom: -4px;
+  flex: 0 1 235px;
+  max-width: 235px;
+  margin-bottom: -2px;
 }
 
 .coffee-table-svg {
@@ -893,32 +893,19 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 }
 
 .zafu-cushion-cluster {
-  position: absolute;
-  bottom: 12px;
-  display: flex;
-  gap: 6px;
+  position: relative;
+  flex: 0 1 128px;
+  max-width: 128px;
+  margin-bottom: 4px;
   z-index: 3;
 }
 
-.left-cushions {
-  left: -12px;
+.zafu-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(56, 39, 31, 0.08));
 }
-
-.right-cushions {
-  right: -12px;
-}
-
-.zafu-pillow {
-  width: 28px;
-  height: 18px;
-  border-radius: 50%;
-  box-shadow: 0 4px 8px rgba(56, 39, 31, 0.16);
-}
-
-.pillow-moss { background: var(--forest); }
-.pillow-terra { background: var(--terra); }
-.pillow-gold { background: var(--gold); }
-.pillow-sage { background: var(--sage); }
 
 /* Tea steam animation is defined in the Professional Editorial Animation System below */
 
@@ -3402,7 +3389,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 /* --- FAIRY LIGHTS & BOTANICAL GARLAND (ORGANIC GOLDEN GLOW & MULTI-PHASE TWINKLE) --- */
 .fairy-lights-garland {
   width: 100%;
-  height: clamp(34px, 4.5vw, 56px);
+  height: clamp(46px, 5.8vw, 84px);
   display: block;
   pointer-events: none;
   overflow: visible;
@@ -3415,23 +3402,24 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .fairy-light-wire {
   fill: none;
-  stroke: rgba(72, 86, 56, 0.38);
-  stroke-width: 1.5;
+  stroke: rgba(72, 86, 56, 0.45);
+  stroke-width: 1.6;
   stroke-linecap: round;
 }
 
-.fairy-bulb {
+/* Do NOT animate transform on .fairy-bulb directly since SVG <g> uses transform="translate(x,y)" */
+.fairy-bulb-sway {
   transform-box: fill-box;
   transform-origin: 50% 0%;
   animation: fairyBulbSway 7.5s ease-in-out infinite alternate;
 }
 
-.fairy-bulb:nth-child(2n) {
+.fairy-bulb:nth-child(2n) .fairy-bulb-sway {
   animation-duration: 9.2s;
   animation-delay: -1.8s;
 }
 
-.fairy-bulb:nth-child(3n) {
+.fairy-bulb:nth-child(3n) .fairy-bulb-sway {
   animation-duration: 8.4s;
   animation-delay: -3.4s;
 }
@@ -4736,15 +4724,19 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     justify-content: center;
   }
   .lounge-furniture-flex {
-    gap: 12px;
+    gap: 8px;
   }
   .lounge-chair-wrap {
-    flex: 0 1 120px;
-    max-width: 120px;
+    flex: 0 1 155px;
+    max-width: 155px;
   }
   .coffee-table-wrap {
-    flex: 0 1 160px;
-    max-width: 160px;
+    flex: 0 1 170px;
+    max-width: 170px;
+  }
+  .jute-rug-container {
+    width: 72%;
+    max-width: 340px;
   }
   .zafu-cushion-cluster {
     display: none;
@@ -4766,19 +4758,20 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     margin-top: 12px;
   }
   .lounge-furniture-flex {
-    gap: 6px;
-    justify-content: space-around;
+    gap: 4px;
+    justify-content: center;
   }
   .lounge-chair-wrap {
-    flex: 0 1 85px;
-    max-width: 85px;
+    flex: 0 1 112px;
+    max-width: 112px;
   }
   .coffee-table-wrap {
-    flex: 0 1 120px;
-    max-width: 120px;
+    flex: 0 1 124px;
+    max-width: 124px;
   }
   .jute-rug-container {
-    max-width: 310px;
+    width: 82%;
+    max-width: 270px;
   }
   .hero-brand-title {
     font-size: clamp(30px, 8.5vw, 36px);
