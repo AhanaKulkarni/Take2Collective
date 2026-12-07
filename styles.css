@@ -3206,6 +3206,12 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 }
 
 @media (max-width: 640px) {
+  .header-actions .nav-cta {
+    display: none;
+  }
+  .header-inner {
+    gap: 8px;
+  }
   /* Mobile Storyline Adulting Path */
   .adulting-flow-stream {
     display: flex;
@@ -5304,6 +5310,97 @@ input:focus, textarea:focus, select:focus {
   pointer-events: none;
   z-index: 98;
   opacity: 0.6;
+}
+
+.testimonial-botanical-accent {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.testimonial-quote-body p + p {
+  margin-top: 14px;
+}
+
+.testimonial-quote-body .testimonial-quote {
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.65;
+}
+
+/* Beyond the Boards 5-Theme Grid & Resources 3-Category Grid */
+.board-five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.resource-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.resource-category-card {
+  background: #FAF7EF;
+  border: 1px solid rgba(72, 86, 56, 0.14);
+  border-radius: 22px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(56, 39, 31, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.resource-category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(72, 86, 56, 0.1);
+}
+
+.resource-category-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(104, 116, 73, 0.12);
+  color: var(--olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.resource-category-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.resource-category-card h3 {
+  font-family: var(--serif-display);
+  font-size: 26px;
+  color: var(--forest);
+  margin: 0 0 14px;
+}
+
+.resource-category-slot {
+  border-top: 1px dashed rgba(104, 116, 73, 0.28);
+  padding-top: 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 1120px) {
+  .board-five-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .board-five-grid,
+  .resource-categories-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- 7. Reduced Motion Support --- */
