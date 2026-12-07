@@ -7,7 +7,7 @@
   <title>Resources &amp; Crisis Support | Take2 Collective</title>
   <meta name="description" content="Verified crisis support helplines across India, the Emotion Wheel, and the interactive Anxiety Regulation Kit from Take2 Collective.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23606C38'/%3E%3Cpath d='M13 42c8-13 16-21 25-22 8-1 13 3 13 9 0 8-9 13-21 16' fill='none' stroke='%23E8DCC7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='17' r='5' fill='%23C66B3D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
@@ -18,43 +18,33 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Take2 Collective home">
+      <a class="brand" href="index.html" aria-label="Take 2 Collective home">
         Take<span class="brand-mark">2</span><span>Collective</span>
+        <svg class="brand-leaf" width="20" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true" style="margin-left: 4px;"><path d="M2,12 Q10,2 22,4 Q16,14 2,12 Z" fill="#69752D" opacity="0.75"/><path d="M2,12 Q11,8 20,5" stroke="#34452B" stroke-width="1.2" stroke-linecap="round"/></svg>
       </a>
-      
+
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="index.html" data-i18n="nav.home">Home</a>
-        <a href="index.html#about-founder" data-i18n="nav.about">About</a>
-        <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-        <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+        <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
         <a href="projects.html" data-i18n="nav.projects">Projects</a>
         <a href="resources.html" aria-current="page" data-i18n="nav.resources">Resources</a>
-        <a href="connect.html" data-i18n="nav.contact">Contact</a>
+        <a href="index.html#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle-btn" aria-label="Switch language to Marathi">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <span class="lang-label">मराठी</span>
-        </button>
-        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Get in Touch</a>
+        <button type="button" class="lang-toggle-btn" data-i18n="lang.toggle" aria-label="Switch to Marathi">मराठी</button>
+        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Connect</a>
       </div>
 
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           <a href="index.html" data-i18n="nav.home">Home</a>
-          <a href="index.html#about-founder" data-i18n="nav.about">About</a>
-          <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-          <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+          <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
           <a href="projects.html" data-i18n="nav.projects">Projects</a>
           <a href="resources.html" aria-current="page" data-i18n="nav.resources">Resources</a>
-          <a href="connect.html" data-i18n="nav.contact">Contact</a>
-          <a class="mobile-cta-btn" href="connect.html">Get in Touch &rarr;</a>
+          <a href="index.html#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
+          <a class="mobile-cta-btn" href="connect.html" data-i18n="nav.cta">Connect</a>
         </nav>
       </details>
     </div>
@@ -108,6 +98,7 @@
             <a class="button button-primary" href="#crisis-support">Emergency Helplines &darr;</a>
             <a class="button button-outline" href="#emotion-wheel">Emotion Wheel &darr;</a>
             <a class="button button-outline" href="#curated-resources">Resources List &darr;</a>
+            <a class="button button-outline" href="#anxiety-kit">Anxiety Kit &darr;</a>
           </div>
         </div>
         <figure class="reveal-on-scroll reveal-slide-right" style="margin: 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-cozy);">
@@ -253,14 +244,18 @@
         </div>
 
         <div class="resource-categories-grid reveal-stagger">
-          <!-- Category 1: Podcasts -->
+          <!-- Category 1: Podcasts (Vintage Microphone) -->
           <article class="resource-category-card">
-            <div class="resource-category-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="23"></line>
-                <line x1="8" y1="23" x2="16" y2="23"></line>
+            <div class="resource-category-illust" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="84" rx="28" ry="5" fill="#DCCBAA" opacity="0.5"/>
+                <rect x="44" y="80" width="32" height="5" rx="2.5" fill="#6D6657"/>
+                <line x1="60" y1="62" x2="60" y2="80" stroke="#6D6657" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M40,46 C40,60 80,60 80,46" stroke="#A96535" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="48" y="16" width="24" height="36" rx="12" fill="#C58B45" stroke="#29291F" stroke-width="1.6"/>
+                <line x1="48" y1="26" x2="72" y2="26" stroke="#29291F" stroke-width="1.2" opacity="0.5"/>
+                <line x1="48" y1="33" x2="72" y2="33" stroke="#29291F" stroke-width="1.2" opacity="0.5"/>
+                <line x1="48" y1="40" x2="72" y2="40" stroke="#29291F" stroke-width="1.2" opacity="0.5"/>
               </svg>
             </div>
             <h3>Podcasts</h3>
@@ -269,14 +264,22 @@
             </div>
           </article>
 
-          <!-- Category 2: Articles -->
+          <!-- Category 2: Articles (Stack of Books) -->
           <article class="resource-category-card">
-            <div class="resource-category-icon" aria-hidden="true" style="background: rgba(185, 121, 80, 0.12); color: var(--terra);">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                <line x1="8" y1="7" x2="16" y2="7"></line>
-                <line x1="8" y1="11" x2="16" y2="11"></line>
+            <div class="resource-category-illust" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="84" rx="38" ry="5" fill="#DCCBAA" opacity="0.5"/>
+                <!-- Bottom Book -->
+                <rect x="24" y="62" width="72" height="16" rx="3" fill="#69752D" stroke="#29291F" stroke-width="1.5"/>
+                <rect x="28" y="65" width="60" height="10" rx="1.5" fill="#FBF6EA" opacity="0.85"/>
+                <!-- Middle Book -->
+                <rect x="28" y="45" width="64" height="16" rx="3" fill="#A96535" stroke="#29291F" stroke-width="1.5"/>
+                <line x1="34" y1="53" x2="86" y2="53" stroke="#F8EFDF" stroke-width="1.5" opacity="0.7"/>
+                <!-- Top Book -->
+                <rect x="34" y="29" width="54" height="15" rx="3" fill="#C58B45" stroke="#29291F" stroke-width="1.5"/>
+                <rect x="38" y="32" width="42" height="9" rx="1.5" fill="#FBF6EA" opacity="0.85"/>
+                <!-- Botanical Leaf Accent -->
+                <path d="M84,30 Q95,20 100,26 Q93,34 84,30 Z" fill="#69752D" opacity="0.85"/>
               </svg>
             </div>
             <h3>Articles</h3>
@@ -285,12 +288,21 @@
             </div>
           </article>
 
-          <!-- Category 3: Movies / Series -->
+          <!-- Category 3: Movies / Series (Film Clapperboard) -->
           <article class="resource-category-card">
-            <div class="resource-category-icon" aria-hidden="true" style="background: rgba(214, 173, 84, 0.16); color: #916E24;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <path d="M10 9l5 3-5 3V9z"></path>
+            <div class="resource-category-illust" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="84" rx="36" ry="5" fill="#DCCBAA" opacity="0.5"/>
+                <!-- Clapperboard Base -->
+                <rect x="26" y="38" width="68" height="42" rx="4" fill="#34452B" stroke="#29291F" stroke-width="1.6"/>
+                <line x1="34" y1="52" x2="86" y2="52" stroke="#E8DCC5" stroke-width="1.3" opacity="0.7"/>
+                <line x1="34" y1="62" x2="74" y2="62" stroke="#E8DCC5" stroke-width="1.3" opacity="0.5"/>
+                <line x1="34" y1="70" x2="62" y2="70" stroke="#E8DCC5" stroke-width="1.3" opacity="0.5"/>
+                <!-- Angled Top Slate -->
+                <g transform="rotate(-12 26 38)">
+                  <rect x="26" y="25" width="68" height="13" rx="2.5" fill="#C58B45" stroke="#29291F" stroke-width="1.5"/>
+                  <path d="M36,25 L43,38 M52,25 L59,38 M68,25 L75,38 M84,25 L91,38" stroke="#FBF6EA" stroke-width="3.5"/>
+                </g>
               </svg>
             </div>
             <h3>Movies / Series</h3>
@@ -301,6 +313,349 @@
         </div>
       </div>
     </section>
+
+    <!-- BLOCK 3: My Anxiety Regulation Kit (Exact Notion Spec from Images 9–15) -->
+    <section class="section" id="anxiety-kit" style="background: var(--bg); border-bottom: 1px solid var(--line);">
+      <div class="wrap">
+        <!-- Introductory Header & Reassurance (Image 9 & 10) -->
+        <div class="centered-heading reveal-on-scroll">
+          <span class="eyebrow" style="color: var(--terracotta);">PRACTICAL REGULATION TOOLKIT</span>
+          <h2 style="font-size: clamp(32px, 4vw, 50px); margin: 8px 0 12px;">My Anxiety Regulation Kit</h2>
+          <p class="lead" style="font-family: var(--serif); font-style: italic; color: var(--moss); font-size: 19px; max-width: 720px; margin: 0 auto 12px;">
+            The goal isn&rsquo;t to eliminate anxiety. It&rsquo;s to learn how to respond to it.
+          </p>
+          <p style="max-width: 760px; margin: 0 auto; font-size: 15px; color: var(--muted); line-height: 1.65;">
+            Anxiety is a normal human response. Sometimes it feels manageable; at other times, it can feel overwhelming. This toolkit helps you recognise what you&rsquo;re experiencing, understand the intensity of your anxiety and identify strategies that might help in that moment.
+          </p>
+          <div style="margin-top: 10px;">
+            <span style="font-size: 12px; color: var(--muted); opacity: 0.85; font-style: italic;">
+              (Shared as a psychoeducational resource for reflection and self-regulation. Not an exclusive Take2 Collective copyright.)
+            </span>
+          </div>
+        </div>
+
+        <!-- A few things to remember (Image 10) -->
+        <div class="reveal-on-scroll" style="max-width: 820px; margin: 0 auto 40px; background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 28px); box-shadow: var(--shadow-cozy);">
+          <h3 style="font-size: 17px; font-family: var(--sans); font-weight: 600; color: var(--ink); margin-bottom: 12px;">
+            A few things to remember:
+          </h3>
+          <ul style="margin: 0; padding-left: 22px; font-size: 14.5px; color: var(--muted); line-height: 1.75;">
+            <li>You don&rsquo;t have to bring your anxiety down to zero.</li>
+            <li>You don&rsquo;t need to feel completely calm to get through a situation.</li>
+            <li>Moving from a 9 to a 6 is progress. Moving from a 6 to a 4 is progress too.</li>
+            <li>You&rsquo;re building your capacity to experience anxiety without being consumed by it.</li>
+          </ul>
+        </div>
+
+        <!-- 4-Step Visual Flow Overview (Reference Image 8) -->
+        <div class="toolkit-steps-overview reveal-stagger">
+          <a class="toolkit-step-pill" href="#step-1-checkin">
+            <span class="toolkit-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+            <strong>Step 1</strong>
+            <span>Check in</span>
+          </a>
+          <span class="toolkit-step-arrow" aria-hidden="true">&rarr;</span>
+          <a class="toolkit-step-pill" href="#zone-green">
+            <span class="toolkit-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="5"/><circle cx="12" cy="7" r="1.5" fill="#A96535"/><circle cx="12" cy="12" r="1.5" fill="#C58B45"/><circle cx="12" cy="17" r="1.5" fill="#69752D"/></svg>
+            </span>
+            <strong>Step 2</strong>
+            <span>Find your zone</span>
+          </a>
+          <span class="toolkit-step-arrow" aria-hidden="true">&rarr;</span>
+          <a class="toolkit-step-pill" href="#step-3-recheck">
+            <span class="toolkit-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C12 4 16 2 19 3c1 3-1 7-5 7"/><path d="M12 13c-4-1-6-5-5-8 3 0 7 2 7 6"/></svg>
+            </span>
+            <strong>Step 3</strong>
+            <span>Check in again</span>
+          </a>
+          <span class="toolkit-step-arrow" aria-hidden="true">&rarr;</span>
+          <a class="toolkit-step-pill" href="#step-4-reminders">
+            <span class="toolkit-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <strong>Step 4</strong>
+            <span>Take this reminder with you</span>
+          </a>
+        </div>
+
+        <!-- STEP 1: Check in with yourself (Interactive Slider from Image 11) -->
+        <div class="anxiety-slider-box reveal-on-scroll" id="step-1-checkin">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
+            <div>
+              <span class="small-label" style="color: var(--forest);">Step 1 &middot; Check in with yourself</span>
+              <h3 style="font-size: 22px; font-family: var(--serif); margin: 4px 0;">On a scale of 0&ndash;10, how anxious are you feeling right now?</h3>
+            </div>
+            <div id="anxietyValueDisplay" style="font-family: var(--serif); font-size: 38px; font-weight: bold; color: var(--terracotta-dark);">
+              5/10
+            </div>
+          </div>
+
+          <div style="margin: 24px 0 12px;">
+            <input type="range" min="0" max="10" value="5" id="anxietyRangeSlider" class="anxiety-range-slider" aria-label="Anxiety scale from 0 to 10">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 8px;">
+              <span>0 &middot; Calm</span>
+              <span style="font-weight: 500;">5 &middot; Uncomfortable</span>
+              <span>10 &middot; Extremely overwhelmed</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Zone Indicator Card -->
+          <div id="dynamicZoneCard" style="background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 22px; margin-top: 18px; transition: all 0.3s ease;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+              <span id="zoneIndicatorPill" class="anxiety-zone-pill amber">Amber zone</span>
+              <span id="zoneScoreRange" style="font-size: 13px; color: var(--muted);">(Score: 4&ndash;8)</span>
+            </div>
+            <p id="zoneDynamicMessage" style="font-size: 15px; color: var(--ink); margin: 0; font-weight: 500;">
+              Your anxiety is increasing. A pause may help before you engage further.
+            </p>
+          </div>
+
+          <p style="font-size: 12.5px; color: var(--muted); margin-top: 12px; font-style: italic;">
+            This is an estimate, not a test. You don&rsquo;t need to get the number exactly right.
+          </p>
+
+          <!-- Scale Descriptions Reference Table (Image 11) -->
+          <details style="margin-top: 18px; font-size: 13.5px; border-top: 1px dashed var(--line); padding-top: 12px;">
+            <summary style="cursor: pointer; color: var(--moss); font-weight: 500;">View full scale descriptions &darr;</summary>
+            <div style="margin-top: 12px; display: grid; gap: 8px;">
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-light);">
+                <strong style="color: var(--pine);">0&ndash;2</strong>
+                <span>Calm and comfortable</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-light);">
+                <strong style="color: var(--pine);">3&ndash;4</strong>
+                <span>Some anxiety, but manageable</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-light);">
+                <strong style="color: var(--terracotta-dark);">5&ndash;6</strong>
+                <span>Uncomfortable; thoughts and physical sensations becoming noticeable</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-light);">
+                <strong style="color: var(--terracotta-dark);">7&ndash;8</strong>
+                <span>Overwhelmed; difficult to focus or think clearly</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 6px 0;">
+                <strong style="color: var(--terracotta);">9&ndash;10</strong>
+                <span>Extremely overwhelmed; difficult to process, communicate or make decisions</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- STEP 2: Find your zone (3 Expandable Sections from Images 11, 12, 13) -->
+        <div style="margin: 48px 0 20px; text-align: center;">
+          <span class="small-label" style="color: var(--forest);">Step 2 &middot; Find your zone</span>
+          <h3 style="font-size: 26px; font-family: var(--serif); margin: 6px 0 8px;">Strategies matched to your anxiety level</h3>
+          <p style="font-size: 14.5px; color: var(--muted); max-width: 620px; margin: 0 auto;">
+            Choose the section that reflects where you are right now. Regulation comes before problem-solving.
+          </p>
+        </div>
+
+        <div class="anxiety-zones-container" style="display: grid; gap: 24px; max-width: 860px; margin: 0 auto;">
+          <!-- 01 · GREEN ZONE (Image 11) -->
+          <article class="anxiety-zone-card green-zone" id="zone-green">
+            <div class="zone-card-header">
+              <div>
+                <span class="zone-badge-num">01 &middot; GREEN ZONE</span>
+                <h4>I&rsquo;m relatively okay. I have the capacity to engage.</h4>
+                <p class="zone-focus-text">Focus: Maintain regulation and build awareness.</p>
+              </div>
+              <span class="zone-score-badge">Score: 0&ndash;3</span>
+            </div>
+
+            <div class="zone-card-body">
+              <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
+              <ol class="zone-strategy-list">
+                <li><strong>Stay connected to your routine:</strong> regular meals, sleep, movement and everyday activities.</li>
+                <li><strong>Understand your thoughts:</strong> notice what&rsquo;s making you anxious. Is it happening now, or are you anticipating something?</li>
+                <li><strong>Take small steps towards discomfort:</strong> gently approach something you&rsquo;ve been avoiding.</li>
+                <li><strong>Engage your attention:</strong> walk, listen to music, journal, spend time outdoors or do something creative.</li>
+                <li><strong>Practise grounding:</strong> notice five things around you, your feet on the floor and your surroundings.</li>
+              </ol>
+              <div class="zone-remember-callout">
+                <em>Remember: Regulation is a capacity you build even when you aren&rsquo;t struggling.</em>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · AMBER ZONE (Image 12) -->
+          <article class="anxiety-zone-card amber-zone active-zone" id="zone-amber">
+            <div class="zone-card-header">
+              <div>
+                <span class="zone-badge-num">02 &middot; AMBER ZONE</span>
+                <h4>My anxiety is increasing. I need to pause and regulate.</h4>
+                <p class="zone-focus-text">Focus: Interrupt escalation and create some breathing room.</p>
+              </div>
+              <span class="zone-score-badge">Score: 4&ndash;8</span>
+            </div>
+
+            <div class="zone-card-body">
+              <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
+              <ol class="zone-strategy-list">
+                <li><strong>Create physical space:</strong> step away temporarily, find a quieter environment and reduce stimulation.</li>
+                <li><strong>Move your body:</strong> walk slowly, stretch, shake out your hands or try repetitive gentle movement.</li>
+                <li><strong>Use sensory grounding:</strong> hold a cool water bottle, wash your hands or notice the texture and weight of a familiar object.</li>
+                <li><strong>Work with your breathing:</strong> try gentle, unforced breathing with a slightly longer exhale, if comfortable.</li>
+                <li><strong>Reconnect with the present:</strong> name five things you see, three sounds you hear and feel your feet against the floor.</li>
+                <li><strong>Reach out:</strong> contact someone you trust. You don&rsquo;t necessarily need advice; their presence may be enough.</li>
+              </ol>
+
+              <div style="margin: 18px 0; background: rgba(221, 161, 94, 0.1); border-left: 3px solid var(--terracotta-dark); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+                <strong style="font-size: 13.5px; color: var(--ink); display: block; margin-bottom: 6px;">Things to tell yourself:</strong>
+                <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.65;">
+                  <li>I don&rsquo;t have to figure everything out right now.</li>
+                  <li>I can take a pause before responding.</li>
+                  <li>I don&rsquo;t need to solve this immediately.</li>
+                  <li>This feeling is uncomfortable, but I can give myself time.</li>
+                </ul>
+              </div>
+
+              <div class="zone-remember-callout">
+                <em>Remember: You don&rsquo;t have to feel completely calm before deciding what to do next.</em>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · RED ZONE (Image 13) -->
+          <article class="anxiety-zone-card red-zone" id="zone-red">
+            <div class="zone-card-header">
+              <div>
+                <span class="zone-badge-num">03 &middot; RED ZONE</span>
+                <h4>I&rsquo;m extremely overwhelmed. Regulation comes first.</h4>
+                <p class="zone-focus-text">Focus: Immediate safety, comfort and support. No problem-solving required right now.</p>
+              </div>
+              <span class="zone-score-badge">Score: 9&ndash;10</span>
+            </div>
+
+            <div class="zone-card-body">
+              <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
+              <ol class="zone-strategy-list">
+                <li><strong>Step away from the trigger:</strong> postpone difficult conversations, responses and important decisions.</li>
+                <li><strong>Find a comfortable position:</strong> sit with your back supported or lie down somewhere safe. Choose what feels comfortable.</li>
+                <li><strong>Use familiar sensory experiences:</strong> hold something soft, use a comforting blanket or focus on one familiar sound.</li>
+                <li><strong>Allow your body some space:</strong> cry if you need to, stretch gently, walk slowly or rest.</li>
+                <li><strong>Reduce what you need to process:</strong> avoid scrolling, repeatedly analysing what happened or trying to find immediate solutions.</li>
+                <li><strong>Seek support:</strong> contact someone you trust and ask them to stay with you or talk for a while.</li>
+              </ol>
+
+              <div style="margin: 18px 0; background: rgba(184, 111, 88, 0.12); border-left: 3px solid var(--terracotta); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+                <strong style="font-size: 13.5px; color: var(--ink); display: block; margin-bottom: 4px;">You could say:</strong>
+                <p style="margin: 0; font-size: 13.5px; font-style: italic; color: var(--ink);">
+                  &ldquo;I&rsquo;m feeling very anxious right now. I don&rsquo;t need solutions. I just need some time and support.&rdquo;
+                </p>
+              </div>
+
+              <div class="zone-remember-callout">
+                <em>Remember: You don&rsquo;t have to rush this process. Moving from a 10 to an 8 is progress.</em>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="step-3-recheck"></div>
+        <!-- STEP 3: Check in again (Image 9) -->
+        <div class="reveal-on-scroll" style="max-width: 860px; margin: 44px auto 0; background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 28px); text-align: center;">
+          <span class="small-label" style="color: var(--forest);">Step 3 &middot; Check in again</span>
+          <h3 style="font-size: 20px; font-family: var(--serif); margin: 6px 0 8px;">Reassess your anxiety and decide what you need next</h3>
+          <p style="font-size: 14.5px; color: var(--muted); max-width: 600px; margin: 0 auto 16px; line-height: 1.6;">
+            Pause for a breath. Move the slider above to see where your nervous system is resting now. Did it move from an 8 to a 6? That is meaningful progress.
+          </p>
+          <a href="#step-1-checkin" class="button button-outline">Check in on the slider &uarr;</a>
+        </div>
+
+        <div id="step-4-reminders"></div>
+        <!-- STEP 4: Take this reminder with you (4 Illustrated Cards from Image 14) -->
+        <div style="margin: 56px 0 24px; text-align: center;">
+          <span class="small-label" style="color: var(--forest);">Step 4 &middot; Things to remember</span>
+          <h3 style="font-size: 26px; font-family: var(--serif); margin: 6px 0 8px;">Take this reminder with you</h3>
+          <p style="font-size: 14.5px; color: var(--muted); max-width: 600px; margin: 0 auto;">
+            A small collection of statements to revisit when anxiety shows up.
+          </p>
+        </div>
+
+        <div class="anxiety-reminder-cards-grid reveal-stagger">
+          <!-- Card 1 (Sage) -->
+          <article class="anxiety-reminder-card card-sage">
+            <div class="reminder-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h4>Anxiety is a feeling, not an instruction.</h4>
+            <p>I don&rsquo;t have to act on every anxious thought.</p>
+          </article>
+
+          <!-- Card 2 (Sand) -->
+          <article class="anxiety-reminder-card card-sand">
+            <div class="reminder-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="10" y1="15" x2="10" y2="9"></line>
+                <line x1="14" y1="15" x2="14" y2="9"></line>
+              </svg>
+            </div>
+            <h4>I can pause.</h4>
+            <p>Pausing doesn&rsquo;t mean permanently avoiding something.</p>
+          </article>
+
+          <!-- Card 3 (Terracotta) -->
+          <article class="anxiety-reminder-card card-terracotta">
+            <div class="reminder-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-9"></path>
+                <path d="M12 13a5 5 0 0 0 5-5c0-4-5-6-5-6s-5 2-5 6a5 5 0 0 0 5 5z"></path>
+              </svg>
+            </div>
+            <h4>Discomfort is tolerable.</h4>
+            <p>I don&rsquo;t need to fix every uncomfortable feeling.</p>
+          </article>
+
+          <!-- Card 4 (Slate / Forest) -->
+          <article class="anxiety-reminder-card card-slate">
+            <div class="reminder-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h4>I can ask for support.</h4>
+            <p>I don&rsquo;t have to navigate everything alone.</p>
+          </article>
+        </div>
+
+        <!-- STEP 5: A reminder to myself (Potted Plant Card from Image 15) -->
+        <div class="potted-plant-reminder-card reveal-on-scroll">
+          <div class="potted-plant-icon-wrap">
+            <svg viewBox="0 0 100 120" fill="none" stroke="#2D5A47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 72px; height: 86px;">
+              <!-- Stem & Leaves -->
+              <path d="M50 75 V30" stroke="#406B56" stroke-width="3" />
+              <path d="M50 45 C35 30 25 40 40 50 C48 48 50 46 50 45 Z" fill="#6B8A7A" fill-opacity="0.8" />
+              <path d="M50 35 C65 20 75 30 60 40 C52 38 50 36 50 35 Z" fill="#6B8A7A" fill-opacity="0.8" />
+              <path d="M50 25 C45 10 55 10 50 25 Z" fill="#406B56" />
+              <!-- Terracotta Pot -->
+              <path d="M32 75 H68 L62 108 H38 Z" fill="#B86F58" stroke="#8C4E3D" stroke-width="3" />
+              <rect x="28" y="70" width="44" height="8" rx="2" fill="#C97E66" stroke="#8C4E3D" stroke-width="2.5" />
+            </svg>
+          </div>
+          <span class="small-label" style="color: var(--terracotta);">A reminder to myself</span>
+          <h3 style="font-size: 26px; font-family: var(--serif); margin: 6px 0 14px;">Making space for anxiety</h3>
+          <blockquote style="margin: 0 auto; max-width: 660px; font-family: var(--serif); font-size: 18.5px; line-height: 1.7; color: var(--ink); font-style: italic;">
+            &ldquo;I am learning to make space for anxiety, rather than allowing it to take over.<br>
+            I don&rsquo;t need to get everything right today. Every time I pause, notice what is happening and respond differently, I am building a new capacity.&rdquo;
+          </blockquote>
+          <p style="margin-top: 14px; font-size: 13.5px; color: var(--muted); letter-spacing: 0.04em;">
+            &mdash; A reminder from Take Two Collective
+          </p>
+        </div>
+      </div>
+    </section>
+
 
     <!-- Reflective Next Steps -->
     <section class="section rule-top">
@@ -371,6 +726,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3.0"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

@@ -7,58 +7,44 @@
   <title>Take2 Collective | Creating spaces for intentional living</title>
   <meta name="description" content="Take2 Collective brings together ideas, practices, people and projects exploring what it means to navigate, understand and build a wholesome adult life.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%231D443C'/%3E%3Cpath d='M13 42c8-13 16-21 25-22 8-1 13 3 13 9 0 8-9 13-21 16' fill='none' stroke='%23F8F5EB' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='17' r='5' fill='%23D6A33B'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
   <div class="scroll-progress-line" id="scrollProgressLine" aria-hidden="true"></div>
-
-  <!-- Ambient Floating Botanical Leaf Drift Overlay -->
-  <canvas id="botanicalDriftCanvas" aria-hidden="true"></canvas>
 
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Take2 Collective home">
+      <a class="brand" href="index.html" aria-label="Take 2 Collective home">
         Take<span class="brand-mark">2</span><span>Collective</span>
+        <svg class="brand-leaf" width="20" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true" style="margin-left: 4px;"><path d="M2,12 Q10,2 22,4 Q16,14 2,12 Z" fill="#69752D" opacity="0.75"/><path d="M2,12 Q11,8 20,5" stroke="#34452B" stroke-width="1.2" stroke-linecap="round"/></svg>
       </a>
-      
+
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
-        <a href="#about-founder" data-i18n="nav.about">About</a>
-        <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-        <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+        <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
         <a href="projects.html" data-i18n="nav.projects">Projects</a>
         <a href="resources.html" data-i18n="nav.resources">Resources</a>
-        <a href="connect.html" data-i18n="nav.contact">Contact</a>
+        <a href="#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
       </nav>
 
       <div class="header-actions">
-        <!-- Marathi / English Language Toggle -->
-        <button type="button" class="lang-toggle-btn" aria-label="Switch language to Marathi">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <span class="lang-label">मराठी</span>
-        </button>
-        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Get in Touch</a>
+        <button type="button" class="lang-toggle-btn" data-i18n="lang.toggle" aria-label="Switch to Marathi">मराठी</button>
+        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Connect</a>
       </div>
 
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
-          <a href="#about-founder" data-i18n="nav.about">About</a>
-          <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-          <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+          <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
           <a href="projects.html" data-i18n="nav.projects">Projects</a>
           <a href="resources.html" data-i18n="nav.resources">Resources</a>
-          <a href="connect.html" data-i18n="nav.contact">Contact</a>
-          <a class="mobile-cta-btn" href="connect.html">Get in Touch &rarr;</a>
+          <a href="#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
+          <a class="mobile-cta-btn" href="connect.html" data-i18n="nav.cta">Connect</a>
         </nav>
       </details>
     </div>
@@ -127,7 +113,7 @@
 
       <div class="wrap hero-room-container">
         <!-- Client Brief Tagline Banner -->
-        <p class="hero-tagline-bar reveal-on-scroll">
+        <p class="hero-tagline-bar reveal-on-scroll" data-i18n="hero.briefline">
           Therapy, shared spaces and thoughtful projects for navigating adult life with more awareness.
         </p>
 
@@ -218,7 +204,7 @@
             </h1>
 
             <div class="hero-tagline-wrapper">
-              <p class="hero-tagline-script">Enabling Intentional Living</p>
+              <p class="hero-tagline-script" data-i18n="hero.script">Enabling Intentional Living</p>
               <svg class="leaf-underline-flourish" viewBox="0 0 280 26" fill="none" aria-hidden="true">
                 <path d="M10,14 Q80,22 140,14 T270,12" stroke="#687449" stroke-width="1.8" stroke-linecap="round"/>
                 <path d="M60,16 Q72,8 80,18 Q70,22 60,16 Z" fill="#687449"/>
@@ -230,17 +216,17 @@
 
             <div class="hero-support-statement">
               <span class="sparkle-accent left" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14 9L23 12L14 15L12 24L10 15L1 12L10 9Z"/></svg></span>
-              <p class="hero-support-text">
+              <p class="hero-support-text" data-i18n="hero.support">
                 Psychological support rooted in awareness, agency and overall wellbeing.
               </p>
               <span class="sparkle-accent right" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14 9L23 12L14 15L12 24L10 15L1 12L10 9Z"/></svg></span>
             </div>
 
             <div class="hero-cta-group">
-              <a class="button button-primary hero-main-cta" href="#what-we-offer">
+              <a class="button button-primary hero-main-cta" href="#what-we-offer" data-i18n="hero.explore">
                 Explore Our Offerings <span class="cta-arrow" aria-hidden="true">&rarr;</span>
               </a>
-              <a class="button button-outline hero-secondary-cta" href="connect.html">
+              <a class="button button-outline hero-secondary-cta" href="connect.html" data-i18n="hero.touch">
                 Get in Touch
               </a>
             </div>
@@ -908,60 +894,37 @@
           </p>
         </div>
 
-        <div class="projects-editorial-grid reveal-stagger">
-          <!-- Project 01: Bharatanatyam -->
-          <article class="project-preview-card">
-            <div class="project-preview-visual">
-              <img src="project-dance.png" alt="Bharatanatyam dancer exploring expressive somatics" width="780" height="504" loading="lazy">
-              <span class="project-pill-tag">Movement &amp; Psychology</span>
-            </div>
-            <div class="project-preview-body">
-              <h3>Bharatanatyam for Mental Health</h3>
-              <p>
-                Using the lived experience of training in classical dance to understand and work with mental health: exploring flow state, emotional literacy, and nervous system regulation.
-              </p>
-              <a class="text-link" href="projects.html#project-dance">Explore Dance &amp; Somatics &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 02: Beyond the Boards -->
-          <article class="project-preview-card">
-            <div class="project-preview-visual">
-              <img src="project-aspirants.png" alt="Student in a quiet study space" width="780" height="504" loading="lazy">
-              <span class="project-pill-tag">Student &amp; Youth Transitions</span>
-            </div>
-            <div class="project-preview-body">
-              <h3>Beyond the Boards</h3>
-              <p>
-                Supporting students, parents and educators through the board examination journey and the transitions beyond.
-              </p>
-              <a class="text-link" href="projects.html#project-boards">Explore Beyond the Boards &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 03: Brain Health x Mental Health (No invented description per brief) -->
+        <div class="projects-editorial-grid projects-three-grid reveal-stagger">
+          <!-- Project 1: Brain Health x Mental Health -->
           <article class="project-preview-card">
             <div class="project-preview-visual">
               <img src="project-brain.png" alt="Brain Health and Mental Health" width="780" height="504" loading="lazy">
             </div>
             <div class="project-preview-body">
               <h3>Brain Health &times; Mental Health</h3>
-              <a class="text-link" href="projects.html#project-brain">View Project &rarr;</a>
+              <a class="text-link" href="projects.html#project-brain">Know More &rarr;</a>
             </div>
           </article>
 
-          <!-- Project 04: Bhasha & Beyond -->
+          <!-- Project 2: Bharatanatyam for Mental Health -->
           <article class="project-preview-card">
             <div class="project-preview-visual">
-              <img src="project-bhasha.png" alt="Bhasha and multilingual dialogue" width="780" height="504" loading="lazy">
-              <span class="project-pill-tag">Culture &amp; Dialogue</span>
+              <img src="project-dance.png" alt="Bharatanatyam dancer exploring expressive somatics" width="780" height="504" loading="lazy">
             </div>
             <div class="project-preview-body">
-              <h3>Bhasha &amp; Beyond</h3>
-              <p>
-                Culturally grounded conversations in Marathi and regional languages, de-stigmatizing therapy through everyday idioms and lived stories.
-              </p>
-              <a class="text-link" href="projects.html#project-bhasha">Explore Bhasha Project &rarr;</a>
+              <h3>Bharatanatyam for Mental Health</h3>
+              <a class="text-link" href="projects.html#project-dance">Know More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 3: Beyond the Boards -->
+          <article class="project-preview-card">
+            <div class="project-preview-visual">
+              <img src="project-aspirants.png" alt="Student in a quiet study space" width="780" height="504" loading="lazy">
+            </div>
+            <div class="project-preview-body">
+              <h3>Beyond the Boards</h3>
+              <a class="text-link" href="projects.html#project-boards">Know More &rarr;</a>
             </div>
           </article>
         </div>
@@ -1361,6 +1324,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3.0"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

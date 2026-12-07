@@ -17,11 +17,17 @@
       'nav.aspirants': 'अ‍ॅस्परंट्स',
       'nav.projects': 'प्रकल्प',
       'nav.resources': 'संसाधने',
+      'nav.testimonials': 'प्रतिक्रिया',
       'nav.contact': 'संपर्क',
       'nav.cta': 'संवाद साधा',
       'lang.toggle': 'English',
 
       // Hero
+      'hero.briefline': 'प्रौढ आयुष्याचा प्रवास अधिक जाणीवपूर्वक करण्यासाठी थेरपी, सामायिक जागा आणि विचारपूर्वक केलेले उपक्रम.',
+      'hero.script': 'जाणीवपूर्वक जगण्यासाठी',
+      'hero.support': 'जाणीव, स्वायत्तता आणि सर्वांगीण कल्याणावर आधारित मानसशास्त्रीय आधार.',
+      'hero.explore': 'आमच्या सेवा पहा &rarr;',
+      'hero.touch': 'संवाद साधा',
       'hero.kicker': 'टेक २ कलेक्टिव्ह • दैनंदिन जीवनासाठी मानसशास्त्र',
       'hero.title': 'जाणीवपूर्वक जगण्यासाठी, <em>सामायिक जागा.</em>',
       'hero.premise': 'प्रौढत्वाचे (Adulting) कोणतेही मॅन्युअल नसते.',
@@ -101,11 +107,17 @@
       'nav.aspirants': 'Aspirants',
       'nav.projects': 'Projects',
       'nav.resources': 'Resources',
+      'nav.testimonials': 'Testimonials',
       'nav.contact': 'Contact',
-      'nav.cta': 'Get in Touch',
+      'nav.cta': 'Connect',
       'lang.toggle': 'मराठी',
 
       // Hero
+      'hero.briefline': 'Therapy, shared spaces and thoughtful projects for navigating adult life with more awareness.',
+      'hero.script': 'Enabling Intentional Living',
+      'hero.support': 'Psychological support rooted in awareness, agency and overall wellbeing.',
+      'hero.explore': 'Explore Our Offerings &rarr;',
+      'hero.touch': 'Get in Touch',
       'hero.kicker': 'TAKE2 COLLECTIVE • PSYCHOLOGY FOR EVERYDAY LIFE',
       'hero.title': 'Creating spaces for <em>intentional living.</em>',
       'hero.premise': 'Adulting doesn’t come with a manual.',
@@ -857,159 +869,10 @@
     }
   }
 
-  // --- Ambient Botanical Leaf Drift Canvas ---
-  function initBotanicalPetals() {
-    // Respect user motion preferences
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const existing = document.getElementById('botanicalDriftCanvas');
-      if (existing) existing.style.display = 'none';
-      return;
-    }
-
-    let canvas = document.getElementById('botanicalDriftCanvas');
-    if (!canvas) {
-      canvas = document.createElement('canvas');
-      canvas.id = 'botanicalDriftCanvas';
-      canvas.setAttribute('aria-hidden', 'true');
-      document.body.prepend(canvas);
-    }
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let animationFrameId = null;
-    let isTabVisible = true;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    // Palette: soft sage, warm honey gold, muted terracotta, olive
-    const leafColors = [
-      { r: 217, g: 216, b: 185 }, // sage (#D9D8B9)
-      { r: 214, g: 173, b: 84 },  // honey gold (#D6AD54)
-      { r: 185, g: 121, b: 80 },  // terracotta (#B97950)
-      { r: 104, g: 116, b: 73 }   // olive (#687449)
-    ];
-
-    const leafCount = 8;
-    const leaves = [];
-
-    function createLeaf(initialY = false) {
-      const color = leafColors[Math.floor(Math.random() * leafColors.length)];
-      return {
-        x: Math.random() * width,
-        y: initialY ? Math.random() * height : -20 - Math.random() * 50,
-        size: 6.5 + Math.random() * 7.5,
-        speedY: 0.28 + Math.random() * 0.36,
-        speedX: (Math.random() - 0.5) * 0.22,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.012 + Math.random() * 0.016,
-        swayAmplitude: 0.45 + Math.random() * 0.75,
-        tumblePhase: Math.random() * Math.PI * 2,
-        tumbleSpeed: 0.015 + Math.random() * 0.02,
-        rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.014,
-        opacity: 0.24 + Math.random() * 0.28,
-        color: color
-      };
-    }
-
-    for (let i = 0; i < leafCount; i++) {
-      leaves.push(createLeaf(true));
-    }
-
-    function drawLeaf(leaf) {
-      ctx.save();
-      ctx.translate(leaf.x, leaf.y);
-      ctx.rotate(leaf.rotation);
-      // Subtle 3D tumbling foreshortening as the leaf turns in air
-      const tilt = 0.58 + 0.42 * Math.cos(leaf.tumblePhase);
-      ctx.scale(tilt, 1);
-
-      // Draw graceful organic leaf shape with curved bezier
-      ctx.beginPath();
-      const s = leaf.size;
-      ctx.moveTo(0, -s);
-      ctx.bezierCurveTo(s * 0.7, -s * 0.3, s * 0.7, s * 0.5, 0, s);
-      ctx.bezierCurveTo(-s * 0.7, s * 0.5, -s * 0.7, -s * 0.3, 0, -s);
-      ctx.fillStyle = `rgba(${leaf.color.r}, ${leaf.color.g}, ${leaf.color.b}, ${leaf.opacity})`;
-      ctx.fill();
-
-      // Delicate center vein
-      ctx.beginPath();
-      ctx.moveTo(0, -s * 0.85);
-      ctx.lineTo(0, s * 0.85);
-      ctx.strokeStyle = `rgba(${leaf.color.r - 20}, ${leaf.color.g - 20}, ${leaf.color.b - 20}, ${leaf.opacity * 0.65})`;
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function animate() {
-      if (!isTabVisible) return;
-
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < leaves.length; i++) {
-        const leaf = leaves[i];
-        leaf.swayPhase += leaf.swaySpeed;
-        leaf.tumblePhase += leaf.tumbleSpeed;
-        leaf.x += Math.sin(leaf.swayPhase) * leaf.swayAmplitude + leaf.speedX;
-        leaf.y += leaf.speedY;
-        leaf.rotation += leaf.rotSpeed;
-
-        // Wrap around horizontally if blown off edge
-        if (leaf.x < -30) leaf.x = width + 20;
-        if (leaf.x > width + 30) leaf.x = -20;
-
-        // Reset to top when drifting past bottom
-        if (leaf.y > height + 30) {
-          leaves[i] = createLeaf(false);
-        }
-
-        drawLeaf(leaf);
-      }
-
-      animationFrameId = window.requestAnimationFrame(animate);
-    }
-
-    // Auto-pause when tab is hidden to conserve battery and CPU
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        isTabVisible = false;
-        if (animationFrameId) {
-          window.cancelAnimationFrame(animationFrameId);
-          animationFrameId = null;
-        }
-      } else {
-        isTabVisible = true;
-        if (!animationFrameId) {
-          animationFrameId = window.requestAnimationFrame(animate);
-        }
-      }
-    });
-
-    animationFrameId = window.requestAnimationFrame(animate);
-  }
-
   // --- Scroll Animations, Progress & Mobile Polish ---
   function initScrollExperience() {
     const progressLine = document.getElementById('scrollProgressLine');
     const header = document.querySelector('.site-header');
-    const leaves = document.querySelectorAll('.falling-leaf');
     const heroWindow = document.querySelector('.hero-window-wrapper');
     const heroShelf = document.querySelector('.hero-shelf-wrapper');
     const heroFurniture = document.querySelector('.hero-furniture-stage');
@@ -1058,14 +921,8 @@
         header.classList.toggle('is-scrolled', scrollTop > 20);
       }
 
-      // Subtle botanical leaf & living-room depth parallax in hero
+      // Subtle living-room depth parallax in hero
       if (!prefersReducedMotion && scrollTop < window.innerHeight * 1.1) {
-        if (leaves.length) {
-          leaves.forEach((leaf, i) => {
-            const speed = (i + 1) * 0.14;
-            leaf.style.transform = `translate3d(0, ${scrollTop * speed}px, 0) rotate(${scrollTop * 0.04}deg)`;
-          });
-        }
         if (heroWindow) {
           heroWindow.style.transform = `translate3d(0, ${scrollTop * 0.055}px, 0)`;
         }
@@ -1136,7 +993,6 @@
     initAnxietySlider();
     initCrisisToggle();
     initScrollExperience();
-    initBotanicalPetals();
   });
 
 })();

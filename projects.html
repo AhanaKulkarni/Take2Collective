@@ -7,7 +7,7 @@
   <title>Projects &amp; Collaborations | Take2 Collective</title>
   <meta name="description" content="Explore Take2 Collective projects connecting psychology with classical dance, board examination transitions, brain health, and education.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23606C38'/%3E%3Cpath d='M13 42c8-13 16-21 25-22 8-1 13 3 13 9 0 8-9 13-21 16' fill='none' stroke='%23E8DCC7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='17' r='5' fill='%23C66B3D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
@@ -18,43 +18,33 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Take2 Collective home">
+      <a class="brand" href="index.html" aria-label="Take 2 Collective home">
         Take<span class="brand-mark">2</span><span>Collective</span>
+        <svg class="brand-leaf" width="20" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true" style="margin-left: 4px;"><path d="M2,12 Q10,2 22,4 Q16,14 2,12 Z" fill="#69752D" opacity="0.75"/><path d="M2,12 Q11,8 20,5" stroke="#34452B" stroke-width="1.2" stroke-linecap="round"/></svg>
       </a>
-      
+
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="index.html" data-i18n="nav.home">Home</a>
-        <a href="index.html#about-founder" data-i18n="nav.about">About</a>
-        <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-        <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+        <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
         <a href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
         <a href="resources.html" data-i18n="nav.resources">Resources</a>
-        <a href="connect.html" data-i18n="nav.contact">Contact</a>
+        <a href="index.html#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle-btn" aria-label="Switch language to Marathi">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <span class="lang-label">मराठी</span>
-        </button>
-        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Get in Touch</a>
+        <button type="button" class="lang-toggle-btn" data-i18n="lang.toggle" aria-label="Switch to Marathi">मराठी</button>
+        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Connect</a>
       </div>
 
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           <a href="index.html" data-i18n="nav.home">Home</a>
-          <a href="index.html#about-founder" data-i18n="nav.about">About</a>
-          <a href="therapy.html" data-i18n="nav.offerings">Offerings</a>
-          <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+          <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
           <a href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
           <a href="resources.html" data-i18n="nav.resources">Resources</a>
-          <a href="connect.html" data-i18n="nav.contact">Contact</a>
-          <a class="mobile-cta-btn" href="connect.html">Get in Touch &rarr;</a>
+          <a href="index.html#client-testimonials" data-i18n="nav.testimonials">Testimonials</a>
+          <a class="mobile-cta-btn" href="connect.html" data-i18n="nav.cta">Connect</a>
         </nav>
       </details>
     </div>
@@ -112,6 +102,35 @@
         <figure class="reveal-on-scroll reveal-slide-right" style="margin: 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-cozy);">
           <img src="offer-projects.png" alt="A person developing ideas at a desk filled with books, illustrations and indoor plants" width="1536" height="1024">
         </figure>
+      </div>
+
+      <!-- 3 Large Illustrated Project Overview Cards (Reference Image 3) -->
+      <div class="wrap" style="margin-top: 44px; position: relative; z-index: 2;">
+        <div class="projects-three-grid reveal-stagger">
+          <a class="project-arch-overview-card" href="#project-brain">
+            <div class="project-arch-visual">
+              <img src="project-brain.png" alt="Brain Health and Mental Health" width="780" height="504">
+            </div>
+            <h3>Brain Health &times; Mental Health</h3>
+            <span class="text-link">Know More &rarr;</span>
+          </a>
+
+          <a class="project-arch-overview-card" href="#project-dance">
+            <div class="project-arch-visual">
+              <img src="project-dance.png" alt="Bharatanatyam for Mental Health" width="780" height="504">
+            </div>
+            <h3>Bharatanatyam for Mental Health</h3>
+            <span class="text-link">Know More &rarr;</span>
+          </a>
+
+          <a class="project-arch-overview-card" href="#project-boards">
+            <div class="project-arch-visual">
+              <img src="project-aspirants.png" alt="Beyond the Boards" width="780" height="504">
+            </div>
+            <h3>Beyond the Boards</h3>
+            <span class="text-link">Know More &rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -350,11 +369,11 @@
           </article>
         </div>
 
-        <div class="reveal-on-scroll" style="max-width: 820px; margin: 34px auto 0; text-align: center;">
-          <p style="font-size: 15.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px;">
+        <div class="beyond-closing-band reveal-on-scroll">
+          <p style="font-size: 15.5px; color: var(--text-primary); line-height: 1.7; margin-bottom: 12px;">
             The initiative is delivered through thematic workshops, multi-session modules and group engagements designed for students, parents and educators.
           </p>
-          <p style="font-size: 15.5px; color: var(--ink); line-height: 1.7; margin-bottom: 24px;">
+          <p style="font-size: 15.5px; color: var(--text-primary); line-height: 1.7; margin-bottom: 22px;">
             The larger intention is to make this journey about more than examination results: to help young people develop skills they can carry into the many transitions and challenges that lie ahead.
           </p>
           <a class="button button-primary" href="connect.html">Get in Touch &rarr;</a>
@@ -525,6 +544,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3.0"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>
