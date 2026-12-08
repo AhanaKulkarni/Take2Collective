@@ -107,84 +107,61 @@
       </div>
     </section>
 
-    <!-- BLOCK 1: Emergency / Crisis Support (Exact Notion Spec from Image 7) -->
-    <section class="section" id="crisis-support" style="background: var(--bg); border-bottom: 1px solid var(--line);">
+    <!-- BLOCK 1: Emergency / Crisis Support (Open Editorial Layout) -->
+    <section class="section crisis-editorial-section" id="crisis-support" style="background: var(--background); border-bottom: 1px solid var(--border-soft);">
       <div class="wrap">
-        <div class="crisis-support-box reveal-on-scroll">
-          <div class="crisis-header" id="crisisToggleHeader" style="cursor: pointer; user-select: none;">
-            <div>
-              <span class="eyebrow" style="color: var(--terracotta);">IMMEDIATE HELPLINES &middot; 24/7 SUPPORT</span>
-              <h2 style="font-size: clamp(24px, 3vw, 34px); margin: 6px 0 8px;">Emergency / Crisis Support</h2>
-              <p style="margin: 0; color: var(--muted); font-size: 14.5px;">
-                Free, confidential, round-the-clock psychological support across India. Click to view verified national contacts.
-              </p>
+        <div class="crisis-editorial-header reveal-on-scroll">
+          <span class="eyebrow" style="color: var(--terracotta);">IMMEDIATE HELPLINES &middot; 24/7 SUPPORT</span>
+          <h2 style="font-size: clamp(30px, 3.6vw, 44px); margin: 8px 0 12px;">Emergency / Crisis Support</h2>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 16px; max-width: 660px; line-height: 1.65;">
+            Free, confidential, round-the-clock psychological support across India. Click to view verified national contacts.
+          </p>
+        </div>
+
+        <div id="crisisHelplinesContent" class="crisis-editorial-grid reveal-stagger">
+          <!-- Helpline 1: Tele-MANAS -->
+          <article class="crisis-editorial-item">
+            <div class="crisis-item-meta">Government of India &middot; 24/7</div>
+            <h3>Tele-MANAS</h3>
+            <p>National Tele Mental Health Programme offering free, confidential 24/7 support in over 20 languages across all Indian states and Union Territories.</p>
+            <div class="crisis-tel-links">
+              <a class="crisis-tel-link" href="tel:14416">Call 14416 (Toll-Free)</a>
+              <span class="crisis-tel-sep" aria-hidden="true">&middot;</span>
+              <a class="crisis-tel-link" href="tel:18008914416">1800-891-4416</a>
             </div>
-            <button type="button" class="button button-outline" id="crisisToggleBtn" aria-expanded="true" style="white-space: nowrap; align-self: flex-start;">
-              Hide Helplines &uarr;
-            </button>
-          </div>
+          </article>
 
-          <div id="crisisHelplinesContent" class="helpline-grid" style="margin-top: 24px;">
-            <!-- Helpline 1: Tele-MANAS -->
-            <article class="helpline-card">
-              <span class="helpline-badge">Government of India &middot; 24/7</span>
-              <h3>Tele-MANAS</h3>
-              <p>National Tele Mental Health Programme offering free, confidential 24/7 support in over 20 languages across all Indian states and Union Territories.</p>
-              <div class="phone-numbers-list">
-                <a class="phone-link" href="tel:14416">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Call 14416 (Toll-Free)
-                </a>
-                <a class="phone-link" href="tel:18008914416">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  1800-891-4416
-                </a>
-              </div>
-            </article>
+          <!-- Helpline 2: KIRAN -->
+          <article class="crisis-editorial-item">
+            <div class="crisis-item-meta">Govt. Dept. of Empowerment &middot; 24/7</div>
+            <h3>KIRAN Helpline</h3>
+            <p>24/7 mental health rehabilitation helpline launched by the Ministry of Social Justice and Empowerment, serving individuals across 13 Indian languages.</p>
+            <div class="crisis-tel-links">
+              <a class="crisis-tel-link" href="tel:18005990019">Call 1800-599-0019 (Toll-Free)</a>
+            </div>
+          </article>
 
-            <!-- Helpline 2: KIRAN -->
-            <article class="helpline-card">
-              <span class="helpline-badge">Govt. Dept. of Empowerment &middot; 24/7</span>
-              <h3>KIRAN Helpline</h3>
-              <p>24/7 mental health rehabilitation helpline launched by the Ministry of Social Justice and Empowerment, serving individuals across 13 Indian languages.</p>
-              <div class="phone-numbers-list">
-                <a class="phone-link" href="tel:18005990019">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Call 1800-599-0019 (Toll-Free)
-                </a>
-              </div>
-            </article>
+          <!-- Helpline 3: Vandrevala Foundation -->
+          <article class="crisis-editorial-item">
+            <div class="crisis-item-meta">Crisis Intervention &middot; 24/7</div>
+            <h3>Vandrevala Foundation</h3>
+            <p>Round-the-clock free mental health crisis helpline offering compassionate, confidential emotional support and professional tele-counselling.</p>
+            <div class="crisis-tel-links">
+              <a class="crisis-tel-link" href="tel:9999666555">+91 9999 666 555</a>
+              <span class="crisis-tel-sep" aria-hidden="true">&middot;</span>
+              <a class="crisis-tel-link" href="tel:18602662345">1860-266-2345</a>
+            </div>
+          </article>
 
-            <!-- Helpline 3: Vandrevala Foundation -->
-            <article class="helpline-card">
-              <span class="helpline-badge">Crisis Intervention &middot; 24/7</span>
-              <h3>Vandrevala Foundation</h3>
-              <p>Round-the-clock free mental health crisis helpline offering compassionate, confidential emotional support and professional tele-counselling.</p>
-              <div class="phone-numbers-list">
-                <a class="phone-link" href="tel:9999666555">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  +91 9999 666 555
-                </a>
-                <a class="phone-link" href="tel:18602662345">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  1860-266-2345
-                </a>
-              </div>
-            </article>
-
-            <!-- Helpline 4: AASRA -->
-            <article class="helpline-card">
-              <span class="helpline-badge">Suicide Prevention &middot; 24/7</span>
-              <h3>AASRA</h3>
-              <p>Confidential active listening, emotional de-escalation, and non-judgmental crisis support for individuals going through deep distress or feeling suicidal.</p>
-              <div class="phone-numbers-list">
-                <a class="phone-link" href="tel:9820466726">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Call +91 98204 66726
-                </a>
-              </div>
-            </article>
-          </div>
+          <!-- Helpline 4: AASRA -->
+          <article class="crisis-editorial-item">
+            <div class="crisis-item-meta">Suicide Prevention &middot; 24/7</div>
+            <h3>AASRA</h3>
+            <p>Confidential active listening, emotional de-escalation, and non-judgmental crisis support for individuals going through deep distress or feeling suicidal.</p>
+            <div class="crisis-tel-links">
+              <a class="crisis-tel-link" href="tel:9820466726">Call +91 98204 66726</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -577,51 +554,59 @@
           </p>
         </div>
 
-        <div class="anxiety-reminder-cards-grid reveal-stagger">
-          <!-- Card 1 (Sage) -->
-          <article class="anxiety-reminder-card card-sage">
-            <div class="reminder-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        <div class="reminder-editorial-grid reveal-stagger">
+          <!-- Panel 1 (Delicate Botanical Heart) -->
+          <article class="reminder-editorial-panel panel-sage">
+            <div class="reminder-motif" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 38 C16 32 10 25 10 18 C10 13.5 13.5 10 18 10 C20.8 10 23 11.5 24 13.5 C25 11.5 27.2 10 30 10 C34.5 10 38 13.5 38 18 C38 25 32 32 24 38 Z" fill="#B47756" fill-opacity="0.22" stroke="#B47756" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 34 Q18 28 20 22" stroke="#737B42" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M13 28 Q9 24 14 21 Q17 25 13 28 Z" fill="#737B42" opacity="0.75"/>
+                <path d="M35 28 Q39 24 34 21 Q31 25 35 28 Z" fill="#737B42" opacity="0.75"/>
               </svg>
             </div>
             <h4>Anxiety is a feeling, not an instruction.</h4>
             <p>I don&rsquo;t have to act on every anxious thought.</p>
           </article>
 
-          <!-- Card 2 (Sand) -->
-          <article class="anxiety-reminder-card card-sand">
-            <div class="reminder-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="10" y1="15" x2="10" y2="9"></line>
-                <line x1="14" y1="15" x2="14" y2="9"></line>
+          <!-- Panel 2 (Pause Symbol Integrated into Botanical Leaves) -->
+          <article class="reminder-editorial-panel panel-sand">
+            <div class="reminder-motif" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="16" fill="#C49A58" fill-opacity="0.18" stroke="#74523C" stroke-width="1.4"/>
+                <line x1="20" y1="18" x2="20" y2="30" stroke="#344536" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="28" y1="18" x2="28" y2="30" stroke="#344536" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M36 14 Q42 8 42 15 Q38 18 36 14 Z" fill="#737B42" opacity="0.85"/>
+                <path d="M12 34 Q6 38 7 32 Q11 30 12 34 Z" fill="#737B42" opacity="0.75"/>
               </svg>
             </div>
             <h4>I can pause.</h4>
             <p>Pausing doesn&rsquo;t mean permanently avoiding something.</p>
           </article>
 
-          <!-- Card 3 (Terracotta) -->
-          <article class="anxiety-reminder-card card-terracotta">
-            <div class="reminder-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22v-9"></path>
-                <path d="M12 13a5 5 0 0 0 5-5c0-4-5-6-5-6s-5 2-5 6a5 5 0 0 0 5 5z"></path>
+          <!-- Panel 3 (Growing Plant) -->
+          <article class="reminder-editorial-panel panel-terracotta">
+            <div class="reminder-motif" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 39 V19" stroke="#344536" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M24 26 C16 24 12 18 15 13 C20 14 24 19 24 26 Z" fill="#DDE4D1" stroke="#737B42" stroke-width="1.4"/>
+                <path d="M24 21 C31 19 35 13 32 8 C27 9 24 14 24 21 Z" fill="#737B42" fill-opacity="0.45" stroke="#344536" stroke-width="1.4"/>
+                <path d="M16 39 H32" stroke="#B47756" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
             <h4>Discomfort is tolerable.</h4>
             <p>I don&rsquo;t need to fix every uncomfortable feeling.</p>
           </article>
 
-          <!-- Card 4 (Slate / Forest) -->
-          <article class="anxiety-reminder-card card-slate">
-            <div class="reminder-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          <!-- Panel 4 (Two People Offering Support) -->
+          <article class="reminder-editorial-panel panel-sage">
+            <div class="reminder-motif" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <circle cx="17" cy="17" r="4.5" fill="#C49A58" fill-opacity="0.35" stroke="#344536" stroke-width="1.5"/>
+                <circle cx="31" cy="18" r="4" fill="#B47756" fill-opacity="0.3" stroke="#344536" stroke-width="1.5"/>
+                <path d="M10 35 C10 28 13.5 24 17 24 C20.5 24 23 26.5 24 31" stroke="#344536" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M24 35 C25 28 27.5 24.5 31 24.5 C34.5 24.5 38 28 38 35" stroke="#737B42" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M20 28 Q24 25 28 28" stroke="#B47756" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
             </div>
             <h4>I can ask for support.</h4>
