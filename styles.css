@@ -6020,6 +6020,134 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+/* --- HOMEPAGE SERVICE NAVIGATION & WHAT WE OFFER (REFERENCE MATCH) --- */
+.offerings-strip-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.strip-botanical-accent {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.strip-botanical-accent.left {
+  left: -18px;
+}
+
+.strip-botanical-accent.right {
+  right: -18px;
+}
+
+.hero-offerings-strip .offering-strip-icon {
+  color: var(--terracotta);
+}
+
+.hero-offerings-strip .offering-strip-title {
+  font-family: var(--serif-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--forest-green);
+}
+
+.home-what-we-offer {
+  position: relative;
+  background: var(--background);
+  padding: clamp(44px, 5.5vw, 76px) 0;
+  border-bottom: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.home-offer-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.offer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--terracotta);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.offer-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--terracotta);
+}
+
+.home-offer-copy h2 {
+  font-family: var(--serif-display);
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.1;
+  color: var(--forest-green);
+  margin: 0 0 18px;
+  font-weight: 600;
+}
+
+.home-offer-copy .lead {
+  font-size: clamp(15.5px, 1.3vw, 18px);
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0;
+}
+
+.home-offer-visual {
+  position: relative;
+}
+
+.home-offer-organic-backdrop {
+  position: relative;
+  background: radial-gradient(ellipse at 54% 50%, rgba(221, 228, 209, 0.55) 0%, rgba(243, 235, 221, 0.65) 58%, transparent 82%);
+  border-radius: 260px 260px 40px 40px;
+  padding: 10px 6px 0;
+}
+
+.home-offer-organic-backdrop img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.offer-corner-leaf {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@media (max-width: 1120px) {
+  .strip-botanical-accent {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-offer-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .offer-corner-leaf {
+    display: none;
+  }
+}
+
 /* --- 7. Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
