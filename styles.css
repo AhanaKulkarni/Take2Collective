@@ -3552,6 +3552,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 
   .hero-illustrated-scene {
+    display: block;
     min-height: 500px;
   }
 
@@ -3613,9 +3614,14 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 
   .hero-room-artwork {
-    height: auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    object-position: center;
+    object-position: center bottom;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 
   .hero-overlay-copy {
@@ -3687,6 +3693,31 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     display: block;
     max-width: 100%;
     overflow-x: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-illustrated-scene {
+    display: block;
+  }
+
+  .hero-room-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .hero-overlay-copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    z-index: 1;
   }
 }
 
