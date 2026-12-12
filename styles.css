@@ -568,18 +568,30 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 .home-hero-cozy {
   position: relative;
   overflow: hidden;
-  background: #FAF2E6;
+  background: var(--background);
   border-bottom: 1px solid var(--border-soft);
-  padding: 0 0 clamp(20px, 2.5vw, 34px);
+  padding: 0 0 18px;
   text-align: center;
 }
 
 .hero-illustrated-scene {
   position: relative;
   width: 100%;
-  max-width: 1420px;
+  max-width: 1380px;
   margin: 0 auto;
   overflow: hidden;
+}
+
+.hero-illustrated-scene::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(248, 245, 234, 0) 0%, #F8F5EA 100%);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .hero-room-artwork {
@@ -587,16 +599,16 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   height: auto;
   display: block;
   object-fit: cover;
-  mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 3.5%, black 96.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3.5%, black 96.5%, transparent 100%);
 }
 
 .hero-overlay-copy {
   position: absolute;
-  top: clamp(14px, 3.5%, 32px);
+  top: clamp(12px, 3%, 28px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(560px, 44%);
+  width: min(580px, 45%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -609,24 +621,24 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   font-size: clamp(13px, 1.15vw, 16px);
   font-style: italic;
   color: var(--forest-green);
-  margin: 0 auto clamp(6px, 0.9vw, 12px);
+  margin: 0 auto clamp(6px, 0.8vw, 12px);
   max-width: 520px;
-  line-height: 1.38;
+  line-height: 1.35;
   font-weight: 500;
 }
 
 .hero-overlay-copy .hero-brand-title {
-  font-size: clamp(32px, 3.8vw, 56px);
-  line-height: 1.04;
+  font-size: clamp(36px, 4.3vw, 62px);
+  line-height: 1.02;
   margin: 0;
 }
 
 .hero-overlay-copy .hero-tagline-wrapper {
-  margin: clamp(4px, 0.6vw, 8px) 0 clamp(6px, 0.8vw, 10px);
+  margin: clamp(4px, 0.5vw, 8px) 0 clamp(6px, 0.7vw, 10px);
 }
 
 .hero-overlay-copy .hero-tagline-script {
-  font-size: clamp(18px, 1.75vw, 25px);
+  font-size: clamp(19px, 1.9vw, 27px);
 }
 
 .hero-overlay-copy .leaf-underline-flourish {
@@ -3715,26 +3727,27 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 /* --- HERO 5 OFFERINGS STRIP (Clean Flow, Unboxed per Mockup) --- */
 .hero-offerings-strip {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   flex-wrap: nowrap;
   gap: 0;
-  margin: 28px auto 0;
-  max-width: 1040px;
+  margin: 10px auto 0;
+  max-width: 980px;
   background: transparent;
   border: none;
   box-shadow: none;
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
 .offering-strip-item {
   flex: 1;
-  min-width: 170px;
+  min-width: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   text-align: center;
-  padding: 10px 14px;
+  padding: 8px 14px;
   position: relative;
   text-decoration: none;
   color: var(--moss);
@@ -5291,12 +5304,9 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 }
 
-.hero-support-statement {
-  animation: heroSubtleSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
-}
-
+.hero-support-statement,
 .hero-cta-group {
-  animation: heroSubtleSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  opacity: 1;
 }
 
 @keyframes heroSubtleSettle {
@@ -6079,21 +6089,23 @@ input:focus, textarea:focus, select:focus {
   font-size: 17px;
   font-weight: 600;
   color: var(--forest-green);
+  max-width: 118px;
+  line-height: 1.25;
 }
 
 .home-what-we-offer {
   position: relative;
   background: var(--background);
-  padding: clamp(44px, 5.5vw, 76px) 0;
+  padding: clamp(32px, 4.2vw, 54px) 0;
   border-bottom: 1px solid var(--border-soft);
   overflow: hidden;
 }
 
 .home-offer-split {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 0.88fr 1.12fr;
   align-items: center;
-  gap: clamp(28px, 4.5vw, 56px);
+  gap: clamp(24px, 4vw, 48px);
 }
 
 .offer-eyebrow {
