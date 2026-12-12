@@ -6046,6 +6046,32 @@ input:focus, textarea:focus, select:focus {
 
 .hero-offerings-strip .offering-strip-icon {
   color: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin-bottom: 8px;
+}
+
+.hero-offerings-strip .offering-strip-icon img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-leaf {
+  height: 15px;
+  width: auto;
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.home-offer-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .hero-offerings-strip .offering-strip-title {
