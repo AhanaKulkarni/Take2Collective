@@ -6395,3 +6395,34 @@ input:focus, textarea:focus, select:focus {
     opacity: 0.9 !important;
   }
 }
+
+/* --- Full landing-view room background --- */
+body.home-page {
+  isolation: isolate;
+  background-color: transparent;
+}
+
+body.home-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(248, 242, 232, 0.4), rgba(248, 242, 232, 0.4)),
+    url('hero-living-room.png') center / cover no-repeat;
+  pointer-events: none;
+}
+
+body.home-page .site-header:not(.is-scrolled) {
+  background: rgba(248, 242, 232, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.home-page .home-hero-cozy {
+  background: transparent;
+}
+
+body.home-page .hero-room-artwork {
+  opacity: 0;
+}
