@@ -3496,6 +3496,200 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 }
 
+/* --- Final responsive safeguards for every page --- */
+@media (max-width: 1120px) {
+  .wrap {
+    width: min(100% - 40px, 1160px);
+  }
+
+  .therapy-hero-grid,
+  .projects-hero-grid,
+  .resources-hero-grid,
+  .connect-hero-grid,
+  .page-hero .wrap[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-illustrated-scene {
+    min-height: 520px;
+  }
+
+  .hero-overlay-copy {
+    width: min(92%, 620px);
+  }
+}
+
+@media (max-width: 860px) {
+  .header-inner {
+    min-height: 68px;
+  }
+
+  .brand span:last-child {
+    display: none;
+  }
+
+  .section,
+  .section-pad {
+    padding-inline: 0;
+  }
+
+  .section-head {
+    align-items: flex-start;
+  }
+
+  .home-offer-split,
+  .offer-gallery,
+  .founder,
+  .contact-grid,
+  .projects-three-grid,
+  .ways-editorial-grid,
+  .project-detailed-grid,
+  .crisis-editorial-grid,
+  .resource-grid,
+  .collaborations-grid,
+  .split {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-illustrated-scene {
+    min-height: 500px;
+  }
+
+  .hero-overlay-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    margin: 56px auto 20px;
+    padding: 28px 24px;
+  }
+
+  .offerings-strip-wrap {
+    margin-top: 18px;
+  }
+
+  .hero-offerings-strip {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .offering-strip-item {
+    min-width: 150px;
+  }
+
+  .project-card,
+  .resource-card,
+  .crisis-editorial-item,
+  .concern-arch-card,
+  .ways-editorial-col {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 32px, 1160px);
+  }
+
+  .header-inner {
+    padding-inline: 16px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-toggle-btn {
+    padding-inline: 10px;
+  }
+
+  .mobile-nav summary {
+    padding-inline: 12px;
+  }
+
+  .hero-illustrated-scene {
+    min-height: 430px;
+  }
+
+  .hero-room-artwork {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .hero-overlay-copy {
+    margin-top: 32px;
+    padding: 22px 18px;
+  }
+
+  .hero-brand-title {
+    font-size: 38px;
+  }
+
+  .hero-tagline-script {
+    font-size: 20px;
+  }
+
+  .button-row,
+  .hero-cta-group {
+    width: 100%;
+  }
+
+  .projects-three-grid,
+  .ways-editorial-grid,
+  .concerns-cards-row,
+  .workshop-gallery-grid,
+  .social-cards-grid,
+  .project-boards-grid,
+  .adulting-flow-stream,
+  .articles-grid,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .page-hero {
+    padding: 40px 0 32px !important;
+  }
+
+  .page-hero figure,
+  .therapy-hero-grid figure,
+  .projects-hero-grid figure,
+  .resources-hero-grid figure,
+  .connect-hero-grid figure {
+    max-width: 100%;
+  }
+
+  .page-hero figure img,
+  .therapy-hero-grid figure img,
+  .projects-hero-grid figure img,
+  .resources-hero-grid figure img,
+  .connect-hero-grid figure img {
+    width: 100%;
+  }
+
+  .project-tag-list,
+  .edition-radio-row,
+  .segments-checkbox-grid,
+  .interest-checkbox-grid,
+  .crisis-tel-links {
+    flex-wrap: wrap;
+  }
+
+  .contact-form-card,
+  .newsletter-card,
+  .toolkit-flow-card,
+  .testimonial-slide {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .falling-leaf { display: none !important; }
   .cat-tail { animation: none !important; }
@@ -4350,7 +4544,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .concerns-cards-row {
     grid-template-columns: 1fr;
     max-width: 420px;
@@ -4373,12 +4567,15 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
   .hero-offerings-strip {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 18px 8px;
     background: transparent;
     border: none;
     box-shadow: none;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
   }
   .offering-strip-item:not(:last-child)::after {
     display: none;
@@ -4388,6 +4585,9 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     border-radius: var(--radius-sm);
     padding: 12px 8px;
     border: 1px solid rgba(104, 116, 73, 0.15);
+    width: 100%;
+    min-width: 0;
+    flex: initial;
   }
   .offering-strip-item:last-child {
     grid-column: span 2;
