@@ -5959,6 +5959,278 @@ input:focus, textarea:focus, select:focus {
   color: var(--text-secondary);
 }
 
+.anxiety-slider-box {
+  background: var(--sand-light);
+  border: 1px solid rgba(27, 69, 58, 0.14);
+  border-radius: var(--radius-soft);
+  padding: clamp(24px, 4vw, 38px);
+  margin: 28px 0;
+  box-shadow: 0 6px 22px rgba(27, 69, 58, 0.04);
+}
+
+.anxiety-range-slider {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #A8C69F 0%, #E3A857 50%, #C46D5E 100%);
+  outline: none;
+  margin: 20px 0 10px;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.anxiety-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--moss);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.anxiety-zone-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.anxiety-zone-pill.green { background: #DFEAD6; color: #1B453A; }
+.anxiety-zone-pill.amber { background: #FDE8CD; color: #9B5D13; }
+.anxiety-zone-pill.red { background: #F9D5CE; color: #9A2C18; }
+
+.anxiety-zone-card {
+  background: var(--card-background);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-soft);
+  margin-bottom: 22px;
+  overflow: visible;
+  box-shadow: var(--soft-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.anxiety-zone-card.green-zone {
+  background: #F4F7EE;
+  border-color: rgba(105, 117, 45, 0.35);
+}
+
+.anxiety-zone-card.amber-zone {
+  background: #FBF4E4;
+  border-color: rgba(197, 139, 69, 0.45);
+}
+
+.anxiety-zone-card.red-zone {
+  background: #FAF0EB;
+  border-color: rgba(169, 101, 53, 0.42);
+}
+
+.anxiety-zone-card.active-zone {
+  box-shadow: 0 12px 30px rgba(41, 41, 31, 0.08);
+}
+
+.zone-card-header {
+  padding: 22px 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.zone-badge-num {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 6px;
+}
+
+.zone-card-header h4 {
+  font-family: var(--serif-display);
+  font-size: 24px;
+  color: var(--forest-green);
+  margin: 0 0 6px;
+}
+
+.zone-focus-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.zone-score-badge {
+  background: var(--background);
+  border: 1px solid var(--border-soft);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--forest-green);
+  white-space: nowrap;
+}
+
+.zone-card-body {
+  padding: 22px 28px 26px;
+}
+
+.zone-strategy-list {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.zone-strategy-list li + li {
+  margin-top: 8px;
+}
+
+.zone-remember-callout {
+  background: var(--background);
+  border-left: 3px solid var(--olive-green);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.toolkit-steps-overview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px auto 34px;
+  max-width: 920px;
+}
+
+.toolkit-step-pill {
+  flex: 1 1 170px;
+  max-width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: var(--card-background);
+  border: 1px solid var(--border-soft);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.toolkit-step-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--olive-green);
+}
+
+.toolkit-step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sage-green);
+  color: var(--forest-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.toolkit-step-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toolkit-step-pill strong {
+  font-family: var(--serif-display);
+  font-size: 18px;
+  color: var(--forest-green);
+}
+
+.toolkit-step-pill span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.toolkit-step-arrow {
+  color: var(--terracotta);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.reminder-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 860px;
+  margin: 24px auto 0;
+}
+
+.reminder-editorial-panel {
+  border-radius: 18px;
+  padding: 24px 26px;
+  background: var(--background-secondary);
+  border-left: 3px solid var(--olive-green);
+}
+
+.reminder-editorial-panel.panel-sage {
+  background: rgba(221, 228, 209, 0.45);
+  border-left-color: var(--olive-green);
+}
+
+.reminder-editorial-panel.panel-sand {
+  background: rgba(243, 235, 221, 0.72);
+  border-left-color: var(--antique-gold);
+}
+
+.reminder-editorial-panel.panel-terracotta {
+  background: rgba(180, 119, 86, 0.1);
+  border-left-color: var(--terracotta);
+}
+
+.reminder-motif {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+}
+
+.reminder-editorial-panel h4 {
+  font-family: var(--serif-display);
+  font-size: 22px;
+  color: var(--forest-green);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.reminder-editorial-panel p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.potted-plant-reminder-card {
+  max-width: 780px;
+  margin: 32px auto 0;
+  background: var(--card-background);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 28px 32px;
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+}
+
 .project-offered-item .offered-icon {
   width: 36px;
   height: 36px;
@@ -5983,6 +6255,12 @@ input:focus, textarea:focus, select:focus {
   }
   .crisis-editorial-grid {
     grid-template-columns: 1fr;
+  }
+  .reminder-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolkit-step-arrow {
+    display: none;
   }
   .projects-hero-grid,
   .resources-hero-grid,

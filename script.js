@@ -665,6 +665,116 @@
     'Curated list coming soon': 'निवडक यादी लवकरच उपलब्ध होईल',
     'Articles': 'लेख',
     'Movies / Series': 'चित्रपट / मालिका',
+    'Anxiety Kit ↓': 'चिंता व्यवस्थापन किट ↓',
+    'PRACTICAL REGULATION TOOLKIT': 'व्यावहारिक नियमन साधनपेटी',
+    'My Anxiety Regulation Kit': 'माझी चिंता नियमन साधनपेटी',
+    'The goal isn’t to eliminate anxiety. It’s to learn how to respond to it.': 'चिंता पूर्णपणे नाहीशी करणे हा उद्देश नाही. तिला कसा प्रतिसाद द्यायचा हे शिकणे महत्त्वाचे आहे.',
+    'Anxiety is a normal human response. Sometimes it feels manageable; at other times, it can feel overwhelming. This toolkit helps you recognise what you’re experiencing, understand the intensity of your anxiety and identify strategies that might help in that moment.': 'चिंता ही मानवी स्वाभाविक प्रतिक्रिया आहे. कधी ती हाताळण्याजोगी वाटते, तर कधी भारावून टाकू शकते. या साधनपेटीमुळे तुम्ही काय अनुभवत आहात हे ओळखणे, चिंतेची तीव्रता समजून घेणे आणि त्या क्षणी उपयुक्त ठरू शकणाऱ्या पद्धती शोधणे शक्य होते.',
+    '(Shared as a psychoeducational resource for reflection and self-regulation. Not an exclusive Take2 Collective copyright.)': '(चिंतन आणि स्व-नियमनासाठी मानसशैक्षणिक साधन म्हणून सामायिक. हे टेक २ कलेक्टिव्हचे विशेष कॉपीराइट साहित्य नाही.)',
+    'A few things to remember:': 'लक्षात ठेवण्यासारख्या काही गोष्टी:',
+    'You don’t have to bring your anxiety down to zero.': 'चिंता पूर्णपणे शून्यावर आणणे आवश्यक नाही.',
+    'You don’t need to feel completely calm to get through a situation.': 'एखाद्या परिस्थितीतून मार्ग काढण्यासाठी पूर्ण शांत वाटणे गरजेचे नाही.',
+    'Moving from a 9 to a 6 is progress. Moving from a 6 to a 4 is progress too.': '९ वरून ६ पर्यंत येणे ही प्रगती आहे. ६ वरून ४ पर्यंत येणेही प्रगतीच आहे.',
+    'You’re building your capacity to experience anxiety without being consumed by it.': 'चिंतेने पूर्णपणे व्यापून न जाता तिचा अनुभव घेण्याची क्षमता तुम्ही विकसित करत आहात.',
+    'Step 1': 'पायरी १',
+    'Check in': 'स्वतःची विचारपूस करा',
+    'Step 2': 'पायरी २',
+    'Find your zone': 'तुमची अवस्था ओळखा',
+    'Step 3': 'पायरी ३',
+    'Check in again': 'पुन्हा स्वतःची विचारपूस करा',
+    'Step 4': 'पायरी ४',
+    'Take this reminder with you': 'ही आठवण सोबत ठेवा',
+    'Step 1 · Check in with yourself': 'पायरी १ · स्वतःची विचारपूस करा',
+    'On a scale of 0–10, how anxious are you feeling right now?': '० ते १० च्या मोजपट्टीवर, आत्ता तुम्हाला किती चिंता जाणवते?',
+    '0 · Calm': '० · शांत',
+    '5 · Uncomfortable': '५ · अस्वस्थ',
+    '10 · Extremely overwhelmed': '१० · अत्यंत भारावलेले',
+    'This is an estimate, not a test. You don’t need to get the number exactly right.': 'हा अंदाज आहे, परीक्षा नाही. अचूक आकडा सांगण्याची गरज नाही.',
+    'View full scale descriptions ↓': 'मोजपट्टीचे संपूर्ण वर्णन पहा ↓',
+    'Calm and comfortable': 'शांत आणि आरामदायी',
+    'Some anxiety, but manageable': 'थोडी चिंता, पण हाताळण्याजोगी',
+    'Uncomfortable; thoughts and physical sensations becoming noticeable': 'अस्वस्थ; विचार आणि शारीरिक संवेदना जाणवू लागतात',
+    'Overwhelmed; difficult to focus or think clearly': 'भारावलेले; लक्ष केंद्रित करणे किंवा स्पष्ट विचार करणे कठीण',
+    'Extremely overwhelmed; difficult to process, communicate or make decisions': 'अत्यंत भारावलेले; समजून घेणे, संवाद साधणे किंवा निर्णय घेणे कठीण',
+    'Step 2 · Find your zone': 'पायरी २ · तुमची अवस्था ओळखा',
+    'Strategies matched to your anxiety level': 'चिंतेच्या पातळीनुसार उपाय',
+    'Choose the section that reflects where you are right now. Regulation comes before problem-solving.': 'तुमची सध्याची अवस्था दर्शवणारा विभाग निवडा. समस्या सोडवण्यापूर्वी नियमन महत्त्वाचे आहे.',
+    '01 · GREEN ZONE': '०१ · हिरवा विभाग',
+    'I’m relatively okay. I have the capacity to engage.': 'मी तुलनेने ठीक आहे. सहभागी होण्याची क्षमता माझ्यात आहे.',
+    'Focus: Maintain regulation and build awareness.': 'लक्ष: नियमन टिकवणे आणि जाणीव विकसित करणे.',
+    'Score: 0–3': 'गुण: ०–३',
+    'What might help:': 'काय मदत करू शकते:',
+    'Stay connected to your routine:': 'तुमच्या दिनचर्येशी जोडलेले रहा:',
+    'regular meals, sleep, movement and everyday activities.': 'नियमित जेवण, झोप, हालचाल आणि दैनंदिन कामे.',
+    'Understand your thoughts:': 'तुमचे विचार समजून घ्या:',
+    'notice what’s making you anxious. Is it happening now, or are you anticipating something?': 'कशामुळे चिंता होते ते लक्षात घ्या. ते आत्ता घडत आहे की तुम्ही एखाद्या गोष्टीची अपेक्षा करत आहात?',
+    'Take small steps towards discomfort:': 'अस्वस्थतेच्या दिशेने छोटी पावले टाका:',
+    'gently approach something you’ve been avoiding.': 'तुम्ही टाळत असलेल्या गोष्टीकडे हळुवारपणे वळा.',
+    'Engage your attention:': 'लक्ष दुसरीकडे गुंतवा:',
+    'walk, listen to music, journal, spend time outdoors or do something creative.': 'चाला, संगीत ऐका, लिहा, बाहेर वेळ घालवा किंवा काहीतरी सर्जनशील करा.',
+    'Practise grounding:': 'ग्राउंडिंगचा सराव करा:',
+    'notice five things around you, your feet on the floor and your surroundings.': 'आजूबाजूच्या पाच गोष्टी, जमिनीवरचे पाय आणि परिसराकडे लक्ष द्या.',
+    'Remember: Regulation is a capacity you build even when you aren’t struggling.': 'लक्षात ठेवा: अडचण नसतानाही नियमनाची क्षमता विकसित करता येते.',
+    '02 · AMBER ZONE': '०२ · पिवळा विभाग',
+    'My anxiety is increasing. I need to pause and regulate.': 'माझी चिंता वाढत आहे. मला थांबून स्वतःचे नियमन करणे आवश्यक आहे.',
+    'Focus: Interrupt escalation and create some breathing room.': 'लक्ष: वाढता ताण थांबवणे आणि थोडी मोकळीक निर्माण करणे.',
+    'Score: 4–8': 'गुण: ४–८',
+    'Create physical space:': 'शारीरिक मोकळीक निर्माण करा:',
+    'step away temporarily, find a quieter environment and reduce stimulation.': 'थोडा वेळ दूर व्हा, शांत जागा शोधा आणि उत्तेजना कमी करा.',
+    'Move your body:': 'शरीर हलवा:',
+    'walk slowly, stretch, shake out your hands or try repetitive gentle movement.': 'हळू चाला, अंग ताणून घ्या, हात हलवा किंवा सौम्य पुनरावृत्तीच्या हालचाली करा.',
+    'Use sensory grounding:': 'संवेदनांद्वारे ग्राउंडिंग करा:',
+    'hold a cool water bottle, wash your hands or notice the texture and weight of a familiar object.': 'थंड पाण्याची बाटली धरा, हात धुवा किंवा परिचित वस्तूचा पोत व वजन जाणून घ्या.',
+    'Work with your breathing:': 'श्वासावर लक्ष द्या:',
+    'try gentle, unforced breathing with a slightly longer exhale, if comfortable.': 'सोयीचे वाटल्यास, श्वास बाहेर सोडण्याचा कालावधी थोडा वाढवून सहज श्वास घ्या.',
+    'Reconnect with the present:': 'वर्तमानाशी पुन्हा जोडा:',
+    'name five things you see, three sounds you hear and feel your feet against the floor.': 'दिसणाऱ्या पाच गोष्टी आणि ऐकू येणारे तीन आवाज ओळखा; जमिनीशी पायांचा स्पर्श जाणवा.',
+    'Reach out:': 'कोणाशी तरी संपर्क साधा:',
+    'contact someone you trust. You don’t necessarily need advice; their presence may be enough.': 'विश्वासू व्यक्तीशी संपर्क साधा. सल्ल्याची गरज नाही; त्यांची सोबतही पुरेशी असू शकते.',
+    'Things to tell yourself:': 'स्वतःला सांगण्यासारख्या गोष्टी:',
+    'I don’t have to figure everything out right now.': 'मला आत्ताच सगळे समजून घेण्याची गरज नाही.',
+    'I can take a pause before responding.': 'उत्तर देण्यापूर्वी मी थोडा विराम घेऊ शकतो/शकते.',
+    'I don’t need to solve this immediately.': 'हे लगेच सोडवण्याची गरज नाही.',
+    'This feeling is uncomfortable, but I can give myself time.': 'ही भावना अस्वस्थ करणारी आहे, पण मी स्वतःला वेळ देऊ शकतो/शकते.',
+    'Remember: You don’t have to feel completely calm before deciding what to do next.': 'लक्षात ठेवा: पुढे काय करायचे हे ठरवण्यापूर्वी पूर्ण शांत वाटणे आवश्यक नाही.',
+    '03 · RED ZONE': '०३ · लाल विभाग',
+    'I’m extremely overwhelmed. Regulation comes first.': 'मी अत्यंत भारावलेलो/भारावलेली आहे. आधी नियमन महत्त्वाचे आहे.',
+    'Focus: Immediate safety, comfort and support. No problem-solving required right now.': 'लक्ष: तातडीची सुरक्षितता, आराम आणि आधार. आत्ता समस्या सोडवण्याची गरज नाही.',
+    'Score: 9–10': 'गुण: ९–१०',
+    'Step away from the trigger:': 'ताण वाढवणाऱ्या गोष्टीपासून दूर व्हा:',
+    'postpone difficult conversations, responses and important decisions.': 'कठीण संवाद, उत्तरे आणि महत्त्वाचे निर्णय पुढे ढकला.',
+    'Find a comfortable position:': 'आरामदायी स्थिती निवडा:',
+    'sit with your back supported or lie down somewhere safe. Choose what feels comfortable.': 'पाठ टेकवून बसा किंवा सुरक्षित जागी झोपा. तुम्हाला जे सोयीचे वाटेल ते निवडा.',
+    'Use familiar sensory experiences:': 'परिचित संवेदनांचा आधार घ्या:',
+    'hold something soft, use a comforting blanket or focus on one familiar sound.': 'मऊ वस्तू धरा, आरामदायी चादर घ्या किंवा परिचित आवाजावर लक्ष केंद्रित करा.',
+    'Allow your body some space:': 'शरीराला थोडी मोकळीक द्या:',
+    'cry if you need to, stretch gently, walk slowly or rest.': 'गरज वाटल्यास रडा, हळुवारपणे अंग ताणा, हळू चाला किंवा विश्रांती घ्या.',
+    'Reduce what you need to process:': 'एकावेळी समजून घ्यायच्या गोष्टी कमी करा:',
+    'avoid scrolling, repeatedly analysing what happened or trying to find immediate solutions.': 'स्क्रोल करणे, घडलेल्या गोष्टींचे वारंवार विश्लेषण करणे किंवा लगेच उपाय शोधणे टाळा.',
+    'Seek support:': 'आधार घ्या:',
+    'contact someone you trust and ask them to stay with you or talk for a while.': 'विश्वासू व्यक्तीशी संपर्क साधा आणि काही वेळ तुमच्यासोबत राहण्यास किंवा बोलण्यास सांगा.',
+    'You could say:': 'तुम्ही असे म्हणू शकता:',
+    '“I’m feeling very anxious right now. I don’t need solutions. I just need some time and support.”': '“मला आत्ता खूप चिंता वाटत आहे. मला उपाय नकोत. मला फक्त थोडा वेळ आणि आधार हवा आहे.”',
+    'Remember: You don’t have to rush this process. Moving from a 10 to an 8 is progress.': 'लक्षात ठेवा: या प्रक्रियेत घाई करण्याची गरज नाही. १० वरून ८ पर्यंत येणे ही प्रगती आहे.',
+    'Step 3 · Check in again': 'पायरी ३ · पुन्हा स्वतःची विचारपूस करा',
+    'Reassess your anxiety and decide what you need next': 'चिंतेचा पुन्हा अंदाज घ्या आणि पुढे कशाची गरज आहे ते ठरवा',
+    'Pause for a breath. Move the slider above to see where your nervous system is resting now. Did it move from an 8 to a 6? That is meaningful progress.': 'एक श्वास घेण्यासाठी थांबा. तुमची मज्जासंस्था आता कोणत्या अवस्थेत आहे हे पाहण्यासाठी वरील स्लायडर हलवा. ८ वरून ६ पर्यंत आली का? ही अर्थपूर्ण प्रगती आहे.',
+    'Check in on the slider ↑': 'स्लायडरवर पुन्हा तपासा ↑',
+    'Step 4 · Things to remember': 'पायरी ४ · लक्षात ठेवण्यासारख्या गोष्टी',
+    'A small collection of statements to revisit when anxiety shows up.': 'चिंता जाणवताना पुन्हा वाचण्यासाठी काही छोटी वाक्ये.',
+    'Anxiety is a feeling, not an instruction.': 'चिंता ही भावना आहे, आदेश नाही.',
+    'I don’t have to act on every anxious thought.': 'प्रत्येक चिंताग्रस्त विचारानुसार कृती करणे आवश्यक नाही.',
+    'I can pause.': 'मी थांबू शकतो/शकते.',
+    'Pausing doesn’t mean permanently avoiding something.': 'थांबणे म्हणजे एखादी गोष्ट कायमची टाळणे नव्हे.',
+    'Discomfort is tolerable.': 'अस्वस्थता सहन करता येते.',
+    'I don’t need to fix every uncomfortable feeling.': 'प्रत्येक अस्वस्थ भावना लगेच दूर करण्याची गरज नाही.',
+    'I can ask for support.': 'मी आधार मागू शकतो/शकते.',
+    'I don’t have to navigate everything alone.': 'प्रत्येक गोष्टीतून एकट्याने मार्ग काढण्याची गरज नाही.',
+    'A reminder to myself': 'स्वतःसाठी एक आठवण',
+    'Making space for anxiety': 'चिंतेसाठी जागा निर्माण करणे',
+    '“I am learning to make space for anxiety, rather than allowing it to take over.': '“चिंतेला माझ्यावर ताबा मिळू देण्याऐवजी तिच्यासाठी जागा निर्माण करायला मी शिकत आहे.',
+    'I don’t need to get everything right today. Every time I pause, notice what is happening and respond differently, I am building a new capacity.”': 'आज प्रत्येक गोष्ट योग्य करणे आवश्यक नाही. प्रत्येक वेळी मी थांबतो/थांबते, काय घडत आहे ते पाहतो/पाहते आणि वेगळा प्रतिसाद देतो/देते, तेव्हा नवी क्षमता विकसित करतो/करते.”',
+    'A reminder from Take Two Collective': 'टेक टू कलेक्टिव्हची आठवण',
     'Therapeutic Support': 'थेरपी सहाय्य',
     'Looking for ongoing personal support?': 'सातत्यपूर्ण वैयक्तिक आधार हवा आहे का?',
     'If you’re seeking a thoughtful, collaborative space to explore these patterns in depth, learn more about Prachiti’s lifespan counselling practice.': 'या पद्धतींचा सखोल शोध घेण्यासाठी विचारपूर्वक आणि सहकार्यात्मक जागा हवी असल्यास, प्रचितीच्या आयुष्यभराच्या समुपदेशन सेवांबद्दल अधिक जाणून घ्या.',
@@ -1664,6 +1774,61 @@
     });
   }
 
+  // --- Interactive Anxiety Regulation Slider (Resources Page) ---
+  function initAnxietySlider() {
+    const slider = document.getElementById('anxietyRangeSlider');
+    const display = document.getElementById('anxietyValueDisplay');
+    const pill = document.getElementById('zoneIndicatorPill');
+    const rangeText = document.getElementById('zoneScoreRange');
+    const msg = document.getElementById('zoneDynamicMessage');
+    const zoneGreen = document.getElementById('zone-green');
+    const zoneAmber = document.getElementById('zone-amber');
+    const zoneRed = document.getElementById('zone-red');
+
+    if (!slider) return;
+
+    function updateAnxietyState(val) {
+      const score = parseInt(val, 10);
+      if (display) display.textContent = `${score}/10`;
+
+      [zoneGreen, zoneAmber, zoneRed].forEach(zone => {
+        if (zone) zone.classList.remove('active-zone');
+      });
+
+      if (score <= 3) {
+        if (pill) {
+          pill.className = 'anxiety-zone-pill green';
+          setLocalizedText(pill, 'Green zone', 'हिरवा विभाग');
+        }
+        setLocalizedText(rangeText, '(Score: 0 to 3)', '(गुण: ० ते ३)');
+        setLocalizedText(msg, "I'm relatively okay. I have the capacity to engage.", 'मी तुलनेने ठीक आहे. सहभागी होण्याची क्षमता माझ्यात आहे.');
+        if (zoneGreen) zoneGreen.classList.add('active-zone');
+      } else if (score <= 8) {
+        if (pill) {
+          pill.className = 'anxiety-zone-pill amber';
+          setLocalizedText(pill, 'Amber zone', 'पिवळा विभाग');
+        }
+        setLocalizedText(rangeText, '(Score: 4 to 8)', '(गुण: ४ ते ८)');
+        setLocalizedText(msg, 'Your anxiety is increasing. A pause may help before you engage further.', 'तुमची चिंता वाढत आहे. पुढे सहभागी होण्यापूर्वी थोडा विराम उपयुक्त ठरू शकतो.');
+        if (zoneAmber) zoneAmber.classList.add('active-zone');
+      } else {
+        if (pill) {
+          pill.className = 'anxiety-zone-pill red';
+          setLocalizedText(pill, 'Red zone', 'लाल विभाग');
+        }
+        setLocalizedText(rangeText, '(Score: 9 to 10)', '(गुण: ९ ते १०)');
+        setLocalizedText(msg, "I'm extremely overwhelmed. Regulation comes first.", 'मी अत्यंत भारावलेलो/भारावलेली आहे. आधी नियमन महत्त्वाचे आहे.');
+        if (zoneRed) zoneRed.classList.add('active-zone');
+      }
+    }
+
+    slider.addEventListener('input', function () {
+      updateAnxietyState(this.value);
+    });
+
+    updateAnxietyState(slider.value);
+  }
+
   // --- Crisis Helplines Collapsible Toggle ---
   function initCrisisToggle() {
     const toggleBtn = document.getElementById('crisisToggleBtn');
@@ -1848,6 +2013,7 @@
     initNewsletterForm();
     initContactForm();
     initTestimonialSlider();
+    initAnxietySlider();
     initCrisisToggle();
     initScrollExperience();
     applyPageTextTranslations(currentLang);
