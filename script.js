@@ -52,7 +52,7 @@
       'offers.caption': 'टेक २ ही नव्याने सुरुवात करण्याची जागा आहे.',
       'home.offer.eyebrow': 'आमच्या सेवा',
       'home.offer.title': 'शोधण्यासाठी,<br>समजून घेण्यासाठी आणि प्रक्रिया करण्यासाठीची जागा.',
-      'home.offer.lead': 'एखादी समस्या, प्रश्न, आयुष्यातील बदल किंवा काहीतरी ठीक नसल्याची भावना—यांपासून थेरपीची सुरुवात होऊ शकते.',
+      'home.offer.lead': 'एखादी समस्या, प्रश्न, आयुष्यातील बदल किंवा काहीतरी ठीक नसल्याची भावना,यांपासून थेरपीची सुरुवात होऊ शकते.',
       'home.offer.book': 'प्रारंभिक सत्रासाठी नोंदणी करा',
       'home.offer.how': 'हे कसे कार्य करते',
       'offers.01.title': 'थेरपी',
@@ -259,15 +259,13 @@
     'Self-Understanding': 'स्व-समज',
     'Resilience': 'स्थिरता',
     'Resources & Reflections': 'संसाधने व चिंतन',
-    'Support when you need it.': 'तुम्हाला गरज असताना आधार.',
+    'Resources: Podcasts, Articles, Movies / Series': 'संसाधने: पॉडकास्ट, लेख, चित्रपट / मालिका',
     'Emergency / Crisis Support': 'आणीबाणी / संकटकालीन सहाय्य',
     'Emergency Helplines': 'आणीबाणी हेल्पलाइन',
     'Emotion Wheel': 'भावना चक्र',
     'Resources List': 'संसाधनांची यादी',
-    'Anxiety Kit': 'चिंता व्यवस्थापन किट',
     'The Take2 Emotion Wheel': 'टेक २ भावना चक्र',
     'Curated Resources': 'निवडक संसाधने',
-    'Your Anxiety Regulation Toolkit': 'तुमची चिंता नियमन किट',
     'Connect with Take2': 'टेक २ सोबत संवाद साधा',
     'Start with a conversation.': 'संवादापासून सुरुवात करा.',
     'Looking for therapy?': 'थेरपीची आवश्यकता आहे का?',
@@ -347,18 +345,6 @@
     'Aspirant Journal': 'अ‍ॅस्परंट्सांची नोंद',
     'Writings for the Exam Journey': 'परीक्षा प्रवासासाठी लेख',
     'Aspirant Story': 'अ‍ॅस्परंट्सची कथा',
-    'Green zone': 'हरित क्षेत्र',
-    'Amber zone': 'पिवळे क्षेत्र',
-    'Red zone': 'लाल क्षेत्र',
-    '(Score: 0 to 3)': '(गुण: ० ते ३)',
-    '(Score: 4 to 8)': '(गुण: ४ ते ८)',
-    '(Score: 9 to 10)': '(गुण: ९ ते १०)',
-    "I'm relatively okay. I have the capacity to engage.":
-      'मी तुलनेने ठीक आहे. मला सहभागासाठी क्षमता आहे.',
-    'Your anxiety is increasing. A pause may help before you engage further.':
-      'तुमची चिंता वाढत आहे. पुढे सहभागी होण्यापूर्वी थोडा विराम उपयुक्त ठरू शकतो.',
-    "I'm extremely overwhelmed. Regulation comes first.":
-      'मी अत्यंत भारावलेला/भारावलेली आहे. आधी शांतता व नियमन आवश्यक आहे.',
     'Hide Helplines': 'हेल्पलाइन लपवा',
     'Show Helplines': 'हेल्पलाइन दाखवा',
     'Read Essay': 'लेख वाचा',
@@ -387,7 +373,7 @@
     'WHAT WE OFFER': 'आमच्या सेवा',
     'What Take2 Offers': 'टेक २च्या सेवा',
     'Spaces, experiences and resources for navigating the many dimensions of adult life.': 'प्रौढ जीवनातील विविध पैलूंचा प्रवास करण्यासाठी जागा, अनुभव आणि संसाधने.',
-    'Five ways to pause, connect and grow: tailored for personal, community, and reflective needs.': 'थांबण्यासाठी, जोडले जाण्यासाठी आणि वाढण्यासाठी पाच मार्ग—वैयक्तिक, सामुदायिक आणि चिंतनशील गरजांसाठी.',
+    'Five ways to pause, connect and grow: tailored for personal, community, and reflective needs.': 'थांबण्यासाठी, जोडले जाण्यासाठी आणि वाढण्यासाठी पाच मार्ग,वैयक्तिक, सामुदायिक आणि चिंतनशील गरजांसाठी.',
     'Personal spaces for reflection, psychological support and self-understanding.': 'चिंतन, मानसशास्त्रीय आधार आणि आत्मसमजासाठी वैयक्तिक जागा.',
     'Learn More': 'अधिक जाणून घ्या',
     'Shared spaces to learn, reflect, connect and explore alongside others.': 'इतरांसोबत शिकण्यासाठी, चिंतन करण्यासाठी, जोडले जाण्यासाठी आणि शोध घेण्यासाठी सामायिक जागा.',
@@ -415,7 +401,7 @@
     'Figuring life out isn\'t a one-time process.': 'आयुष्य समजून घेणे ही एकदाच होणारी प्रक्रिया नाही.',
     'We grow. Life changes around us. New experiences ask us to reconsider what we want, what we need, and who we\'re becoming.': 'आपण वाढतो. आपल्या आजूबाजूचे आयुष्य बदलते. नवे अनुभव आपल्याला काय हवे आहे, कशाची गरज आहे आणि आपण कोण बनत आहोत याचा पुन्हा विचार करायला लावतात.',
     'A Take Two isn\'t about starting over. It\'s about continuing with greater awareness.': 'टेक टू म्हणजे पुन्हा सुरुवात करणे नव्हे. अधिक जाणीवेने पुढे चालू ठेवणे होय.',
-    'It\'s the space between living automatically and living intentionally: a space to reflect, learn, connect, experiment and choose how we want to live.': 'आपोआप जगणे आणि जाणीवपूर्वक जगणे यांमधली ही जागा आहे—चिंतन, शिकणे, जोडले जाणे, प्रयोग करणे आणि कसे जगायचे हे निवडण्यासाठीची जागा.',
+    'It\'s the space between living automatically and living intentionally: a space to reflect, learn, connect, experiment and choose how we want to live.': 'आपोआप जगणे आणि जाणीवपूर्वक जगणे यांमधली ही जागा आहे,चिंतन, शिकणे, जोडले जाणे, प्रयोग करणे आणि कसे जगायचे हे निवडण्यासाठीची जागा.',
     '"We pause to reconsider what we want, what we need, and who we are becoming."': '“आपल्याला काय हवे आहे, कशाची गरज आहे आणि आपण कोण बनत आहोत याचा पुन्हा विचार करण्यासाठी आपण थांबतो.”',
     'REFLECT': 'चिंतन',
     'LEARN': 'शिका',
@@ -434,7 +420,6 @@
     'Evidence-based emotional frameworks, 24/7 helplines, and short reflective essays to pause and return to.': 'पुराव्यावर आधारित भावनिक चौकट, २४/७ हेल्पलाइन आणि थांबून पुन्हा पाहण्यासाठी छोटे चिंतनपर लेख.',
     'Emergency Support': 'आणीबाणी सहाय्य',
     'Crisis & Immediate Helplines': 'संकटकालीन व तातडीच्या हेल्पलाइन',
-    'Verified, free, 24/7 support lines across India including Tele-MANAS (14416), KIRAN (1800-599-0019), and AASRA.': 'टेली-मानस (१४४१६), किरण (१८००-५९९-००१९) आणि आसरा यांसह भारतभरातील पडताळलेल्या, मोफत, २४/७ सहाय्य सेवा.',
     'Access Verified Helplines →': 'पडताळलेल्या हेल्पलाइन वापरा →',
     'Interactive Tool': 'परस्परसंवादी साधन',
     'The Emotion Wheel': 'भावना चक्र',
@@ -450,15 +435,15 @@
     'Visit Full Resource Library →': 'संपूर्ण संसाधन संग्रह पहा →',
     'Client Testimonials': 'क्लायंटचे अनुभव',
     '27 F, Freelancer, Canada': '२७ वर्षे, महिला, स्वतंत्र व्यावसायिक, कॅनडा',
-    'This was my first time doing therapy consistently and I had a really positive experience. She created a safe space where I felt I could talk about anything. She\'s very easy and fun to talk to, while also being thoughtful, focused and very organised, something I really appreciate.': 'नियमित थेरपी घेण्याची ही माझी पहिलीच वेळ होती आणि अनुभव खूप सकारात्मक होता. तिने अशी सुरक्षित जागा निर्माण केली जिथे मला कोणत्याही विषयावर बोलता येत होते. तिच्याशी बोलणे सहज आणि आनंददायी आहे; त्याचबरोबर ती विचारशील, लक्ष केंद्रित करणारी आणि अतिशय व्यवस्थित आहे—ज्याची मला खूप कदर आहे.',
+    'This was my first time doing therapy consistently and I had a really positive experience. She created a safe space where I felt I could talk about anything. She\'s very easy and fun to talk to, while also being thoughtful, focused and very organised, something I really appreciate.': 'नियमित थेरपी घेण्याची ही माझी पहिलीच वेळ होती आणि अनुभव खूप सकारात्मक होता. तिने अशी सुरक्षित जागा निर्माण केली जिथे मला कोणत्याही विषयावर बोलता येत होते. तिच्याशी बोलणे सहज आणि आनंददायी आहे; त्याचबरोबर ती विचारशील, लक्ष केंद्रित करणारी आणि अतिशय व्यवस्थित आहे,ज्याची मला खूप कदर आहे.',
     'She was open to exploring different therapy approaches based on individual preferences. The 15-minute introductory call before starting was especially helpful in building trust without any commitment.': 'व्यक्तीच्या पसंतीनुसार वेगवेगळे थेरपी दृष्टिकोन शोधण्याची तिची तयारी होती. सुरुवात करण्यापूर्वीचा १५ मिनिटांचा परिचयात्मक कॉल कोणतीही बांधिलकी न ठेवता विश्वास निर्माण करण्यासाठी विशेष उपयुक्त ठरला.',
     'Highly recommend her, she\'s genuinely great at what she does!': 'मी तिची मनापासून शिफारस करते; ती तिच्या कामात खरोखर उत्तम आहे!',
     '22 F, Creative Professional, Mumbai': '२२ वर्षे, महिला, सर्जनशील क्षेत्रातील व्यावसायिक, मुंबई',
     'Felt seen and held after a long time in a way that I really needed. Needed someone who understood the world of competitive exams. She has facilitated my progress in getting out of the slump, navigating the challenges and working my way towards productivity.': 'खूप काळानंतर मला आवश्यक असलेल्या पद्धतीने समजून घेतले गेले आणि आधार मिळाला असे वाटले. स्पर्धा परीक्षांचे जग समजून घेणारी व्यक्ती हवी होती. निराशेतून बाहेर पडणे, आव्हानांचा सामना करणे आणि उत्पादकतेकडे वाटचाल करणे यात तिने मला मदत केली.',
     '25 M, Competitive Exam Aspirant, Mumbai': '२५ वर्षे, पुरुष, स्पर्धा परीक्षा परीक्षार्थी, मुंबई',
-    'Work burnout and relationship issues were at their peak when I started my journey with Prachiti. I feel like I am slowly back to finally feeling like myself. The accountability mechanisms, the genuineness with which Prachiti shows up and how collaboratively we work together towards the goals we set have been the game changer.': 'प्रचितीसोबतचा प्रवास सुरू केला तेव्हा कामाचा थकवा आणि नातेसंबंधातील अडचणी शिगेला होत्या. आता हळूहळू पुन्हा स्वतःसारखे वाटू लागले आहे. जबाबदारीची जाणीव करून देणाऱ्या पद्धती, प्रचितीचा प्रामाणिक सहभाग आणि ठरवलेल्या उद्दिष्टांसाठी आम्ही एकत्रितपणे केलेले काम—यांनी मोठा बदल घडवला.',
+    'Work burnout and relationship issues were at their peak when I started my journey with Prachiti. I feel like I am slowly back to finally feeling like myself. The accountability mechanisms, the genuineness with which Prachiti shows up and how collaboratively we work together towards the goals we set have been the game changer.': 'प्रचितीसोबतचा प्रवास सुरू केला तेव्हा कामाचा थकवा आणि नातेसंबंधातील अडचणी शिगेला होत्या. आता हळूहळू पुन्हा स्वतःसारखे वाटू लागले आहे. जबाबदारीची जाणीव करून देणाऱ्या पद्धती, प्रचितीचा प्रामाणिक सहभाग आणि ठरवलेल्या उद्दिष्टांसाठी आम्ही एकत्रितपणे केलेले काम,यांनी मोठा बदल घडवला.',
     '31 F, Fintech Professional, Bangalore': '३१ वर्षे, महिला, फिनटेक व्यावसायिक, बेंगळुरू',
-    'From feeling purposeless and lost, dealing with massive anxiety around my identity to actually figuring out both personal and professional things, last 7 months of working with Prachiti has been critical to how I am showing up now. Her non-clinical and empathetic approach, emphasis on sustainable habits, creating safe space to bring up most vulnerable thoughts and feelings has been super helpful.': 'उद्देशहीन आणि हरवल्यासारखे वाटण्यापासून, स्वतःच्या ओळखीबद्दल तीव्र चिंता अनुभवण्यापर्यंत आणि वैयक्तिक व व्यावसायिक बाबी समजून घेण्यापर्यंत—प्रचितीसोबतचे मागील सात महिने आज मी ज्या पद्धतीने आयुष्याला सामोरी जाते त्यासाठी महत्त्वाचे ठरले. तिचा गैर-नैदानिक आणि सहानुभूतीपूर्ण दृष्टिकोन, टिकाऊ सवयींवर भर आणि अतिशय नाजूक विचार व भावना मांडण्यासाठी सुरक्षित जागा निर्माण करणे खूप उपयुक्त ठरले.',
+    'From feeling purposeless and lost, dealing with massive anxiety around my identity to actually figuring out both personal and professional things, last 7 months of working with Prachiti has been critical to how I am showing up now. Her non-clinical and empathetic approach, emphasis on sustainable habits, creating safe space to bring up most vulnerable thoughts and feelings has been super helpful.': 'उद्देशहीन आणि हरवल्यासारखे वाटण्यापासून, स्वतःच्या ओळखीबद्दल तीव्र चिंता अनुभवण्यापर्यंत आणि वैयक्तिक व व्यावसायिक बाबी समजून घेण्यापर्यंत,प्रचितीसोबतचे मागील सात महिने आज मी ज्या पद्धतीने आयुष्याला सामोरी जाते त्यासाठी महत्त्वाचे ठरले. तिचा गैर-नैदानिक आणि सहानुभूतीपूर्ण दृष्टिकोन, टिकाऊ सवयींवर भर आणि अतिशय नाजूक विचार व भावना मांडण्यासाठी सुरक्षित जागा निर्माण करणे खूप उपयुक्त ठरले.',
     '24 F, Mental Health Professional, Jaipur': '२४ वर्षे, महिला, मानसिक आरोग्य क्षेत्रातील व्यावसायिक, जयपूर',
     'Monthly Dialogue': 'मासिक संवाद',
     'This Month at Take2 / या महिन्याचे टेक २': 'या महिन्यात टेक २मध्ये',
@@ -477,7 +462,7 @@
     'Begin Your Take Two': 'तुमची टेक टू सुरू करा',
     'Your next chapter can begin with a conversation.': 'संवादातून तुमच्या आयुष्याचा पुढचा अध्याय सुरू होऊ शकतो.',
     '"Sometimes, all it takes is a little space to begin again."': '“कधीकधी पुन्हा सुरुवात करण्यासाठी थोडीशी जागा पुरेशी असते.”',
-    'Whether you are looking for individual therapy, curious about our group workshops, or exploring a collaboration: we would love to hear from you.': 'तुम्ही वैयक्तिक थेरपी शोधत असाल, आमच्या सामूहिक कार्यशाळांबद्दल उत्सुक असाल किंवा सहकार्याचा विचार करत असाल—आम्हाला तुमच्याशी संवाद साधायला आवडेल.',
+    'Whether you are looking for individual therapy, curious about our group workshops, or exploring a collaboration: we would love to hear from you.': 'तुम्ही वैयक्तिक थेरपी शोधत असाल, आमच्या सामूहिक कार्यशाळांबद्दल उत्सुक असाल किंवा सहकार्याचा विचार करत असाल,आम्हाला तुमच्याशी संवाद साधायला आवडेल.',
     'Get in Touch →': 'संवाद साधा →',
     'Book an Introductory Call': 'परिचयात्मक कॉलसाठी वेळ घ्या',
     'Email:': 'ई-मेल:',
@@ -541,7 +526,7 @@
     '2. How do I know if therapy is right for me?': '२. थेरपी माझ्यासाठी योग्य आहे की नाही हे कसे समजेल?',
     'If you’ve been feeling overwhelmed, stuck, or finding it difficult to navigate your thoughts or emotions, therapy can offer a supportive space to work through it. You don’t need to have a diagnosis to seek support. Therapy is for anyone who wants to better understand themselves and improve their overall well-being.': 'तुम्हाला भारावल्यासारखे किंवा अडकून पडल्यासारखे वाटत असेल, किंवा विचार व भावना हाताळणे कठीण जात असेल, तर त्यातून मार्ग काढण्यासाठी थेरपी आधाराची जागा देऊ शकते. आधार घेण्यासाठी निदान असणे आवश्यक नाही. स्वतःला अधिक चांगल्या प्रकारे समजून घेऊन एकंदर स्वास्थ्य सुधारू इच्छिणाऱ्या कोणासाठीही थेरपी आहे.',
     '3. Do you offer online therapy?': '३. तुम्ही ऑनलाइन थेरपी देता का?',
-    'Yes, I offer online sessions. This allows flexibility and accessibility, especially if you have a busy schedule or prefer therapy from the comfort of your home.': 'हो, मी ऑनलाइन सत्रे देते. यामुळे वेळेची लवचिकता आणि सहज उपलब्धता मिळते—विशेषतः तुमचे वेळापत्रक व्यस्त असल्यास किंवा घरच्या सोयीने थेरपी घेणे पसंत असल्यास.',
+    'Yes, I offer online sessions. This allows flexibility and accessibility, especially if you have a busy schedule or prefer therapy from the comfort of your home.': 'हो, मी ऑनलाइन सत्रे देते. यामुळे वेळेची लवचिकता आणि सहज उपलब्धता मिळते,विशेषतः तुमचे वेळापत्रक व्यस्त असल्यास किंवा घरच्या सोयीने थेरपी घेणे पसंत असल्यास.',
     '4. How long is a session, and how often should I come?': '४. सत्र किती वेळाचे असते आणि किती वेळा यावे?',
     'Sessions typically last': 'सत्रे साधारणपणे',
     '50 to 60 minutes': '५० ते ६० मिनिटांची असतात',
@@ -568,7 +553,7 @@
     'stress, anxiety, depression, burnout, life transitions, and relationship challenges.': 'ताण, चिंता, नैराश्य, मानसिक थकवा, आयुष्यातील स्थित्यंतरे आणि नातेसंबंधातील आव्हाने.',
     'I also work closely with': 'मी यांच्यासोबतही जवळून काम करते:',
     'competitive exam aspirants': 'स्पर्धा परीक्षा परीक्षार्थी',
-    ': supporting both those who are looking to build a more sustainable and structured preparation routine, improve efficiency and productivity, and enhance overall well-being, as well as those experiencing burnout, anxiety, lowered self-esteem, and the emotional toll that often comes with long-term preparation.': ': अधिक टिकाऊ आणि सुव्यवस्थित अभ्यासाची दिनचर्या तयार करू इच्छिणे, कार्यक्षमता व उत्पादकता सुधारणे आणि एकंदर स्वास्थ्य वाढवणे, तसेच मानसिक थकवा, चिंता, कमी आत्मसन्मान आणि दीर्घ तयारीमुळे येणारा भावनिक ताण अनुभवणे—या सर्व बाबींमध्ये आधार.',
+    ': supporting both those who are looking to build a more sustainable and structured preparation routine, improve efficiency and productivity, and enhance overall well-being, as well as those experiencing burnout, anxiety, lowered self-esteem, and the emotional toll that often comes with long-term preparation.': ': अधिक टिकाऊ आणि सुव्यवस्थित अभ्यासाची दिनचर्या तयार करू इच्छिणे, कार्यक्षमता व उत्पादकता सुधारणे आणि एकंदर स्वास्थ्य वाढवणे, तसेच मानसिक थकवा, चिंता, कमी आत्मसन्मान आणि दीर्घ तयारीमुळे येणारा भावनिक ताण अनुभवणे,या सर्व बाबींमध्ये आधार.',
     'If you’re unsure whether I’m the right fit, you’re welcome to book a 15-minute consultation to discuss your needs.': 'मी तुमच्यासाठी योग्य आहे की नाही याबद्दल खात्री नसल्यास, तुमच्या गरजांवर चर्चा करण्यासाठी १५ मिनिटांची सल्लामसलत ठरवू शकता.',
     '9. What should I do if I need urgent support?': '९. तातडीच्या आधाराची गरज असल्यास मी काय करावे?',
     'I am not a crisis counselor. If you are in immediate distress or facing a crisis, please reach out to a crisis helpline or emergency services in your area. (Check out the verified emergency list on our': 'मी संकटसमुपदेशक नाही. तुम्ही तातडीच्या त्रासात असाल किंवा संकटाचा सामना करत असाल, तर कृपया तुमच्या परिसरातील संकटकालीन हेल्पलाइन किंवा आपत्कालीन सेवेशी संपर्क साधा. (आमची पडताळलेली आपत्कालीन यादी पहा:',
@@ -578,7 +563,7 @@
     'Take2 Projects & Collaborations': 'टेक २ प्रकल्प व सहकार्य',
     'Some questions need more than a therapy room.': 'काही प्रश्नांसाठी थेरपीच्या खोलीपेक्षा अधिक जागा आवश्यक असते.',
     'Take2 projects create spaces to explore them through psychology, creativity, research and collaboration.': 'मानसशास्त्र, सर्जनशीलता, संशोधन आणि सहकार्याद्वारे प्रश्नांचा शोध घेण्यासाठी टेक २चे प्रकल्प जागा निर्माण करतात.',
-    'Classical dance, school and board transitions, cognitive brain health, and multilingual realities, connecting psychological science with lived everyday experiences.': 'शास्त्रीय नृत्य, शाळा व बोर्ड परीक्षांतील स्थित्यंतरे, मेंदूचे संज्ञानात्मक आरोग्य आणि बहुभाषिक वास्तव—मानसशास्त्रीय विज्ञानाचा दैनंदिन अनुभवांशी संबंध जोडणारे विषय.',
+    'Classical dance, school and board transitions, cognitive brain health, and multilingual realities, connecting psychological science with lived everyday experiences.': 'शास्त्रीय नृत्य, शाळा व बोर्ड परीक्षांतील स्थित्यंतरे, मेंदूचे संज्ञानात्मक आरोग्य आणि बहुभाषिक वास्तव,मानसशास्त्रीय विज्ञानाचा दैनंदिन अनुभवांशी संबंध जोडणारे विषय.',
     'Explore Initiatives ↓': 'उपक्रम पहा ↓',
     'Propose a Collaboration ↗': 'सहकार्य सुचवा ↗',
     'PROJECT 01': 'प्रकल्प ०१',
@@ -635,7 +620,7 @@
     'Aspirant Support Space ↗': 'परीक्षार्थी सहाय्य जागा ↗',
     'Brain Health Longevity ↗': 'मेंदूचे आरोग्य व दीर्घायुष्य ↗',
     'Have an idea to explore together?': 'एकत्र शोध घेण्यासाठी काही कल्पना आहे का?',
-    'Whether you are an educational institution, classical arts organisation, healthcare specialist, or youth collective, we welcome thoughtful partnerships.': 'तुम्ही शैक्षणिक संस्था, शास्त्रीय कला संस्था, आरोग्यसेवा तज्ज्ञ किंवा युवक समूह असाल—विचारपूर्वक सहकार्याचे आम्ही स्वागत करतो.',
+    'Whether you are an educational institution, classical arts organisation, healthcare specialist, or youth collective, we welcome thoughtful partnerships.': 'तुम्ही शैक्षणिक संस्था, शास्त्रीय कला संस्था, आरोग्यसेवा तज्ज्ञ किंवा युवक समूह असाल,विचारपूर्वक सहकार्याचे आम्ही स्वागत करतो.',
     'Get in touch': 'संपर्क साधा',
     'A collection of verified 24/7 emergency helplines and reflective emotional tools for everyday life.': 'दैनंदिन जीवनासाठी पडताळलेल्या २४/७ आपत्कालीन हेल्पलाइन आणि भावनिक चिंतनाची साधने यांचा संग्रह.',
     'Please note that Take2 Collective does not provide acute crisis or medical emergency support. For immediate assistance, please use the free verified helplines below.': 'कृपया लक्षात घ्या की टेक २ कलेक्टिव्ह तातडीच्या संकटात किंवा वैद्यकीय आणीबाणीत सहाय्य देत नाही. त्वरित मदतीसाठी खालील पडताळलेल्या मोफत हेल्पलाइनचा वापर करा.',
@@ -646,9 +631,6 @@
     'National Tele Mental Health Programme offering free, confidential 24/7 support in over 20 languages across all Indian states and Union Territories.': 'राष्ट्रीय टेली मानसिक आरोग्य कार्यक्रम भारतातील सर्व राज्ये आणि केंद्रशासित प्रदेशांमध्ये २० हून अधिक भाषांत मोफत, गोपनीय २४/७ सहाय्य देतो.',
     'Call 14416 (Toll-Free)': '१४४१६ वर कॉल करा (टोल-फ्री)',
     'Govt. Dept. of Empowerment · 24/7': 'सक्षमीकरण विभाग · २४/७',
-    'KIRAN Helpline': 'किरण हेल्पलाइन',
-    '24/7 mental health rehabilitation helpline launched by the Ministry of Social Justice and Empowerment, serving individuals across 13 Indian languages.': 'सामाजिक न्याय आणि सक्षमीकरण मंत्रालयाने सुरू केलेली मानसिक आरोग्य पुनर्वसन हेल्पलाइन; १३ भारतीय भाषांमध्ये २४/७ सेवा.',
-    'Call 1800-599-0019 (Toll-Free)': '१८००-५९९-००१९ वर कॉल करा (टोल-फ्री)',
     'Crisis Intervention · 24/7': 'संकटकालीन हस्तक्षेप · २४/७',
     'Vandrevala Foundation': 'वंद्रेवाला फाउंडेशन',
     'Round-the-clock free mental health crisis helpline offering compassionate, confidential emotional support and professional tele-counselling.': 'सहानुभूतीपूर्ण, गोपनीय भावनिक आधार आणि व्यावसायिक दूरध्वनी समुपदेशन देणारी मोफत मानसिक आरोग्य संकटकालीन हेल्पलाइन.',
@@ -679,120 +661,10 @@
     '(Rest, boundaries, reassurance, or connection).': '(विश्रांती, मर्यादा, आश्वासन किंवा जोडलेपणा.)',
     'Download High-Res Emotion Wheel ↓': 'उच्च गुणवत्तेचे भावना चक्र डाउनलोड करा ↓',
     'Enlarge View ↗': 'मोठ्या आकारात पहा ↗',
-    'CURATED LIBRARY': 'निवडक संसाधन संग्रह',
     'Podcasts': 'पॉडकास्ट',
     'Curated list coming soon': 'निवडक यादी लवकरच उपलब्ध होईल',
     'Articles': 'लेख',
     'Movies / Series': 'चित्रपट / मालिका',
-    'PRACTICAL REGULATION TOOLKIT': 'व्यावहारिक नियमन साधनपेटी',
-    'My Anxiety Regulation Kit': 'माझी चिंता नियमन साधनपेटी',
-    'The goal isn’t to eliminate anxiety. It’s to learn how to respond to it.': 'चिंता पूर्णपणे नाहीशी करणे हा उद्देश नाही. तिला कसा प्रतिसाद द्यायचा हे शिकणे महत्त्वाचे आहे.',
-    'Anxiety is a normal human response. Sometimes it feels manageable; at other times, it can feel overwhelming. This toolkit helps you recognise what you’re experiencing, understand the intensity of your anxiety and identify strategies that might help in that moment.': 'चिंता ही मानवी स्वाभाविक प्रतिक्रिया आहे. कधी ती हाताळण्याजोगी वाटते, तर कधी भारावून टाकू शकते. या साधनपेटीमुळे तुम्ही काय अनुभवत आहात हे ओळखणे, चिंतेची तीव्रता समजून घेणे आणि त्या क्षणी उपयुक्त ठरू शकणाऱ्या पद्धती शोधणे शक्य होते.',
-    '(Shared as a psychoeducational resource for reflection and self-regulation. Not an exclusive Take2 Collective copyright.)': '(चिंतन आणि स्व-नियमनासाठी मानसशैक्षणिक साधन म्हणून सामायिक. हे टेक २ कलेक्टिव्हचे विशेष कॉपीराइट साहित्य नाही.)',
-    'A few things to remember:': 'लक्षात ठेवण्यासारख्या काही गोष्टी:',
-    'You don’t have to bring your anxiety down to zero.': 'चिंता पूर्णपणे शून्यावर आणणे आवश्यक नाही.',
-    'You don’t need to feel completely calm to get through a situation.': 'एखाद्या परिस्थितीतून मार्ग काढण्यासाठी पूर्ण शांत वाटणे गरजेचे नाही.',
-    'Moving from a 9 to a 6 is progress. Moving from a 6 to a 4 is progress too.': '९ वरून ६ पर्यंत येणे ही प्रगती आहे. ६ वरून ४ पर्यंत येणेही प्रगतीच आहे.',
-    'You’re building your capacity to experience anxiety without being consumed by it.': 'चिंतेने पूर्णपणे व्यापून न जाता तिचा अनुभव घेण्याची क्षमता तुम्ही विकसित करत आहात.',
-    'Step 1': 'पायरी १',
-    'Check in': 'स्वतःची विचारपूस करा',
-    'Step 2': 'पायरी २',
-    'Find your zone': 'तुमची अवस्था ओळखा',
-    'Step 3': 'पायरी ३',
-    'Check in again': 'पुन्हा स्वतःची विचारपूस करा',
-    'Step 4': 'पायरी ४',
-    'Take this reminder with you': 'ही आठवण सोबत ठेवा',
-    'Step 1 · Check in with yourself': 'पायरी १ · स्वतःची विचारपूस करा',
-    'On a scale of 0–10, how anxious are you feeling right now?': '० ते १० च्या मोजपट्टीवर, आत्ता तुम्हाला किती चिंता जाणवते?',
-    '0 · Calm': '० · शांत',
-    '5 · Uncomfortable': '५ · अस्वस्थ',
-    '10 · Extremely overwhelmed': '१० · अत्यंत भारावलेले',
-    'This is an estimate, not a test. You don’t need to get the number exactly right.': 'हा अंदाज आहे, परीक्षा नाही. अचूक आकडा सांगण्याची गरज नाही.',
-    'View full scale descriptions ↓': 'मोजपट्टीचे संपूर्ण वर्णन पहा ↓',
-    'Calm and comfortable': 'शांत आणि आरामदायी',
-    'Some anxiety, but manageable': 'थोडी चिंता, पण हाताळण्याजोगी',
-    'Uncomfortable; thoughts and physical sensations becoming noticeable': 'अस्वस्थ; विचार आणि शारीरिक संवेदना जाणवू लागतात',
-    'Overwhelmed; difficult to focus or think clearly': 'भारावलेले; लक्ष केंद्रित करणे किंवा स्पष्ट विचार करणे कठीण',
-    'Extremely overwhelmed; difficult to process, communicate or make decisions': 'अत्यंत भारावलेले; समजून घेणे, संवाद साधणे किंवा निर्णय घेणे कठीण',
-    'Step 2 · Find your zone': 'पायरी २ · तुमची अवस्था ओळखा',
-    'Strategies matched to your anxiety level': 'चिंतेच्या पातळीनुसार उपाय',
-    'Choose the section that reflects where you are right now. Regulation comes before problem-solving.': 'तुमची सध्याची अवस्था दर्शवणारा विभाग निवडा. समस्या सोडवण्यापूर्वी नियमन महत्त्वाचे आहे.',
-    '01 · GREEN ZONE': '०१ · हिरवा विभाग',
-    'I’m relatively okay. I have the capacity to engage.': 'मी तुलनेने ठीक आहे. सहभागी होण्याची क्षमता माझ्यात आहे.',
-    'Focus: Maintain regulation and build awareness.': 'लक्ष: नियमन टिकवणे आणि जाणीव विकसित करणे.',
-    'Score: 0–3': 'गुण: ०–३',
-    'What might help:': 'काय मदत करू शकते:',
-    'Stay connected to your routine:': 'तुमच्या दिनचर्येशी जोडलेले रहा:',
-    'regular meals, sleep, movement and everyday activities.': 'नियमित जेवण, झोप, हालचाल आणि दैनंदिन कामे.',
-    'Understand your thoughts:': 'तुमचे विचार समजून घ्या:',
-    'notice what’s making you anxious. Is it happening now, or are you anticipating something?': 'कशामुळे चिंता होते ते लक्षात घ्या. ते आत्ता घडत आहे की तुम्ही एखाद्या गोष्टीची अपेक्षा करत आहात?',
-    'Take small steps towards discomfort:': 'अस्वस्थतेच्या दिशेने छोटी पावले टाका:',
-    'gently approach something you’ve been avoiding.': 'तुम्ही टाळत असलेल्या गोष्टीकडे हळुवारपणे वळा.',
-    'Engage your attention:': 'लक्ष दुसरीकडे गुंतवा:',
-    'walk, listen to music, journal, spend time outdoors or do something creative.': 'चाला, संगीत ऐका, लिहा, बाहेर वेळ घालवा किंवा काहीतरी सर्जनशील करा.',
-    'Practise grounding:': 'ग्राउंडिंगचा सराव करा:',
-    'notice five things around you, your feet on the floor and your surroundings.': 'आजूबाजूच्या पाच गोष्टी, जमिनीवरचे पाय आणि परिसराकडे लक्ष द्या.',
-    'Remember: Regulation is a capacity you build even when you aren’t struggling.': 'लक्षात ठेवा: अडचण नसतानाही नियमनाची क्षमता विकसित करता येते.',
-    '02 · AMBER ZONE': '०२ · पिवळा विभाग',
-    'My anxiety is increasing. I need to pause and regulate.': 'माझी चिंता वाढत आहे. मला थांबून स्वतःचे नियमन करणे आवश्यक आहे.',
-    'Focus: Interrupt escalation and create some breathing room.': 'लक्ष: वाढता ताण थांबवणे आणि थोडी मोकळीक निर्माण करणे.',
-    'Score: 4–8': 'गुण: ४–८',
-    'Create physical space:': 'शारीरिक मोकळीक निर्माण करा:',
-    'step away temporarily, find a quieter environment and reduce stimulation.': 'थोडा वेळ दूर व्हा, शांत जागा शोधा आणि उत्तेजना कमी करा.',
-    'Move your body:': 'शरीर हलवा:',
-    'walk slowly, stretch, shake out your hands or try repetitive gentle movement.': 'हळू चाला, अंग ताणून घ्या, हात हलवा किंवा सौम्य पुनरावृत्तीच्या हालचाली करा.',
-    'Use sensory grounding:': 'संवेदनांद्वारे ग्राउंडिंग करा:',
-    'hold a cool water bottle, wash your hands or notice the texture and weight of a familiar object.': 'थंड पाण्याची बाटली धरा, हात धुवा किंवा परिचित वस्तूचा पोत व वजन जाणून घ्या.',
-    'Work with your breathing:': 'श्वासावर लक्ष द्या:',
-    'try gentle, unforced breathing with a slightly longer exhale, if comfortable.': 'सोयीचे वाटल्यास, श्वास बाहेर सोडण्याचा कालावधी थोडा वाढवून सहज श्वास घ्या.',
-    'Reconnect with the present:': 'वर्तमानाशी पुन्हा जोडा:',
-    'name five things you see, three sounds you hear and feel your feet against the floor.': 'दिसणाऱ्या पाच गोष्टी आणि ऐकू येणारे तीन आवाज ओळखा; जमिनीशी पायांचा स्पर्श जाणवा.',
-    'Reach out:': 'कोणाशी तरी संपर्क साधा:',
-    'contact someone you trust. You don’t necessarily need advice; their presence may be enough.': 'विश्वासू व्यक्तीशी संपर्क साधा. सल्ल्याची गरज नाही; त्यांची सोबतही पुरेशी असू शकते.',
-    'Things to tell yourself:': 'स्वतःला सांगण्यासारख्या गोष्टी:',
-    'I don’t have to figure everything out right now.': 'मला आत्ताच सगळे समजून घेण्याची गरज नाही.',
-    'I can take a pause before responding.': 'उत्तर देण्यापूर्वी मी थोडा विराम घेऊ शकतो/शकते.',
-    'I don’t need to solve this immediately.': 'हे लगेच सोडवण्याची गरज नाही.',
-    'This feeling is uncomfortable, but I can give myself time.': 'ही भावना अस्वस्थ करणारी आहे, पण मी स्वतःला वेळ देऊ शकतो/शकते.',
-    'Remember: You don’t have to feel completely calm before deciding what to do next.': 'लक्षात ठेवा: पुढे काय करायचे हे ठरवण्यापूर्वी पूर्ण शांत वाटणे आवश्यक नाही.',
-    '03 · RED ZONE': '०३ · लाल विभाग',
-    'I’m extremely overwhelmed. Regulation comes first.': 'मी अत्यंत भारावलेलो/भारावलेली आहे. आधी नियमन महत्त्वाचे आहे.',
-    'Focus: Immediate safety, comfort and support. No problem-solving required right now.': 'लक्ष: तातडीची सुरक्षितता, आराम आणि आधार. आत्ता समस्या सोडवण्याची गरज नाही.',
-    'Score: 9–10': 'गुण: ९–१०',
-    'Step away from the trigger:': 'ताण वाढवणाऱ्या गोष्टीपासून दूर व्हा:',
-    'postpone difficult conversations, responses and important decisions.': 'कठीण संवाद, उत्तरे आणि महत्त्वाचे निर्णय पुढे ढकला.',
-    'Find a comfortable position:': 'आरामदायी स्थिती निवडा:',
-    'sit with your back supported or lie down somewhere safe. Choose what feels comfortable.': 'पाठ टेकवून बसा किंवा सुरक्षित जागी झोपा. तुम्हाला जे सोयीचे वाटेल ते निवडा.',
-    'Use familiar sensory experiences:': 'परिचित संवेदनांचा आधार घ्या:',
-    'hold something soft, use a comforting blanket or focus on one familiar sound.': 'मऊ वस्तू धरा, आरामदायी चादर घ्या किंवा परिचित आवाजावर लक्ष केंद्रित करा.',
-    'Allow your body some space:': 'शरीराला थोडी मोकळीक द्या:',
-    'cry if you need to, stretch gently, walk slowly or rest.': 'गरज वाटल्यास रडा, हळुवारपणे अंग ताणा, हळू चाला किंवा विश्रांती घ्या.',
-    'Reduce what you need to process:': 'एकावेळी समजून घ्यायच्या गोष्टी कमी करा:',
-    'avoid scrolling, repeatedly analysing what happened or trying to find immediate solutions.': 'स्क्रोल करणे, घडलेल्या गोष्टींचे वारंवार विश्लेषण करणे किंवा लगेच उपाय शोधणे टाळा.',
-    'Seek support:': 'आधार घ्या:',
-    'contact someone you trust and ask them to stay with you or talk for a while.': 'विश्वासू व्यक्तीशी संपर्क साधा आणि काही वेळ तुमच्यासोबत राहण्यास किंवा बोलण्यास सांगा.',
-    'You could say:': 'तुम्ही असे म्हणू शकता:',
-    '“I’m feeling very anxious right now. I don’t need solutions. I just need some time and support.”': '“मला आत्ता खूप चिंता वाटत आहे. मला उपाय नकोत. मला फक्त थोडा वेळ आणि आधार हवा आहे.”',
-    'Remember: You don’t have to rush this process. Moving from a 10 to an 8 is progress.': 'लक्षात ठेवा: या प्रक्रियेत घाई करण्याची गरज नाही. १० वरून ८ पर्यंत येणे ही प्रगती आहे.',
-    'Step 3 · Check in again': 'पायरी ३ · पुन्हा स्वतःची विचारपूस करा',
-    'Reassess your anxiety and decide what you need next': 'चिंतेचा पुन्हा अंदाज घ्या आणि पुढे कशाची गरज आहे ते ठरवा',
-    'Pause for a breath. Move the slider above to see where your nervous system is resting now. Did it move from an 8 to a 6? That is meaningful progress.': 'एक श्वास घेण्यासाठी थांबा. तुमची मज्जासंस्था आता कोणत्या अवस्थेत आहे हे पाहण्यासाठी वरील स्लायडर हलवा. ८ वरून ६ पर्यंत आली का? ही अर्थपूर्ण प्रगती आहे.',
-    'Check in on the slider ↑': 'स्लायडरवर पुन्हा तपासा ↑',
-    'Step 4 · Things to remember': 'पायरी ४ · लक्षात ठेवण्यासारख्या गोष्टी',
-    'A small collection of statements to revisit when anxiety shows up.': 'चिंता जाणवताना पुन्हा वाचण्यासाठी काही छोटी वाक्ये.',
-    'Anxiety is a feeling, not an instruction.': 'चिंता ही भावना आहे, आदेश नाही.',
-    'I don’t have to act on every anxious thought.': 'प्रत्येक चिंताग्रस्त विचारानुसार कृती करणे आवश्यक नाही.',
-    'I can pause.': 'मी थांबू शकतो/शकते.',
-    'Pausing doesn’t mean permanently avoiding something.': 'थांबणे म्हणजे एखादी गोष्ट कायमची टाळणे नव्हे.',
-    'Discomfort is tolerable.': 'अस्वस्थता सहन करता येते.',
-    'I don’t need to fix every uncomfortable feeling.': 'प्रत्येक अस्वस्थ भावना लगेच दूर करण्याची गरज नाही.',
-    'I can ask for support.': 'मी आधार मागू शकतो/शकते.',
-    'I don’t have to navigate everything alone.': 'प्रत्येक गोष्टीतून एकट्याने मार्ग काढण्याची गरज नाही.',
-    'A reminder to myself': 'स्वतःसाठी एक आठवण',
-    'Making space for anxiety': 'चिंतेसाठी जागा निर्माण करणे',
-    '“I am learning to make space for anxiety, rather than allowing it to take over.': '“चिंतेला माझ्यावर ताबा मिळू देण्याऐवजी तिच्यासाठी जागा निर्माण करायला मी शिकत आहे.',
-    'I don’t need to get everything right today. Every time I pause, notice what is happening and respond differently, I am building a new capacity.”': 'आज प्रत्येक गोष्ट योग्य करणे आवश्यक नाही. प्रत्येक वेळी मी थांबतो/थांबते, काय घडत आहे ते पाहतो/पाहते आणि वेगळा प्रतिसाद देतो/देते, तेव्हा नवी क्षमता विकसित करतो/करते.”',
-    '— A reminder from Take Two Collective': '— टेक टू कलेक्टिव्हची आठवण',
     'Therapeutic Support': 'थेरपी सहाय्य',
     'Looking for ongoing personal support?': 'सातत्यपूर्ण वैयक्तिक आधार हवा आहे का?',
     'If you’re seeking a thoughtful, collaborative space to explore these patterns in depth, learn more about Prachiti’s lifespan counselling practice.': 'या पद्धतींचा सखोल शोध घेण्यासाठी विचारपूर्वक आणि सहकार्यात्मक जागा हवी असल्यास, प्रचितीच्या आयुष्यभराच्या समुपदेशन सेवांबद्दल अधिक जाणून घ्या.',
@@ -807,7 +679,7 @@
     'Write to us: connectwithprachiti@gmail.com →': 'आम्हाला लिहा: connectwithprachiti@gmail.com →',
     'Updates & Group Spaces': 'नवीन माहिती व सामूहिक जागा',
     'Follow Take2 for regular updates on workshops, group spaces, projects and collaborations.': 'कार्यशाळा, सामूहिक जागा, प्रकल्प आणि सहकार्यांविषयी नियमित माहितीसाठी टेक २ला फॉलो करा.',
-    'Whether you have questions about sessions, are interested in bringing a workshop to your community, or simply want to introduce yourself, write to us below.': 'सत्रांबद्दल प्रश्न असतील, तुमच्या समुदायात कार्यशाळा आयोजित करायची असेल किंवा फक्त स्वतःची ओळख करून द्यायची असेल—खाली आम्हाला लिहा.',
+    'Whether you have questions about sessions, are interested in bringing a workshop to your community, or simply want to introduce yourself, write to us below.': 'सत्रांबद्दल प्रश्न असतील, तुमच्या समुदायात कार्यशाळा आयोजित करायची असेल किंवा फक्त स्वतःची ओळख करून द्यायची असेल,खाली आम्हाला लिहा.',
     'Your Name *': 'तुमचे नाव *',
     'Email Address *': 'ई-मेल पत्ता *',
     'What brings you here? *': 'तुम्ही येथे का आला/आलात? *',
@@ -930,7 +802,7 @@
     'PROJECT 02': 'प्रकल्प ०२',
     'PROJECT 03': 'प्रकल्प ०३',
     'PROJECT 04': 'प्रकल्प ०४',
-    'Classical dance, school and board transitions, cognitive brain health, and multilingual realities, connecting psychological science with lived everyday experiences.': 'शास्त्रीय नृत्य, शाळा व बोर्ड परीक्षांतील स्थित्यंतरे, मेंदूचे संज्ञानात्मक आरोग्य आणि बहुभाषिक वास्तव—मानसशास्त्रीय विज्ञानाचा दैनंदिन अनुभवांशी संबंध जोडणारे विषय.',
+    'Classical dance, school and board transitions, cognitive brain health, and multilingual realities, connecting psychological science with lived everyday experiences.': 'शास्त्रीय नृत्य, शाळा व बोर्ड परीक्षांतील स्थित्यंतरे, मेंदूचे संज्ञानात्मक आरोग्य आणि बहुभाषिक वास्तव,मानसशास्त्रीय विज्ञानाचा दैनंदिन अनुभवांशी संबंध जोडणारे विषय.',
     'The Bharatanatyam-Mind Link': 'भरतनाट्यम आणि मन यांचा संबंध',
     'Recognising the psychological strengths that dance training already helps cultivate.': 'नृत्य प्रशिक्षणामुळे आधीपासून विकसित होणाऱ्या मानसशास्त्रीय क्षमता ओळखणे.',
     'Exploring Psychological Concepts Through Dance': 'नृत्याद्वारे मानसशास्त्रीय संकल्पनांचा शोध',
@@ -970,7 +842,7 @@
     'Aspirant Support Space ↗': 'परीक्षार्थी सहाय्य जागा ↗',
     'Brain Health Longevity ↗': 'मेंदूचे आरोग्य व दीर्घायुष्य ↗',
     'Have an idea to explore together?': 'एकत्र शोध घेण्यासाठी काही कल्पना आहे का?',
-    'Whether you are an educational institution, classical arts organisation, healthcare specialist, or youth collective, we welcome thoughtful partnerships.': 'तुम्ही शैक्षणिक संस्था, शास्त्रीय कला संस्था, आरोग्यसेवा तज्ज्ञ किंवा युवक समूह असाल—विचारपूर्वक सहकार्याचे आम्ही स्वागत करतो.',
+    'Whether you are an educational institution, classical arts organisation, healthcare specialist, or youth collective, we welcome thoughtful partnerships.': 'तुम्ही शैक्षणिक संस्था, शास्त्रीय कला संस्था, आरोग्यसेवा तज्ज्ञ किंवा युवक समूह असाल,विचारपूर्वक सहकार्याचे आम्ही स्वागत करतो.',
     'Connect with Prachiti on LinkedIn →': 'प्रचितीशी LinkedIn वर संपर्क साधा →',
     'Want to know what’s coming up?': 'पुढे काय येत आहे ते जाणून घ्यायचे आहे का?',
     'Would you like to know what’s coming up?': 'पुढे काय येत आहे ते जाणून घ्यायचे आहे का?',
@@ -1045,7 +917,6 @@
     'Emergency Helplines ↓': 'आणीबाणी हेल्पलाइन ↓',
     'Emotion Wheel ↓': 'भावना चक्र ↓',
     'Resources List ↓': 'संसाधनांची यादी ↓',
-    'Anxiety Kit ↓': 'चिंता व्यवस्थापन किट ↓',
     'Therapy Inquiry Form →': 'थेरपी चौकशी अर्ज →',
     'Follow on Instagram →': 'Instagram वर फॉलो करा →',
     'Send Message →': 'संदेश पाठवा →',
@@ -1071,7 +942,7 @@
     'Learning how to self-soothe without institutional structures like school or college': 'शाळा किंवा महाविद्यालयासारख्या संस्थात्मक चौकटींशिवाय स्वतःला शांत करायला शिकणे',
     'You are not behind. You are simply in the dense, foundational middle of becoming.': 'तुम्ही मागे नाही. तुम्ही घडत जाण्याच्या महत्त्वाच्या, पाया रचणाऱ्या टप्प्यात आहात.',
     'Whether preparing for UPSC, MPSC, CAT, or competitive postgraduate examinations, aspirants often exist in a state of suspended animation. While peers are getting promotions, moving cities, and celebrating social milestones, an aspirant\'s year is marked by 12-hour library days and silent isolation.': 'UPSC, MPSC, CAT किंवा पदव्युत्तर प्रवेशाच्या स्पर्धा परीक्षांची तयारी करताना परीक्षार्थी अनेकदा जणू आयुष्य थांबलेल्या अवस्थेत जगतात. मित्रांना बढत्या मिळत असताना, ते शहर बदलत असताना आणि आयुष्यातील महत्त्वाचे टप्पे साजरे करत असताना, परीक्षार्थीचे वर्ष १२ तासांच्या अभ्यासिका आणि एकाकीपणाने भरलेले असू शकते.',
-    'In psychology, \'ambiguous loss\' refers to grief without a clear ending or societal ritual. When an exam cycle ends without a rank, there is no funeral, no certificate of effort: only the question from relatives:': 'मानसशास्त्रात “अनिश्चित हानी” म्हणजे स्पष्ट शेवट किंवा सामाजिक विधी नसताना अनुभवलेले दुःख. परीक्षेचे चक्र यशस्वी निकालाशिवाय संपते तेव्हा अंत्यसंस्कार नसतात, प्रयत्नांचे प्रमाणपत्र नसते—नातेवाईकांकडून फक्त एक प्रश्न येतो:',
+    'In psychology, \'ambiguous loss\' refers to grief without a clear ending or societal ritual. When an exam cycle ends without a rank, there is no funeral, no certificate of effort: only the question from relatives:': 'मानसशास्त्रात “अनिश्चित हानी” म्हणजे स्पष्ट शेवट किंवा सामाजिक विधी नसताना अनुभवलेले दुःख. परीक्षेचे चक्र यशस्वी निकालाशिवाय संपते तेव्हा अंत्यसंस्कार नसतात, प्रयत्नांचे प्रमाणपत्र नसते,नातेवाईकांकडून फक्त एक प्रश्न येतो:',
     '"So, what is your next attempt?"': '“मग, तुमचा पुढचा प्रयत्न कधी आहे?”',
     'In our dedicated aspirant circles and individual sessions, we don’t give superficial motivation talks. Instead, we create a space to:': 'परीक्षार्थ्यांसाठीच्या आमच्या विशेष गटांमध्ये आणि वैयक्तिक सत्रांमध्ये वरवरची प्रेरणादायी भाषणे दिली जात नाहीत. त्याऐवजी, आम्ही अशी जागा निर्माण करतो जिथे:',
     'Acknowledge the grief of missed milestones without internalizing failure.': 'हुकलेल्या टप्प्यांचे दुःख स्वीकारता येते, अपयशाची भावना स्वतःमध्ये न मुरवता.',
@@ -1089,7 +960,7 @@
     'True restorative rest requires psychological safety. It is scheduled, intentional, and guilt-free. Our brains synthesize memory and consolidate complex conceptual connections during downtime and sleep.': 'खरी पुनर्स्थापित करणारी विश्रांती घेण्यासाठी मानसिक सुरक्षितता आवश्यक असते. ती नियोजित, जाणीवपूर्वक आणि अपराधीपणापासून मुक्त असते. मोकळ्या वेळेत आणि झोपेत मेंदू आठवणींचे एकत्रीकरण करतो आणि गुंतागुंतीच्या संकल्पनांमधील संबंध दृढ करतो.',
     'Protecting your sleep and scheduling half a day of genuine play each week is not lost study time; it is the fuel that allows high-order analytical retention.': 'झोप जपणे आणि दर आठवड्याला अर्धा दिवस मनापासून आनंदाच्या गोष्टींसाठी राखणे म्हणजे अभ्यासाचा वेळ वाया घालवणे नव्हे; उच्चस्तरीय विश्लेषणात्मक आकलनासाठी तेच इंधन आहे.',
     'The common myth is that complete ascetic renunciation (cutting off all friendships, music, hobbies, and family celebrations) is the only path to competitive exam success. In our clinical work with aspirants, we see that extreme deprivation leads to brittle resilience.': 'मैत्री, संगीत, छंद आणि कौटुंबिक समारंभ पूर्णपणे सोडून देणे हाच स्पर्धा परीक्षेतील यशाचा एकमेव मार्ग आहे, हा एक सर्वसाधारण गैरसमज आहे. परीक्षार्थ्यांसोबतच्या आमच्या उपचारात्मक कामात, अतिवंचनेमुळे तग धरण्याची क्षमता नाजूक होते असे आम्हाला दिसते.',
-    'When your entire emotional ecosystem rests on a single pillar (the exam), any slight tremor in that pillar causes existential crisis. When you maintain small anchors in everyday life (a weekly walk with a trusted friend, listening to music, cooking a favorite meal), you create psychological shock absorbers.': 'तुमचे संपूर्ण भावविश्व एका आधारावर—परीक्षेवर—अवलंबून असेल, तर त्या आधाराला बसलेला छोटासा धक्काही अस्तित्वाचे संकट निर्माण करतो. दैनंदिन आयुष्यातील छोटे आधार—विश्वासू मित्रासोबत साप्ताहिक फेरफटका, संगीत ऐकणे किंवा आवडते जेवण बनवणे—जपल्याने मानसिक धक्के सहन करण्याची ताकद मिळते.',
+    'When your entire emotional ecosystem rests on a single pillar (the exam), any slight tremor in that pillar causes existential crisis. When you maintain small anchors in everyday life (a weekly walk with a trusted friend, listening to music, cooking a favorite meal), you create psychological shock absorbers.': 'तुमचे संपूर्ण भावविश्व एका आधारावर,परीक्षेवर,अवलंबून असेल, तर त्या आधाराला बसलेला छोटासा धक्काही अस्तित्वाचे संकट निर्माण करतो. दैनंदिन आयुष्यातील छोटे आधार,विश्वासू मित्रासोबत साप्ताहिक फेरफटका, संगीत ऐकणे किंवा आवडते जेवण बनवणे,जपल्याने मानसिक धक्के सहन करण्याची ताकद मिळते.',
     'Take2 offers specialized sliding-scale fee structures for competitive exam aspirants (₹800–₹1000) because we believe mental healthcare during this demanding chapter is an essential right, not a luxury.': 'या आव्हानात्मक टप्प्यात मानसिक आरोग्यसेवा हा चैनीचा विषय नसून मूलभूत हक्क आहे, या विश्वासातून टेक २ स्पर्धा परीक्षार्थ्यांसाठी विशेष बदलत्या शुल्काची व्यवस्था (₹८००–₹१०००) देते.',
     'Classical Indian dance traditions like Bharatanatyam are profound somatic technologies. Through Araimandi (the grounded demi-plié posture), rhythmic footwork (tattadavu), and deliberate hand gestures (hastas/mudras), the dancer establishes an unbroken channel between internal emotional states and physical expression.': 'भरतनाट्यमसारख्या भारतीय शास्त्रीय नृत्यपरंपरा या शरीराधारित अनुभवाच्या सखोल पद्धती आहेत. अरैमंडीची स्थिर बैठक, तालबद्ध पायांच्या हालचाली आणि जाणीवपूर्वक केलेल्या हस्तमुद्रांमधून नर्तक अंतर्गत भावस्थिती आणि शारीरिक अभिव्यक्ती यांच्यात अखंड नाते निर्माण करतो.',
     'In our experiential workshop \'Bharatanatyam for Mental Health\', young dancers and movers discover how the physical principles of dance map onto emotional regulation:': '“मानसिक आरोग्यासाठी भरतनाट्यम” या अनुभवाधारित कार्यशाळेत तरुण नर्तक आणि हालचालींचा सराव करणारे सहभागी, नृत्यातील शारीरिक तत्त्वे भावनिक नियमनाशी कशी जोडलेली आहेत हे जाणून घेतात:',
@@ -1793,66 +1664,6 @@
     });
   }
 
-  // --- Interactive Anxiety Regulation Slider (Resources Page) ---
-  function initAnxietySlider() {
-    const slider = document.getElementById('anxietyRangeSlider');
-    const display = document.getElementById('anxietyValueDisplay');
-    const pill = document.getElementById('zoneIndicatorPill');
-    const rangeText = document.getElementById('zoneScoreRange');
-    const msg = document.getElementById('zoneDynamicMessage');
-    const zoneGreen = document.getElementById('zone-green');
-    const zoneAmber = document.getElementById('zone-amber');
-    const zoneRed = document.getElementById('zone-red');
-
-    if (!slider) return;
-
-    function updateAnxietyState(val) {
-      const score = parseInt(val, 10);
-      if (display) display.textContent = `${score}/10`;
-
-      // Remove existing active states
-      [zoneGreen, zoneAmber, zoneRed].forEach(z => {
-        if (z) z.classList.remove('active-zone');
-      });
-
-      if (score <= 3) {
-        // Green Zone (0-3)
-        if (pill) {
-          pill.className = 'anxiety-zone-pill green';
-          setLocalizedText(pill, 'Green zone', 'हिरवा विभाग');
-        }
-        setLocalizedText(rangeText, '(Score: 0 to 3)', '(गुण: ० ते ३)');
-        setLocalizedText(msg, "I'm relatively okay. I have the capacity to engage.", 'मी तुलनेने ठीक आहे. सहभागी होण्याची क्षमता माझ्यात आहे.');
-        if (zoneGreen) zoneGreen.classList.add('active-zone');
-      } else if (score <= 8) {
-        // Amber Zone (4-8)
-        if (pill) {
-          pill.className = 'anxiety-zone-pill amber';
-          setLocalizedText(pill, 'Amber zone', 'पिवळा विभाग');
-        }
-        setLocalizedText(rangeText, '(Score: 4 to 8)', '(गुण: ४ ते ८)');
-        setLocalizedText(msg, 'Your anxiety is increasing. A pause may help before you engage further.', 'तुमची चिंता वाढत आहे. पुढे सहभागी होण्यापूर्वी थोडा विराम उपयुक्त ठरू शकतो.');
-        if (zoneAmber) zoneAmber.classList.add('active-zone');
-      } else {
-        // Red Zone (9-10)
-        if (pill) {
-          pill.className = 'anxiety-zone-pill red';
-          setLocalizedText(pill, 'Red zone', 'लाल विभाग');
-        }
-        setLocalizedText(rangeText, '(Score: 9 to 10)', '(गुण: ९ ते १०)');
-        setLocalizedText(msg, "I'm extremely overwhelmed. Regulation comes first.", 'मी अत्यंत भारावलेलो/भारावलेली आहे. आधी नियमन महत्त्वाचे आहे.');
-        if (zoneRed) zoneRed.classList.add('active-zone');
-      }
-    }
-
-    slider.addEventListener('input', function () {
-      updateAnxietyState(this.value);
-    });
-
-    // Initialize with default value
-    updateAnxietyState(slider.value);
-  }
-
   // --- Crisis Helplines Collapsible Toggle ---
   function initCrisisToggle() {
     const toggleBtn = document.getElementById('crisisToggleBtn');
@@ -1972,6 +1783,21 @@
     }
 
     // 4. Smooth Anchor Scrolling for jump chips
+    const openResourceDisclosure = (target) => {
+      const disclosure = target.closest('details.resource-disclosure')
+        || target.querySelector('details.resource-disclosure');
+      if (disclosure) disclosure.open = true;
+    };
+
+    const openDisclosureAtHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id && document.getElementById(id);
+      if (target) openResourceDisclosure(target);
+    };
+
+    openDisclosureAtHash();
+    window.addEventListener('hashchange', openDisclosureAtHash);
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
@@ -1979,6 +1805,7 @@
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
+          openResourceDisclosure(target);
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
@@ -2021,7 +1848,6 @@
     initNewsletterForm();
     initContactForm();
     initTestimonialSlider();
-    initAnxietySlider();
     initCrisisToggle();
     initScrollExperience();
     applyPageTextTranslations(currentLang);

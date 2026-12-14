@@ -155,16 +155,73 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
 }
 
 .section {
-  padding: clamp(52px, 6.5vw, 84px) 0;
+  padding: clamp(40px, 4.5vw, 64px) 0;
   position: relative;
 }
 
 .section-head {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
   margin-bottom: 36px;
+}
+
+.section-head > p {
+  margin-bottom: 0;
+}
+
+.resource-disclosure {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-soft);
+  background: var(--bg);
+  padding: clamp(16px, 2.4vw, 24px);
+}
+
+.resource-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.resource-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.resource-disclosure > summary::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-right: 2px solid var(--moss);
+  border-bottom: 2px solid var(--moss);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.resource-disclosure[open] > summary {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-disclosure[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.resource-disclosure > summary h2 {
+  margin: 0;
+  color: var(--forest);
+  font-size: clamp(23px, 3vw, 34px);
+}
+
+.resource-disclosure > summary:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 5px;
+  border-radius: 2px;
 }
 
 .section-head h2 {
@@ -292,7 +349,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   text-decoration: none;
   font-family: var(--serif-display);
   font-size: 29px;
@@ -300,6 +357,15 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--moss);
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 68px;
+  max-width: 76px;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .brand-mark {
@@ -2416,6 +2482,11 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   font-size: 30px;
 }
 
+.site-footer .brand-logo {
+  height: 86px;
+  max-width: 96px;
+}
+
 .site-footer .brand-mark {
   color: var(--amber);
 }
@@ -3524,6 +3595,11 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     min-height: 68px;
   }
 
+  .brand-logo {
+    height: 58px;
+    max-width: 64px;
+  }
+
   .brand span:last-child {
     display: none;
   }
@@ -3534,7 +3610,8 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   }
 
   .section-head {
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .home-offer-split,
@@ -3737,7 +3814,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 /* ==========================================================================
    WARM & COZY SANCTUARY REFINEMENTS (DESIGN DIRECTION & FEEDBACK)
-   Fairy lights, botanical vines, arched cards, interactive anxiety kit,
+   Fairy lights, botanical vines, arched cards,
    emotion wheel, and responsive alignment.
    ========================================================================== */
 
@@ -4351,217 +4428,6 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   border: 4px solid var(--sand);
 }
 
-/* Anxiety Kit Slider & Zones */
-.anxiety-slider-box {
-  background: var(--sand-light);
-  border: 1px solid rgba(27, 69, 58, 0.14);
-  border-radius: var(--radius-soft);
-  padding: clamp(24px, 4vw, 38px);
-  margin: 28px 0;
-  box-shadow: 0 6px 22px rgba(27, 69, 58, 0.04);
-}
-
-.anxiety-score-display {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.anxiety-score-num {
-  font-family: var(--serif-display);
-  font-size: 38px;
-  font-weight: 700;
-  color: var(--moss);
-  line-height: 1;
-}
-
-.anxiety-range-slider {
-  width: 100%;
-  height: 12px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #A8C69F 0%, #E3A857 50%, #C46D5E 100%);
-  outline: none;
-  margin: 20px 0 10px;
-  cursor: pointer;
-  -webkit-appearance: none;
-}
-
-.anxiety-range-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 3px solid var(--moss);
-  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-  cursor: pointer;
-}
-
-.anxiety-zone-pill {
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.anxiety-zone-pill.green { background: #DFEAD6; color: #1B453A; }
-.anxiety-zone-pill.amber { background: #FDE8CD; color: #9B5D13; }
-.anxiety-zone-pill.red { background: #F9D5CE; color: #9A2C18; }
-
-.anxiety-zone-card {
-  background: var(--card-background);
-  border: 1.5px solid var(--border-soft);
-  border-radius: var(--radius-soft);
-  margin-bottom: 22px;
-  overflow: visible;
-  box-shadow: var(--soft-shadow);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.anxiety-zone-card.green-zone {
-  background: #F4F7EE;
-  border-color: rgba(105, 117, 45, 0.35);
-}
-
-.anxiety-zone-card.amber-zone {
-  background: #FBF4E4;
-  border-color: rgba(197, 139, 69, 0.45);
-}
-
-.anxiety-zone-card.red-zone {
-  background: #FAF0EB;
-  border-color: rgba(169, 101, 53, 0.42);
-}
-
-.anxiety-zone-card.active-zone {
-  box-shadow: 0 12px 30px rgba(41, 41, 31, 0.08);
-}
-
-.zone-card-header,
-.anxiety-zone-header {
-  padding: 22px 28px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.zone-badge-num {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 6px;
-}
-
-.zone-card-header h4 {
-  font-family: var(--serif-display);
-  font-size: 24px;
-  color: var(--forest-green);
-  margin: 0 0 6px;
-}
-
-.zone-focus-text {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.zone-score-badge {
-  background: var(--background);
-  border: 1px solid var(--border-soft);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--forest-green);
-  white-space: nowrap;
-}
-
-.zone-card-body,
-.anxiety-zone-body {
-  padding: 22px 28px 26px;
-}
-
-.zone-strategy-list {
-  margin: 0 0 18px;
-  padding-left: 20px;
-  color: var(--text-primary);
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.zone-strategy-list li + li {
-  margin-top: 8px;
-}
-
-.zone-remember-callout {
-  background: var(--background);
-  border-left: 3px solid var(--olive-green);
-  padding: 12px 16px;
-  border-radius: 0 12px 12px 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.anxiety-reminder-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin: 24px 0;
-}
-
-.anxiety-reminder-card,
-.reminder-card-item {
-  border-radius: 18px;
-  padding: 24px;
-  border: 1px solid var(--border-soft);
-  background: var(--card-background);
-}
-
-.anxiety-reminder-card.card-sage,
-.reminder-card-item.tint-sage { background: #EEF2E4; }
-.anxiety-reminder-card.card-sand,
-.reminder-card-item.tint-amber { background: #F8EFDF; }
-.anxiety-reminder-card.card-terracotta,
-.reminder-card-item.tint-terra { background: #F8ECE6; }
-.anxiety-reminder-card.card-slate,
-.reminder-card-item.tint-green { background: #F2F5EC; }
-
-.anxiety-reminder-card h4 {
-  font-family: var(--serif-display);
-  font-size: 22px;
-  color: var(--forest-green);
-  margin: 10px 0 8px;
-}
-
-.anxiety-reminder-card p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-.reminder-self-card {
-  max-width: 780px;
-  margin: 32px auto 0;
-  background: var(--card-background);
-  border: 1px solid var(--border-soft);
-  border-radius: 22px;
-  padding: 28px 32px;
-  text-align: center;
-  box-shadow: var(--soft-shadow);
-}
-
 /* Responsive adjustments for new components */
 @media (max-width: 1040px) {
   .concerns-cards-row {
@@ -4591,9 +4457,6 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
     grid-template-columns: repeat(2, 1fr);
   }
   .helpline-grid {
-    grid-template-columns: 1fr;
-  }
-  .anxiety-reminder-cards-grid {
     grid-template-columns: 1fr;
   }
   .hero-offerings-strip {
@@ -5973,79 +5836,9 @@ input:focus, textarea:focus, select:focus {
   height: 100%;
 }
 
-/* 4-Step Anxiety Toolkit Overview Strip */
-.toolkit-steps-overview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 28px auto 34px;
-  max-width: 920px;
-}
-
-.toolkit-step-pill {
-  flex: 1 1 170px;
-  max-width: 210px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  padding: 16px 14px;
-  border-radius: 18px;
-  background: var(--card-background);
-  border: 1px solid var(--border-soft);
-  text-decoration: none;
-  color: var(--text-primary);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.toolkit-step-pill:hover {
-  transform: translateY(-3px);
-  border-color: var(--olive-green);
-}
-
-.toolkit-step-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--sage-green);
-  color: var(--forest-green);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 4px;
-}
-
-.toolkit-step-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.toolkit-step-pill strong {
-  font-family: var(--serif-display);
-  font-size: 18px;
-  color: var(--forest-green);
-}
-
-.toolkit-step-pill span {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.toolkit-step-arrow {
-  color: var(--terracotta);
-  font-size: 18px;
-  font-weight: 600;
-}
-
 @media (max-width: 900px) {
   .projects-three-grid {
     grid-template-columns: 1fr;
-  }
-  .toolkit-step-arrow {
-    display: none;
   }
 }
 
@@ -6166,58 +5959,6 @@ input:focus, textarea:focus, select:focus {
   color: var(--text-secondary);
 }
 
-/* --- THINGS TO REMEMBER (4 Light Editorial Reminder Panels) --- */
-.reminder-editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 860px;
-  margin: 24px auto 0;
-}
-
-.reminder-editorial-panel {
-  border-radius: 18px;
-  padding: 24px 26px;
-  background: var(--background-secondary);
-  border-left: 3px solid var(--olive-green);
-}
-
-.reminder-editorial-panel.panel-sage {
-  background: rgba(221, 228, 209, 0.45);
-  border-left-color: var(--olive-green);
-}
-
-.reminder-editorial-panel.panel-sand {
-  background: rgba(243, 235, 221, 0.72);
-  border-left-color: var(--antique-gold);
-}
-
-.reminder-editorial-panel.panel-terracotta {
-  background: rgba(180, 119, 86, 0.1);
-  border-left-color: var(--terracotta);
-}
-
-.reminder-motif {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 12px;
-}
-
-.reminder-editorial-panel h4 {
-  font-family: var(--serif-display);
-  font-size: 22px;
-  color: var(--forest-green);
-  margin: 0 0 6px;
-  line-height: 1.25;
-}
-
-.reminder-editorial-panel p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
 .project-offered-item .offered-icon {
   width: 36px;
   height: 36px;
@@ -6240,8 +5981,7 @@ input:focus, textarea:focus, select:focus {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .crisis-editorial-grid,
-  .reminder-editorial-grid {
+  .crisis-editorial-grid {
     grid-template-columns: 1fr;
   }
   .projects-hero-grid,
@@ -6396,23 +6136,7 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
-/* --- Full landing-view room background --- */
-body.home-page {
-  isolation: isolate;
-  background-color: transparent;
-}
-
-body.home-page::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(rgba(248, 242, 232, 0.4), rgba(248, 242, 232, 0.4)),
-    url('hero-living-room.png') center / contain no-repeat;
-  pointer-events: none;
-}
-
+/* --- Hero room background --- */
 body.home-page .site-header:not(.is-scrolled) {
   background: rgba(248, 242, 232, 0.62);
   backdrop-filter: blur(8px);
@@ -6420,19 +6144,122 @@ body.home-page .site-header:not(.is-scrolled) {
 }
 
 body.home-page .home-hero-cozy {
-  background: transparent;
+  background:
+    linear-gradient(rgba(248, 242, 232, 0.4), rgba(248, 242, 232, 0.4)),
+    url('hero-living-room.png') center / cover no-repeat;
 }
 
 body.home-page .hero-room-artwork {
   opacity: 0;
 }
 
+.concerns-cards-row {
+  align-items: stretch;
+}
+
+.concern-arch-card {
+  align-items: flex-start;
+  min-height: 100%;
+  padding: 22px 18px;
+  border-radius: var(--radius-soft);
+  text-align: left;
+}
+
+.concern-arch-illustration {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+}
+
+.concern-arch-illustration svg {
+  width: 32px;
+  height: 32px;
+}
+
+.concern-arch-title {
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .concerns-cards-row {
+    max-width: 560px;
+    gap: 14px;
+  }
+}
+
 @media (max-width: 640px) {
-  body.home-page::before {
+  body.home-page .home-hero-cozy {
     background-image:
-      linear-gradient(rgba(248, 242, 232, 0.64), rgba(248, 242, 232, 0.64)),
+      linear-gradient(
+        to bottom,
+        rgba(248, 242, 232, 0.96) 0%,
+        rgba(248, 242, 232, 0.96) 86%,
+        rgba(248, 242, 232, 0.64) 92%,
+        rgba(248, 242, 232, 0.64) 100%
+      ),
       url('hero-living-room.png');
-    background-position: center, center;
-    background-size: auto, cover;
+    background-position: center center, center bottom;
+    background-size: auto, 80% auto;
+    background-repeat: no-repeat, no-repeat;
+  }
+}
+
+/* Compact overview of the five therapy steps */
+.therapy-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  max-width: none;
+  margin: 24px auto 0;
+  padding: 0;
+}
+
+.therapy-timeline-stem {
+  display: none;
+}
+
+.timeline-step {
+  margin: 0;
+  padding: 16px 14px;
+  background: var(--sand-light);
+  border: 1px solid rgba(27, 69, 58, 0.12);
+  border-radius: var(--radius-soft);
+}
+
+.timeline-node {
+  position: static;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.timeline-content {
+  padding-left: 0;
+}
+
+.timeline-content h3 {
+  font-size: 17px;
+}
+
+.timeline-content p {
+  font-size: 13.5px;
+}
+
+@media (max-width: 860px) {
+  .therapy-timeline {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 10px;
+  }
+
+  .timeline-step {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .timeline-node {
+    margin: 0;
   }
 }
