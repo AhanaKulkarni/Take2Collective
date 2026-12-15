@@ -6497,13 +6497,35 @@ input:focus, textarea:focus, select:focus {
   margin: 0 auto;
 }
 
+.anxiety-zones-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+  width: 100%;
+  margin: 0 auto;
+}
+
 .anxiety-zone-card {
   background: rgba(243, 235, 221, 0.45) !important;
-  border: none !important;
+  border: 1px solid rgba(52, 69, 54, 0.1) !important;
   border-left: 4px solid var(--olive-green) !important;
-  border-radius: 0 !important;
+  border-radius: 16px !important;
   box-shadow: none !important;
-  padding: 26px 28px !important;
+  padding: 24px 22px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.anxiety-zone-card .zone-card-header {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .anxiety-zones-container {
+    grid-template-columns: 1fr;
+  }
 }
 
 .anxiety-zone-card.green-zone {
