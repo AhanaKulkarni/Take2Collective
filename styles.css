@@ -6521,6 +6521,44 @@ input:focus, textarea:focus, select:focus {
   border-left-color: #B47756 !important;
 }
 
+.zone-details {
+  margin-top: 12px;
+  border-top: 1px solid rgba(52, 69, 54, 0.12);
+  padding-top: 10px;
+}
+
+.zone-details-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--forest-green);
+  list-style: none;
+  padding: 4px 0;
+}
+
+.zone-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.zone-details-summary::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+  color: var(--terracotta);
+  transition: transform 0.2s ease;
+}
+
+.zone-details[open] .zone-details-summary::after {
+  content: "−";
+}
+
+.zone-details[open] .zone-card-body {
+  margin-top: 14px;
+}
+
 .potted-plant-reminder-card {
   background: transparent !important;
   border: none !important;
