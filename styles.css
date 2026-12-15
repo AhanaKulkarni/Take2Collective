@@ -7356,7 +7356,7 @@ input:focus, textarea:focus, select:focus {
   gap: 12px;
   list-style: none;
   padding: 0;
-  margin: 22px 0 0;
+  margin: 0 0 22px;
 }
 
 .aspirants-common-features li {
