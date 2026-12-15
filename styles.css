@@ -6501,7 +6501,7 @@ input:focus, textarea:focus, select:focus {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
-  align-items: stretch;
+  align-items: start;
   width: 100%;
   margin: 0 auto;
 }
@@ -6515,11 +6515,13 @@ input:focus, textarea:focus, select:focus {
   padding: 24px 22px !important;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
-.anxiety-zone-card .zone-card-header {
-  flex: 1;
+@media (min-width: 901px) {
+  .anxiety-zone-card .zone-card-header {
+    min-height: 210px;
+  }
 }
 
 @media (max-width: 900px) {
