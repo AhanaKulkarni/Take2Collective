@@ -1332,7 +1332,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 /* --- WHAT TAKE2 OFFERS (NATURAL STORY VIGNETTES, NO HARSH BOXES) --- */
 .illustrated-offers {
-  background: var(--sand);
+  background: var(--bg-secondary);
 }
 
 .offers-top {
@@ -7452,6 +7452,16 @@ input:focus, textarea:focus, select:focus {
   }
   .button, .nav-cta {
     min-height: 44px;
+  }
+}
+
+.offerings-four-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+@media (max-width: 768px) {
+  .offerings-four-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 
