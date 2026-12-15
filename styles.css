@@ -7250,6 +7250,7 @@ input:focus, textarea:focus, select:focus {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  align-items: start;
 }
 
 .aspirant-workshop-item {
@@ -7267,6 +7268,11 @@ input:focus, textarea:focus, select:focus {
   gap: 12px;
   font-size: 15.5px;
   color: var(--forest-green);
+  list-style: none;
+}
+
+.aspirant-workshop-item summary::-webkit-details-marker {
+  display: none;
 }
 
 .aspirant-workshop-item summary span {
@@ -7274,6 +7280,22 @@ input:focus, textarea:focus, select:focus {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--terracotta);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.aspirant-workshop-item summary span::after {
+  content: "+";
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--forest-green);
+  line-height: 1;
+}
+
+.aspirant-workshop-item[open] summary span::after {
+  content: "−";
 }
 
 .aspirant-workshop-item p {
