@@ -6415,6 +6415,260 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+/* ==========================================================================
+   OPEN EDITORIAL REFINEMENTS (RESOURCES, FOUNDER ARCH, NEWSLETTER SPLIT)
+   ========================================================================== */
+
+/* Resources 3-category open editorial columns (no constricted boxes) */
+.resource-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  margin-top: 28px;
+}
+
+.resource-category-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 32px 28px !important;
+  text-align: center;
+}
+
+.resource-category-card + .resource-category-card {
+  border-left: 1px solid var(--border-soft) !important;
+}
+
+.resource-category-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: rgba(243, 235, 221, 0.45) !important;
+}
+
+.resource-category-slot {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px dashed var(--border-soft) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 0 !important;
+  margin-top: 12px !important;
+  color: var(--text-secondary) !important;
+  font-style: italic;
+}
+
+/* Open Anxiety Toolkit steps & bands */
+.toolkit-step-pill {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 16px !important;
+}
+
+.toolkit-step-pill:hover {
+  background: rgba(221, 228, 209, 0.35) !important;
+  border-bottom-color: var(--olive-green) !important;
+  transform: translateY(-2px) !important;
+}
+
+.anxiety-slider-box {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border-soft) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 32px 0 !important;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.anxiety-zone-card {
+  background: rgba(243, 235, 221, 0.45) !important;
+  border: none !important;
+  border-left: 4px solid var(--olive-green) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 26px 28px !important;
+}
+
+.anxiety-zone-card.green-zone {
+  background: rgba(221, 228, 209, 0.42) !important;
+  border-left-color: #737B42 !important;
+}
+
+.anxiety-zone-card.amber-zone {
+  background: rgba(243, 235, 221, 0.72) !important;
+  border-left-color: #C49A58 !important;
+}
+
+.anxiety-zone-card.red-zone {
+  background: rgba(180, 119, 86, 0.1) !important;
+  border-left-color: #B47756 !important;
+}
+
+.potted-plant-reminder-card {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border-soft) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 40px 20px !important;
+  text-align: center;
+  max-width: 780px;
+  margin: 44px auto 0;
+}
+
+/* Founder Arched Portrait (matches reference) */
+.founder-photo {
+  border-radius: 999px 999px 0 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden;
+  max-width: 420px;
+}
+
+.founder-photo img {
+  border-radius: 999px 999px 0 0 !important;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* This Month at Take2 Editorial Split */
+.newsletter-editorial-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.newsletter-leaf-divider {
+  display: block;
+  margin: 12px 0 16px;
+  opacity: 0.9;
+}
+
+.newsletter-numbered-themes {
+  margin-top: 24px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.newsletter-theme-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 15px;
+  color: var(--forest-green);
+}
+
+.newsletter-theme-num {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--terracotta);
+  min-width: 24px;
+}
+
+.newsletter-editions-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.newsletter-edition-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.newsletter-edition-card.english-edition {
+  background: #F8F5EA;
+}
+
+.newsletter-edition-card.marathi-edition {
+  background: #F3EBDD;
+}
+
+.newsletter-edition-card input[type="radio"] {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  accent-color: #737B42;
+}
+
+.newsletter-edition-card:has(input:checked) {
+  border-color: #737B42;
+  box-shadow: inset 0 0 0 1px #737B42;
+}
+
+.edition-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.newsletter-edition-card strong {
+  font-family: var(--serif);
+  font-size: 21px;
+  color: var(--forest-green);
+  font-weight: 600;
+}
+
+.newsletter-edition-card span:last-child {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.newsletter-both-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+.newsletter-both-option input[type="radio"] {
+  accent-color: #737B42;
+}
+
+@media (max-width: 860px) {
+  .resource-categories-grid,
+  .newsletter-editorial-split {
+    grid-template-columns: 1fr;
+  }
+  .resource-category-card + .resource-category-card {
+    border-left: none !important;
+    border-top: 1px solid var(--border-soft) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .newsletter-editions-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- 7. Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

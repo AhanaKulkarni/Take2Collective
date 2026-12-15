@@ -7,7 +7,7 @@
   <title>Take2 Collective | Creating spaces for intentional living</title>
   <meta name="description" content="Take2 Collective brings together ideas, practices, people and projects exploring what it means to navigate, understand and build a wholesome adult life.">
   <link rel="icon" type="image/png" href="assets/ref-brand-leaf.png">
-  <link rel="stylesheet" href="styles.css?v=4.3">
+  <link rel="stylesheet" href="styles.css?v=4.5">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
@@ -296,7 +296,7 @@
             My work sits at the intersection of <strong>psychology, everyday life and the questions that come with growing up</strong>: around identity, relationships, ambition, uncertainty, transitions and the choices we make along the way.
           </p>
           
-          <div class="founder-threads-box" style="margin: 18px 0; padding: 18px 22px; background: var(--bg-secondary); border-left: 3px solid var(--terra); border-radius: 4px;">
+          <div class="founder-threads-box" style="margin: 18px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--antique-gold);">
             <p style="margin-bottom: 8px;">
               <strong>Take2 grew from a question I keep returning to:</strong><br>
               <em>"How can we navigate adult life with greater awareness, agency and wellbeing?"</em>
@@ -310,7 +310,7 @@
             I'm interested in making psychological ideas and support more accessible, understandable and relevant to everyday life through therapy, workshops, conversations, projects and collaborations.
           </p>
 
-          <div class="cozy-lifestyle-note" style="margin-top: 16px; font-size: 15px; color: var(--forest); background: rgba(217, 216, 185, 0.45); padding: 12px 18px; border-radius: var(--radius-soft);">
+          <div class="cozy-lifestyle-note" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 15px; color: var(--forest);">
             <strong>Outside of work:</strong> Beyond work, I'm usually catching up on podcasts, spending time around plants or enjoying slow mornings with coffee. Always up for a conversation about interesting ideas and new possibilities!
           </div>
 
@@ -590,60 +590,65 @@
          ========================================================================== -->
     <section class="section newsletter-section" aria-labelledby="newsletter-title">
       <div class="wrap">
-        <div class="newsletter-card reveal-on-scroll">
-          <span class="eyebrow" data-i18n="newsletter.eyebrow">Monthly Dialogue</span>
-          <h2 id="newsletter-title" data-i18n="newsletter.title">This Month at Take2 / या महिन्याचे टेक २</h2>
-          <p class="lead" data-i18n="newsletter.lead">
-            A gentle pause delivered directly to your inbox. Choose your preferred language edition and areas of interest.
-          </p>
+        <div class="newsletter-editorial-split reveal-on-scroll">
+          <div class="newsletter-editorial-left">
+            <span class="eyebrow" data-i18n="newsletter.eyebrow">Monthly Dialogue</span>
+            <h2 id="newsletter-title" data-i18n="newsletter.title">This Month at Take2 / या महिन्याचे टेक २</h2>
+            <img class="newsletter-leaf-divider" src="assets/ref-leaf-divider.png" alt="" width="150" height="24" loading="lazy" aria-hidden="true">
+            <p class="lead" data-i18n="newsletter.lead">
+              A gentle pause delivered directly to your inbox. Choose your preferred language edition and areas of interest.
+            </p>
 
-          <form class="take2-newsletter-form" method="POST">
-            <div class="newsletter-options-group">
-              <span class="options-title">1. Choose your language edition:</span>
-              <div class="edition-radio-row">
-                <label class="radio-pill">
+            <div class="newsletter-numbered-themes">
+              <div class="newsletter-theme-row">
+                <span class="newsletter-theme-num">01</span>
+                <span>Therapy &amp; Self-reflection</span>
+              </div>
+              <div class="newsletter-theme-row">
+                <span class="newsletter-theme-num">02</span>
+                <span>Aspirants &amp; Exam Transitions</span>
+              </div>
+              <div class="newsletter-theme-row">
+                <span class="newsletter-theme-num">03</span>
+                <span>Movement &amp; Bharatanatyam</span>
+              </div>
+              <div class="newsletter-theme-row">
+                <span class="newsletter-theme-num">04</span>
+                <span>Upcoming Workshops</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="newsletter-editorial-right">
+            <form class="take2-newsletter-form" method="POST">
+              <div class="newsletter-editions-pair">
+                <label class="newsletter-edition-card english-edition">
                   <input type="radio" name="newsletter_edition" value="en" checked>
-                  <span>English Edition</span>
+                  <span class="edition-badge">English Edition</span>
+                  <strong>Monthly Reflections</strong>
+                  <span>Essays, curated notes, and upcoming workshops in English.</span>
                 </label>
-                <label class="radio-pill">
+
+                <label class="newsletter-edition-card marathi-edition">
                   <input type="radio" name="newsletter_edition" value="mr">
-                  <span>मराठी आवृत्ती (Marathi Edition)</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="newsletter_edition" value="both">
-                  <span>Both / दोन्ही</span>
+                  <span class="edition-badge">मराठी आवृत्ती</span>
+                  <strong>मासिक संवाद</strong>
+                  <span>मराठीतून मानसिक आरोग्य, चिंतन आणि कार्यशाळांची माहिती.</span>
                 </label>
               </div>
-            </div>
 
-            <div class="newsletter-options-group">
-              <span class="options-title">2. Select the themes you care about:</span>
-              <div class="topics-checkbox-row">
-                <label class="checkbox-chip">
-                  <input type="checkbox" name="topics" value="therapy" checked>
-                  <span>Therapy &amp; Self-reflection</span>
-                </label>
-                <label class="checkbox-chip">
-                  <input type="checkbox" name="topics" value="aspirants" checked>
-                  <span>Aspirants &amp; Exam Transitions</span>
-                </label>
-                <label class="checkbox-chip">
-                  <input type="checkbox" name="topics" value="movement">
-                  <span>Movement &amp; Bharatanatyam</span>
-                </label>
-                <label class="checkbox-chip">
-                  <input type="checkbox" name="topics" value="workshops">
-                  <span>Upcoming Workshops</span>
-                </label>
+              <label class="newsletter-both-option">
+                <input type="radio" name="newsletter_edition" value="both">
+                <span>Receive both English &amp; Marathi editions / दोन्ही आवृत्त्या</span>
+              </label>
+
+              <div class="newsletter-input-row">
+                <input type="email" class="input-text" placeholder="your.email@example.com" required aria-label="Email address for Take2 newsletter">
+                <button type="submit" class="button button-primary" data-i18n="newsletter.submit">Subscribe &rarr;</button>
               </div>
-            </div>
-
-            <div class="newsletter-input-row">
-              <input type="email" class="input-text" placeholder="your.email@example.com" required aria-label="Email address for Take2 newsletter">
-              <button type="submit" class="button button-primary" data-i18n="newsletter.submit">Subscribe &rarr;</button>
-            </div>
-            <p class="privacy-note">We send 1 thoughtful email a month. No spam, ever. Unsubscribe anytime.</p>
-          </form>
+              <p class="privacy-note">We send 1 thoughtful email a month. No spam, ever. Unsubscribe anytime.</p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
