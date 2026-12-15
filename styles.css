@@ -7698,6 +7698,29 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+/* Scoped: 5 Concern Illustrations on Therapy Page (#concerns-we-work-with) */
+#concerns-we-work-with .concern-arch-illustration {
+  width: 100%;
+  max-width: 170px;
+  height: 112px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#concerns-we-work-with .concern-arch-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* --- 7. Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
