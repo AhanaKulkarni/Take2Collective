@@ -4535,14 +4535,15 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   margin: 0;
 }
 
-.offerings-five-grid .offer-story-copy .story-arrow {
+.offerings-five-grid .offer-story-copy .story-arrow,
+.offerings-five-grid .offer-story-copy .story-link-btn {
   margin-left: auto;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--olive);
   transition: transform 0.3s ease;
   align-self: center;
-  white-space: nowrap;
-  flex-shrink: 0;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
 .offerings-five-grid .offer-story:hover .story-arrow {
