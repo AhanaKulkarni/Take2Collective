@@ -2873,14 +2873,17 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
   overflow: hidden;
   cursor: pointer;
   aspect-ratio: 4 / 3;
-  box-shadow: var(--soft-shadow);
+  background: rgba(245, 234, 216, 0.45);
+  border: 1px solid var(--border-soft);
+  box-shadow: none;
 }
 
 .workshop-photo-card img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #FBF5E9;
+  background: transparent;
+  mix-blend-mode: multiply;
   transition: transform 0.4s ease;
 }
 
@@ -6346,7 +6349,7 @@ input:focus, textarea:focus, select:focus {
   aspect-ratio: 4 / 3;
   border-radius: 16px;
   overflow: hidden;
-  background: #FBF5E9;
+  background: transparent;
   margin-bottom: 16px;
 }
 
@@ -6354,6 +6357,7 @@ input:focus, textarea:focus, select:focus {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   display: block;
 }
 
@@ -7719,6 +7723,14 @@ input:focus, textarea:focus, select:focus {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+/* Scoped seamless blending for Projects page illustrations */
+.projects-hero figure img,
+#project-brain figure img,
+#project-bhasha figure img,
+.beyond-figure img {
+  mix-blend-mode: multiply;
 }
 
 /* --- 7. Reduced Motion Support --- */
