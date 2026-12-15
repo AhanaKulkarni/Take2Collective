@@ -6854,6 +6854,142 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+/* ==========================================================================
+   PROJECTS & ASPIRANTS RESPONSIVE GRID + BEYOND THE BOARDS ONE-SCREEN LAYOUT
+   ========================================================================== */
+.projects-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 56px);
+}
+
+.beyond-one-screen {
+  padding: clamp(22px, 2.5vw, 32px) 0 !important;
+}
+
+.beyond-one-screen .beyond-boards-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 14px !important;
+}
+
+.beyond-title {
+  font-size: clamp(26px, 2.6vw, 36px);
+  margin: 4px 0 8px;
+  line-height: 1.12;
+}
+
+.beyond-opening {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.4vw, 19px);
+  color: var(--moss);
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.beyond-intro {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.beyond-figure {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.beyond-figure img {
+  max-height: 175px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.beyond-explores-label {
+  margin: 8px 0 10px;
+  text-align: center;
+}
+
+.beyond-one-screen .beyond-numbered-grid {
+  gap: 14px;
+}
+
+.beyond-one-screen .beyond-numbered-item {
+  padding: 10px 12px;
+}
+
+.beyond-one-screen .beyond-numbered-item .beyond-num {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.beyond-one-screen .beyond-numbered-item h4 {
+  font-size: 14.5px;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.beyond-one-screen .beyond-numbered-item p {
+  font-size: 12px;
+  line-height: 1.42;
+  margin: 0;
+}
+
+.beyond-closing-compact {
+  margin-top: 14px !important;
+  padding: 14px 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left !important;
+}
+
+.beyond-closing-compact p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.beyond-closing-compact .button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .projects-hero-grid,
+  .projects-open-grid,
+  .ways-editorial-grid,
+  .beyond-one-screen .beyond-boards-hero,
+  .beyond-one-screen .beyond-numbered-grid,
+  .split {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .beyond-closing-compact {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px !important;
+  }
+  .beyond-figure img {
+    max-height: 220px;
+  }
+  .projects-hero .button-row,
+  .button-row {
+    flex-wrap: wrap;
+  }
+  .offered-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* --- 7. Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
