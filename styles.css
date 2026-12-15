@@ -6520,7 +6520,11 @@ input:focus, textarea:focus, select:focus {
 
 @media (min-width: 901px) {
   .anxiety-zone-card .zone-card-header {
-    min-height: 210px;
+    min-height: 295px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
   }
 }
 
