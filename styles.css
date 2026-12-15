@@ -4537,10 +4537,12 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .offerings-five-grid .offer-story-copy .story-arrow {
   margin-left: auto;
-  font-size: 18px;
+  font-size: 15px;
   color: var(--olive);
   transition: transform 0.3s ease;
   align-self: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .offerings-five-grid .offer-story:hover .story-arrow {
@@ -7274,6 +7276,35 @@ input:focus, textarea:focus, select:focus {
   .aspirants-workshops-grid,
   .aspirants-articles-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: clip;
+  }
+  .section-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .offerings-five-grid,
+  .projects-preview-grid,
+  .resources-editorial-grid,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .offerings-five-grid .offer-story-copy {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .offerings-five-grid .offer-story-copy .story-arrow {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 4px;
+  }
+  .button, .nav-cta {
+    min-height: 44px;
   }
 }
 
