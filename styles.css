@@ -6985,7 +6985,9 @@ input:focus, textarea:focus, select:focus {
   .button-row {
     flex-wrap: wrap;
   }
-  .offered-list {
+  .offered-list,
+  .project-offered-through-bar,
+  .project-boards-grid {
     grid-template-columns: 1fr !important;
   }
 }
