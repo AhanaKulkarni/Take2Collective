@@ -7,7 +7,7 @@
   <title>Resources &amp; Crisis Support | Take2 Collective</title>
   <meta name="description" content="Verified crisis support helplines across India, the Emotion Wheel, and the interactive Anxiety Regulation Kit from Take2 Collective.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23606C38'/%3E%3Cpath d='M13 42c8-13 16-21 25-22 8-1 13 3 13 9 0 8-9 13-21 16' fill='none' stroke='%23E8DCC7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='17' r='5' fill='%23C66B3D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=4.4">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
@@ -107,27 +107,28 @@
       </div>
     </section>
 
-    <!-- BLOCK 1: Emergency / Crisis Support (Open Editorial Layout) -->
+    <!-- BLOCK 1: Emergency / Crisis Support (Open Editorial Layout with Vertical Dividers) -->
     <section class="section crisis-editorial-section" id="crisis-support" style="background: var(--background); border-bottom: 1px solid var(--border-soft);">
       <div class="wrap">
-        <div class="crisis-editorial-header reveal-on-scroll">
-          <span class="eyebrow" style="color: var(--terracotta);">IMMEDIATE HELPLINES &middot; 24/7 SUPPORT</span>
-          <h2 style="font-size: clamp(30px, 3.6vw, 44px); margin: 8px 0 12px;">Emergency / Crisis Support</h2>
-          <p style="margin: 0; color: var(--text-secondary); font-size: 16px; max-width: 660px; line-height: 1.65;">
+        <div class="crisis-editorial-top reveal-on-scroll">
+          <div>
+            <span class="eyebrow" style="color: var(--terracotta);">IMMEDIATE HELPLINES &middot; 24/7 SUPPORT</span>
+            <h2 style="font-size: clamp(30px, 3.6vw, 44px); margin: 8px 0 0;">Emergency / Crisis Support</h2>
+          </div>
+          <p class="crisis-top-intro">
             Free, confidential, round-the-clock psychological support across India. Click to view verified national contacts.
           </p>
         </div>
 
-        <div id="crisisHelplinesContent" class="crisis-editorial-grid reveal-stagger">
+        <div id="crisisHelplinesContent" class="crisis-editorial-grid crisis-cols-4 reveal-stagger">
           <!-- Helpline 1: Tele-MANAS -->
           <article class="crisis-editorial-item">
             <div class="crisis-item-meta">Government of India &middot; 24/7</div>
             <h3>Tele-MANAS</h3>
             <p>National Tele Mental Health Programme offering free, confidential 24/7 support in over 20 languages across all Indian states and Union Territories.</p>
             <div class="crisis-tel-links">
-              <a class="crisis-tel-link" href="tel:14416">Call 14416 (Toll-Free)</a>
-              <span class="crisis-tel-sep" aria-hidden="true">&middot;</span>
-              <a class="crisis-tel-link" href="tel:18008914416">1800-891-4416</a>
+              <a class="crisis-tel-item" href="tel:14416"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>Call 14416 (Toll-Free)</span></a>
+              <a class="crisis-tel-item" href="tel:18008914416"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>1800-891-4416</span></a>
             </div>
           </article>
 
@@ -137,7 +138,7 @@
             <h3>KIRAN Helpline</h3>
             <p>24/7 mental health rehabilitation helpline launched by the Ministry of Social Justice and Empowerment, serving individuals across 13 Indian languages.</p>
             <div class="crisis-tel-links">
-              <a class="crisis-tel-link" href="tel:18005990019">Call 1800-599-0019 (Toll-Free)</a>
+              <a class="crisis-tel-item" href="tel:18005990019"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>Call 1800-599-0019 (Toll-Free)</span></a>
             </div>
           </article>
 
@@ -147,9 +148,8 @@
             <h3>Vandrevala Foundation</h3>
             <p>Round-the-clock free mental health crisis helpline offering compassionate, confidential emotional support and professional tele-counselling.</p>
             <div class="crisis-tel-links">
-              <a class="crisis-tel-link" href="tel:9999666555">+91 9999 666 555</a>
-              <span class="crisis-tel-sep" aria-hidden="true">&middot;</span>
-              <a class="crisis-tel-link" href="tel:18602662345">1860-266-2345</a>
+              <a class="crisis-tel-item" href="tel:9999666555"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>+91 9999 666 555</span></a>
+              <a class="crisis-tel-item" href="tel:18602662345"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>1860-266-2345</span></a>
             </div>
           </article>
 
@@ -159,53 +159,64 @@
             <h3>AASRA</h3>
             <p>Confidential active listening, emotional de-escalation, and non-judgmental crisis support for individuals going through deep distress or feeling suicidal.</p>
             <div class="crisis-tel-links">
-              <a class="crisis-tel-link" href="tel:9820466726">Call +91 98204 66726</a>
+              <a class="crisis-tel-item" href="tel:9820466726"><span class="crisis-phone-dot" aria-hidden="true">&#9742;</span><span>Call +91 98204 66726</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- BLOCK 2: The Emotion Wheel (Exact Notion Spec from Image 7 & 8) -->
-    <section class="section" id="emotion-wheel" style="background: var(--sand); border-bottom: 1px solid var(--line);">
+    <!-- BLOCK 2: The Emotion Wheel (Open Two-Column Editorial Spread) -->
+    <section class="section" id="emotion-wheel" style="background: var(--background-secondary); border-bottom: 1px solid var(--border-soft);">
       <div class="wrap">
-        <div class="centered-heading reveal-on-scroll">
-          <span class="eyebrow" style="color: var(--moss);">EMOTIONAL LITERACY</span>
-          <h2 style="font-size: clamp(30px, 3.8vw, 46px);">The Emotion Wheel</h2>
-          <p style="max-width: 680px; margin: 0 auto; font-size: 16px;">
-            Naming what you feel with greater precision helps untangle overwhelm into actionable self-understanding.
-          </p>
-        </div>
-
-        <div class="emotion-wheel-card reveal-on-scroll">
-          <div class="emotion-wheel-img-wrapper">
-            <img src="emotion-wheel.jpg" alt="High-resolution Emotion Wheel diagram illustrating core, secondary and tertiary emotions" width="1024" height="1024" data-lightbox="true" data-lightbox-src="emotion-wheel.jpg" data-lightbox-caption="The Take2 Emotion Wheel for Emotional Granularity">
-          </div>
-
-          <div class="emotion-wheel-info">
-            <span class="small-label">How and When to Use It</span>
-            <h3 style="font-size: 24px; font-family: var(--serif); margin: 6px 0 14px;">Moving from vague distress to emotional clarity</h3>
-            <p style="font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 14px;">
-              Often when we feel overwhelmed, our emotions feel like a heavy, ambiguous cloud. We might say <em>&ldquo;I feel stressed&rdquo;</em>, <em>&ldquo;I&rsquo;m angry&rdquo;</em>, or <em>&ldquo;I feel down&rdquo;</em>.
+        <div class="emotion-wheel-spread reveal-on-scroll">
+          <!-- Left: Heading, Wheel, Download/Enlarge CTAs -->
+          <div class="emotion-wheel-left">
+            <span class="eyebrow" style="color: var(--olive-green);">EMOTIONAL LITERACY</span>
+            <h2 style="font-size: clamp(32px, 3.8vw, 48px); margin: 8px 0 12px;">The Emotion Wheel</h2>
+            <p style="font-family: var(--serif-display); font-style: italic; font-size: 18px; color: var(--text-secondary); line-height: 1.55; margin: 0 0 24px; max-width: 460px;">
+              Naming what you feel with greater precision helps untangle overwhelm into actionable self-understanding.
             </p>
-            <p style="font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 14px;">
-              Underneath those surface labels often lie much more nuanced feelings: perhaps not just anger, but feeling <strong>dismissed, envious, or insecure</strong>; not just fear, but feeling <strong>trapped or inadequate</strong>; not just sadness, but feeling <strong>unwelcome or exhausted</strong>.
-            </p>
-            <div style="background: var(--bg); border-left: 3px solid var(--forest); padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 20px;">
-              <strong style="color: var(--ink); font-size: 14px; display: block; margin-bottom: 4px;">A simple 3-step check-in:</strong>
-              <ol style="margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); line-height: 1.6;">
-                <li>Start in the center ring with the core feeling closest to your experience.</li>
-                <li>Move outward to see which secondary and tertiary words resonate more specifically.</li>
-                <li>Ask: <em>&ldquo;What is this feeling asking for?&rdquo;</em> (Rest, boundaries, reassurance, or connection).</li>
-              </ol>
+            <div class="emotion-wheel-img-open">
+              <img src="emotion-wheel.jpg" alt="High-resolution Emotion Wheel diagram illustrating core, secondary and tertiary emotions" width="1024" height="1024" data-lightbox="true" data-lightbox-src="emotion-wheel.jpg" data-lightbox-caption="The Take2 Emotion Wheel for Emotional Granularity">
             </div>
-            <div class="button-row">
+            <div class="button-row" style="margin-top: 22px;">
               <a href="emotion-wheel.jpg" download="Emotion-Wheel-Take2.jpg" class="button button-primary">
                 Download High-Res Emotion Wheel &darr;
               </a>
               <button type="button" class="button button-outline" data-lightbox="true" data-lightbox-src="emotion-wheel.jpg" data-lightbox-caption="The Take2 Emotion Wheel">
                 Enlarge View &nearr;
               </button>
+            </div>
+          </div>
+
+          <!-- Right: How and When to Use It + Numbered 01-03 Check-In -->
+          <div class="emotion-wheel-right">
+            <span class="eyebrow" style="color: var(--terracotta);">HOW AND WHEN TO USE IT</span>
+            <h3 style="font-family: var(--serif-display); font-size: clamp(24px, 2.8vw, 32px); color: var(--forest-green); margin: 8px 0 16px; line-height: 1.2;">Moving from vague distress to emotional clarity</h3>
+            <p style="font-size: 15.5px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 14px;">
+              Often when we feel overwhelmed, our emotions feel like a heavy, ambiguous cloud. We might say <em>&ldquo;I feel stressed&rdquo;</em>, <em>&ldquo;I&rsquo;m angry&rdquo;</em>, or <em>&ldquo;I feel down&rdquo;</em>.
+            </p>
+            <p style="font-size: 15.5px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 24px;">
+              Underneath those surface labels often lie much more nuanced feelings: perhaps not just anger, but feeling <strong>dismissed, envious, or insecure</strong>; not just fear, but feeling <strong>trapped or inadequate</strong>; not just sadness, but feeling <strong>unwelcome or exhausted</strong>.
+            </p>
+
+            <p style="font-family: var(--serif-display); font-style: italic; font-size: 18px; color: var(--terracotta); margin: 0 0 14px;">
+              A simple 3-step check-in:
+            </p>
+            <div class="emotion-steps-list">
+              <div class="emotion-step-row">
+                <span class="emotion-step-num">01</span>
+                <p>Start in the center ring with the core feeling closest to your experience.</p>
+              </div>
+              <div class="emotion-step-row">
+                <span class="emotion-step-num">02</span>
+                <p>Move outward to see which secondary and tertiary words resonate more specifically.</p>
+              </div>
+              <div class="emotion-step-row">
+                <span class="emotion-step-num">03</span>
+                <p>Ask: <em>&ldquo;What is this feeling asking for?&rdquo;</em> (Rest, boundaries, reassurance, or connection).</p>
+              </div>
             </div>
           </div>
         </div>
