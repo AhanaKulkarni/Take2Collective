@@ -6541,6 +6541,13 @@ input:focus, textarea:focus, select:focus {
   height: auto;
 }
 
+.cozy-lifestyle-note {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 14px 0 0 !important;
+}
+
 /* This Month at Take2 Editorial Split */
 .newsletter-editorial-split {
   display: grid;
