@@ -7003,7 +7003,7 @@ input:focus, textarea:focus, select:focus {
   left: 0;
   width: 100%;
   height: auto;
-  max-height: 92px;
+  max-height: 76px;
   object-fit: cover;
   object-position: center top;
   mix-blend-mode: multiply;
@@ -7012,9 +7012,19 @@ input:focus, textarea:focus, select:focus {
   z-index: 1;
 }
 
+.page-hero:has(.fairy-lights-garland-img) {
+  padding-top: clamp(76px, 7.5vw, 96px) !important;
+}
+
+@media (max-width: 1024px) {
+  .fairy-lights-garland-img {
+    max-height: 58px;
+  }
+}
+
 @media (max-width: 640px) {
   .fairy-lights-garland-img {
-    max-height: 54px;
+    max-height: 46px;
     opacity: 0.85;
   }
 }
