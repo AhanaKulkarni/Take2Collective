@@ -2879,8 +2879,8 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 .workshop-photo-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  background: #FBF5E9;
   transition: transform 0.4s ease;
 }
 
@@ -7016,6 +7016,254 @@ input:focus, textarea:focus, select:focus {
   .fairy-lights-garland-img {
     max-height: 54px;
     opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   ASPIRANTS CORNER EDITORIAL LAYOUTS
+   ========================================================================== */
+.aspirants-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.aspirants-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 24px;
+  background: #F5EAD8;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.aspirants-entry-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--olive-green);
+}
+
+.aspirants-entry-card h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  color: var(--forest-green);
+  margin: 0;
+}
+
+.aspirants-entry-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  flex: 1;
+}
+
+.aspirants-thought-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.aspirants-thought-card {
+  padding: 24px 0 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.aspirants-thought-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--forest-green);
+  margin: 8px 0 10px;
+}
+
+.aspirants-thought-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.aspirants-exam-list,
+.aspirants-bullet-list {
+  margin: 10px 0 18px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.aspirants-offering-block {
+  padding: 36px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.aspirants-block-head {
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+
+.aspirants-block-head h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  color: var(--forest-green);
+  margin: 6px 0 10px;
+}
+
+.aspirants-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.aspirants-option-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: #F5EAD8;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+}
+
+.aspirants-option-panel.structured-plan {
+  background: rgba(137, 145, 106, 0.14);
+  border-color: var(--olive-green);
+}
+
+.aspirants-option-panel h4 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--forest-green);
+  margin: 6px 0 10px;
+}
+
+.aspirants-option-panel .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.monthly-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background: rgba(251, 245, 233, 0.8);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.monthly-plan-meta strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--terracotta);
+}
+
+.monthly-plan-meta span {
+  font-size: 13px;
+  color: var(--forest-green);
+  font-weight: 600;
+}
+
+.aspirants-workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.aspirant-workshop-item {
+  padding: 18px 20px;
+  background: #F5EAD8;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+.aspirant-workshop-item summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15.5px;
+  color: var(--forest-green);
+}
+
+.aspirant-workshop-item summary span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+}
+
+.aspirant-workshop-item p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 10px 0 8px;
+}
+
+.aspirant-workshop-item ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.aspirants-common-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  list-style: disc;
+  padding-left: 20px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--forest-green);
+}
+
+.beyond-exam-band {
+  background: #F5EAD8;
+  border-radius: 16px;
+  padding: 32px !important;
+  border: 1px solid var(--border-soft);
+}
+
+.aspirants-articles-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 32px;
+  margin-top: 20px;
+}
+
+.aspirants-article-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.aspirants-article-row strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--forest-green);
+}
+
+.aspirants-article-row span {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .aspirants-entry-grid,
+  .aspirants-thought-grid,
+  .aspirants-two-col,
+  .aspirants-workshops-grid,
+  .aspirants-articles-list {
+    grid-template-columns: 1fr;
   }
 }
 
