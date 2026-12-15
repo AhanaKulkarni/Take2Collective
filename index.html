@@ -7,7 +7,7 @@
   <title>Take2 Collective | Creating spaces for intentional living</title>
   <meta name="description" content="Take2 Collective brings together ideas, practices, people and projects exploring what it means to navigate, understand and build a wholesome adult life.">
   <link rel="icon" type="image/png" href="assets/ref-brand-leaf.png">
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <link rel="stylesheet" href="styles.css?v=4.6">
 </head>
 <body>
   <!-- Top Reading / Flow Progress Indicator -->
@@ -280,7 +280,9 @@
          SECTION C: ABOUT THE PSYCHOLOGIST
          Personal, reassuring, and grounded introduction to Prachiti Mhatre
          ========================================================================== -->
-    <section class="section founder-section" id="about-founder" aria-labelledby="founder-title">
+    <section class="section founder-section" id="about-founder" aria-labelledby="founder-title" style="position: relative; overflow: hidden;">
+      <img src="assets/ref-strip-leaf-left.png" alt="" width="48" height="140" aria-hidden="true" style="position: absolute; top: 28px; left: 18px; opacity: 0.72; pointer-events: none;">
+      <img src="assets/ref-strip-leaf-right.png" alt="" width="48" height="140" aria-hidden="true" style="position: absolute; top: 28px; right: 18px; opacity: 0.72; pointer-events: none;">
       <div class="wrap founder reveal-on-scroll">
         <div class="founder-photo">
           <img src="prachiti.jpg" alt="Prachiti seated among plants in a warm, sunlit space" width="1280" height="1375" loading="lazy">
@@ -593,7 +595,7 @@
         <div class="newsletter-editorial-split reveal-on-scroll">
           <div class="newsletter-editorial-left">
             <span class="eyebrow" data-i18n="newsletter.eyebrow">Monthly Dialogue</span>
-            <h2 id="newsletter-title" data-i18n="newsletter.title">This Month at Take2 / या महिन्याचे टेक २</h2>
+            <h2 id="newsletter-title" data-i18n="newsletter.title">This Month at Take2</h2>
             <img class="newsletter-leaf-divider" src="assets/ref-leaf-divider.png" alt="" width="150" height="24" loading="lazy" aria-hidden="true">
             <p class="lead" data-i18n="newsletter.lead">
               A gentle pause delivered directly to your inbox. Choose your preferred language edition and areas of interest.
@@ -602,52 +604,61 @@
             <div class="newsletter-numbered-themes">
               <div class="newsletter-theme-row">
                 <span class="newsletter-theme-num">01</span>
-                <span>Therapy &amp; Self-reflection</span>
+                <span>Monthly editions</span>
               </div>
               <div class="newsletter-theme-row">
                 <span class="newsletter-theme-num">02</span>
-                <span>Aspirants &amp; Exam Transitions</span>
+                <span>Segment-specific writeups</span>
               </div>
               <div class="newsletter-theme-row">
                 <span class="newsletter-theme-num">03</span>
-                <span>Movement &amp; Bharatanatyam</span>
+                <span>Psychology-related reflections</span>
               </div>
               <div class="newsletter-theme-row">
                 <span class="newsletter-theme-num">04</span>
-                <span>Upcoming Workshops</span>
+                <span>Updates on projects and collective activities</span>
               </div>
             </div>
           </div>
 
           <div class="newsletter-editorial-right">
-            <form class="take2-newsletter-form" method="POST">
-              <div class="newsletter-editions-pair">
-                <label class="newsletter-edition-card english-edition">
-                  <input type="radio" name="newsletter_edition" value="en" checked>
-                  <span class="edition-badge">English Edition</span>
-                  <strong>Monthly Reflections</strong>
-                  <span>Essays, curated notes, and upcoming workshops in English.</span>
-                </label>
+            <div class="newsletter-cards-staggered">
+              <form class="take2-newsletter-form newsletter-edition-panel english-panel" method="POST">
+                <span class="edition-panel-bar olive"></span>
+                <span class="edition-badge">English Edition</span>
+                <h3>English Newsletter</h3>
+                <p class="edition-sub">One thoughtful email a month, in English.</p>
+                <span class="edition-themes-label">Select the themes you care about:</span>
+                <div class="edition-pill-list">
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="therapy"><span>Therapy &amp; Self-reflection</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="aspirants"><span>Aspirants &amp; Exam Transitions</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="movement"><span>Movement &amp; Bharatanatyam</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="workshops"><span>Upcoming Workshops</span></label>
+                </div>
+                <input type="hidden" name="newsletter_edition" value="en">
+                <input type="email" class="edition-underline-input" placeholder="Your email address" required aria-label="Email address for English newsletter">
+                <button type="submit" class="button button-primary edition-submit-btn" data-i18n="newsletter.submit">Subscribe &rarr;</button>
+                <p class="privacy-note">We send 1 thoughtful email a month. No spam, ever. Unsubscribe anytime.</p>
+              </form>
 
-                <label class="newsletter-edition-card marathi-edition">
-                  <input type="radio" name="newsletter_edition" value="mr">
-                  <span class="edition-badge">मराठी आवृत्ती</span>
-                  <strong>मासिक संवाद</strong>
-                  <span>मराठीतून मानसिक आरोग्य, चिंतन आणि कार्यशाळांची माहिती.</span>
-                </label>
-              </div>
-
-              <label class="newsletter-both-option">
-                <input type="radio" name="newsletter_edition" value="both">
-                <span>Receive both English &amp; Marathi editions / दोन्ही आवृत्त्या</span>
-              </label>
-
-              <div class="newsletter-input-row">
-                <input type="email" class="input-text" placeholder="your.email@example.com" required aria-label="Email address for Take2 newsletter">
-                <button type="submit" class="button button-primary" data-i18n="newsletter.submit">Subscribe &rarr;</button>
-              </div>
-              <p class="privacy-note">We send 1 thoughtful email a month. No spam, ever. Unsubscribe anytime.</p>
-            </form>
+              <form class="take2-newsletter-form newsletter-edition-panel marathi-panel" method="POST">
+                <span class="edition-panel-bar terracotta"></span>
+                <span class="edition-badge">मराठी आवृत्ती</span>
+                <h3>मराठी मासिक पत्रिका</h3>
+                <p class="edition-sub">महिन्यातून एक विचारपूर्वक ई-मेल, मराठीतून.</p>
+                <span class="edition-themes-label">तुम्हाला आवडणारे विषय निवडा:</span>
+                <div class="edition-pill-list">
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="therapy"><span>Therapy &amp; Self-reflection</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="aspirants"><span>Aspirants &amp; Exam Transitions</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="movement"><span>Movement &amp; Bharatanatyam</span></label>
+                  <label class="edition-theme-pill"><input type="checkbox" name="topics" value="workshops"><span>Upcoming Workshops</span></label>
+                </div>
+                <input type="hidden" name="newsletter_edition" value="mr">
+                <input type="email" class="edition-underline-input" placeholder="तुमचा ई-मेल पत्ता" required aria-label="Email address for Marathi newsletter">
+                <button type="submit" class="button button-primary edition-submit-btn">सदस्य व्हा &rarr;</button>
+                <p class="privacy-note">We send 1 thoughtful email a month. No spam, ever. Unsubscribe anytime.</p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
