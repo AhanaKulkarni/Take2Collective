@@ -838,6 +838,64 @@
 
     // Initialize with default value
     updateAnxietyState(slider.value);
+
+    // Zone Drawer Panel (keeps 3 cards equal height above, opens full-width panel below)
+    const drawerPanel = document.getElementById('zoneDrawerPanel');
+    const expandBtns = document.querySelectorAll('.zone-expand-btn');
+    let activeDrawerZone = null;
+
+    function closeZoneDrawer() {
+      if (!drawerPanel) return;
+      drawerPanel.hidden = true;
+      drawerPanel.innerHTML = '';
+      drawerPanel.className = 'zone-drawer-panel';
+      activeDrawerZone = null;
+      expandBtns.forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'false');
+        const sym = btn.querySelector('.zone-expand-symbol');
+        if (sym) sym.textContent = '+';
+      });
+    }
+
+    expandBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetZone = btn.getAttribute('data-zone-target');
+        if (!drawerPanel || !targetZone) return;
+
+        if (activeDrawerZone === targetZone && !drawerPanel.hidden) {
+          closeZoneDrawer();
+          return;
+        }
+
+        const card = btn.closest('.anxiety-zone-card');
+        const source = card ? card.querySelector('.zone-panel-source') : null;
+        const badge = card ? card.querySelector('.zone-badge-num') : null;
+        const title = card ? card.querySelector('h4') : null;
+        if (!source) return;
+
+        closeZoneDrawer();
+        activeDrawerZone = targetZone;
+        btn.setAttribute('aria-expanded', 'true');
+        const sym = btn.querySelector('.zone-expand-symbol');
+        if (sym) sym.textContent = '−';
+
+        drawerPanel.className = `zone-drawer-panel ${targetZone}-zone`;
+        drawerPanel.innerHTML = `
+          <div class="zone-drawer-head">
+            <div>
+              <span class="zone-badge-num">${badge ? badge.textContent : ''}</span>
+              <h4>${title ? title.textContent : ''}</h4>
+            </div>
+            <button type="button" class="zone-drawer-close" aria-label="Close strategies panel">&times;</button>
+          </div>
+          ${source.innerHTML}
+        `;
+        drawerPanel.hidden = false;
+
+        const closeBtn = drawerPanel.querySelector('.zone-drawer-close');
+        if (closeBtn) closeBtn.addEventListener('click', closeZoneDrawer);
+      });
+    });
   }
 
   // --- Crisis Helplines Collapsible Toggle ---

@@ -455,8 +455,11 @@
               <span class="zone-score-badge">Score: 0&ndash;3</span>
             </div>
 
-            <details class="zone-details">
-              <summary class="zone-details-summary">What might help &amp; reminders</summary>
+            <button type="button" class="zone-expand-btn" data-zone-target="green" aria-expanded="false" aria-controls="zoneDrawerPanel">
+              <span>What might help &amp; reminders</span>
+              <span class="zone-expand-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="zone-panel-source" hidden>
               <div class="zone-card-body">
                 <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
                 <ol class="zone-strategy-list">
@@ -470,7 +473,7 @@
                   <em>Remember: Regulation is a capacity you build even when you aren&rsquo;t struggling.</em>
                 </div>
               </div>
-            </details>
+            </div>
           </article>
 
           <!-- 02 · AMBER ZONE (Image 12) -->
@@ -484,8 +487,11 @@
               <span class="zone-score-badge">Score: 4&ndash;8</span>
             </div>
 
-            <details class="zone-details">
-              <summary class="zone-details-summary">What might help &amp; reminders</summary>
+            <button type="button" class="zone-expand-btn" data-zone-target="amber" aria-expanded="false" aria-controls="zoneDrawerPanel">
+              <span>What might help &amp; reminders</span>
+              <span class="zone-expand-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="zone-panel-source" hidden>
               <div class="zone-card-body">
                 <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
                 <ol class="zone-strategy-list">
@@ -511,7 +517,7 @@
                   <em>Remember: You don&rsquo;t have to feel completely calm before deciding what to do next.</em>
                 </div>
               </div>
-            </details>
+            </div>
           </article>
 
           <!-- 03 · RED ZONE (Image 13) -->
@@ -525,8 +531,11 @@
               <span class="zone-score-badge">Score: 9&ndash;10</span>
             </div>
 
-            <details class="zone-details">
-              <summary class="zone-details-summary">What might help &amp; reminders</summary>
+            <button type="button" class="zone-expand-btn" data-zone-target="red" aria-expanded="false" aria-controls="zoneDrawerPanel">
+              <span>What might help &amp; reminders</span>
+              <span class="zone-expand-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="zone-panel-source" hidden>
               <div class="zone-card-body">
                 <strong style="display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 8px;">What might help:</strong>
                 <ol class="zone-strategy-list">
@@ -549,9 +558,11 @@
                   <em>Remember: You don&rsquo;t have to rush this process. Moving from a 10 to an 8 is progress.</em>
                 </div>
               </div>
-            </details>
+            </div>
           </article>
         </div>
+
+        <div id="zoneDrawerPanel" class="zone-drawer-panel" hidden></div>
 
         <div id="step-3-recheck"></div>
         <!-- STEP 3: Check in again (Image 9) -->
