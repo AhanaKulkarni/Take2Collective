@@ -7778,11 +7778,11 @@ input:focus, textarea:focus, select:focus {
 
 @media (min-width: 1025px) {
   .home-hero-cozy .hero-illustrated-scene {
-    min-height: clamp(700px, 59vw, 850px);
+    min-height: 75vw;
     background-color: #FBF5E9;
     background-image: url('assets/hero-living-room-final.jpg');
     background-size: cover;
-    background-position: center 42%;
+    background-position: center top;
     background-repeat: no-repeat;
   }
   .home-hero-cozy .hero-illustrated-scene picture,
@@ -7791,7 +7791,7 @@ input:focus, textarea:focus, select:focus {
     display: none !important;
   }
   .home-hero-cozy .hero-overlay-copy {
-    top: clamp(78px, 10.5%, 102px);
+    top: clamp(110px, 12%, 155px);
   }
 }
 
@@ -7845,11 +7845,11 @@ input:focus, textarea:focus, select:focus {
     justify-content: flex-start;
     position: relative;
     width: 100%;
-    min-height: clamp(575px, 150vw, 650px);
+    min-height: clamp(560px, 150.15vw, 650px);
     background-color: #FBF5E9;
     background-image: url('assets/hero-room-mobile-bg.jpg');
     background-size: cover;
-    background-position: center bottom;
+    background-position: center top;
     background-repeat: no-repeat;
   }
   .home-hero-cozy .hero-illustrated-scene::after {
@@ -7928,11 +7928,11 @@ input:focus, textarea:focus, select:focus {
     position: relative;
     width: 100%;
     max-width: 100%;
-    min-height: clamp(640px, 76vw, 780px);
+    min-height: clamp(620px, 75vw, 768px);
     background-color: #FBF5E9;
     background-image: url('assets/hero-living-room-final.jpg');
     background-size: cover;
-    background-position: center 44%;
+    background-position: center top;
     background-repeat: no-repeat;
   }
   .home-hero-cozy .hero-illustrated-scene::after {
