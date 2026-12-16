@@ -7823,101 +7823,77 @@ input:focus, textarea:focus, select:focus {
   .home-hero-cozy .hero-illustrated-scene {
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     position: relative;
-    background: #FBF5E9;
+    width: 100%;
+    min-height: clamp(575px, 150vw, 650px);
+    background-color: #FBF5E9;
+    background-image: url('assets/hero-room-mobile-bg.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
   }
-  .hero-mobile-fairy-light {
-    display: block;
-    position: absolute;
-    top: 0;
-    width: clamp(68px, 19vw, 84px);
-    height: auto;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.9;
+  .home-hero-cozy .hero-illustrated-scene::after {
+    height: 28px;
   }
-  .hero-mobile-fairy-light.left {
-    left: 0;
-  }
-  .hero-mobile-fairy-light.right {
-    right: 0;
+  .hero-mobile-fairy-light,
+  .hero-mobile-fairy-lights,
+  .home-hero-cozy .hero-illustrated-scene picture {
+    display: none !important;
   }
   .home-hero-cozy .hero-overlay-copy {
-    order: -1;
+    order: 0;
     position: relative !important;
     top: auto !important;
     left: auto !important;
     transform: none !important;
     width: 100% !important;
-    max-width: 380px;
+    max-width: 300px;
     margin: 0 auto;
-    padding: clamp(32px, 8.5vw, 44px) 18px 8px !important;
+    padding: clamp(52px, 14vw, 68px) 16px 0 !important;
     z-index: 3;
   }
-  .home-hero-cozy .hero-illustrated-scene picture {
-    position: relative;
-    display: block;
-    width: 100%;
-    margin-top: 2px;
-  }
-  .home-hero-cozy .hero-illustrated-scene picture::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 52px;
-    background: linear-gradient(to bottom, #FBF5E9 0%, rgba(251, 245, 233, 0) 100%);
-    pointer-events: none;
-    z-index: 2;
-  }
-  .home-hero-cozy .hero-room-artwork {
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    min-height: 0;
-    object-fit: contain;
-    object-position: center bottom;
-    display: block;
-  }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-bar {
-    font-size: clamp(12.5px, 3.3vw, 14px);
-    line-height: 1.4;
-    max-width: 225px;
-    margin: 0 auto 8px;
+    font-size: clamp(11.5px, 3vw, 13.5px);
+    line-height: 1.32;
+    max-width: 230px;
+    margin: 0 auto 6px;
   }
   .home-hero-cozy .hero-center-logo-img {
-    width: min(280px, 84%);
-    margin: 2px auto 6px;
+    width: clamp(195px, 56vw, 245px);
+    margin: 0 auto 4px;
     mix-blend-mode: normal;
   }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-script {
-    font-size: clamp(18px, 4.8vw, 22px);
+    font-size: clamp(16px, 4.3vw, 20px);
     margin: 0;
   }
   .home-hero-cozy .hero-overlay-copy .leaf-underline-flourish {
-    width: min(140px, 46%);
-    margin: 4px auto 10px;
+    width: clamp(115px, 32vw, 145px);
+    margin: 2px auto 6px;
   }
   .home-hero-cozy .hero-overlay-copy .hero-support-text {
-    font-size: clamp(12.5px, 3.3vw, 14px);
-    line-height: 1.45;
-    margin-bottom: 14px;
+    font-size: clamp(11.5px, 3vw, 13px);
+    line-height: 1.35;
+    max-width: 250px;
+    margin: 0 auto 10px;
   }
   .home-hero-cozy .hero-cta-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
     width: 100%;
+    max-width: 235px;
+    margin: 0 auto;
     align-items: stretch;
   }
   .home-hero-cozy .hero-cta-group .button {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 16px;
+    min-height: 36px;
+    padding: 7px 14px;
     border-radius: 999px;
     justify-content: center;
-    font-size: 14px;
+    font-size: 12.5px;
   }
 }
 
