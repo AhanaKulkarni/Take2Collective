@@ -8002,6 +8002,173 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+/* ==========================================================================
+   GLOBAL FAIRY LIGHTS & SITE-WIDE RESPONSIVE POLISH (320px - 1920px)
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+}
+
+.site-header {
+  z-index: 120;
+}
+
+.page-fairy-lights {
+  position: absolute;
+  top: 0;
+  width: clamp(160px, 14.5vw, 220px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.page-fairy-lights-left {
+  left: 0;
+}
+
+.page-fairy-lights-right {
+  right: 0;
+}
+
+.page-hero:has(.page-fairy-lights) {
+  padding-top: clamp(68px, 7vw, 92px) !important;
+}
+
+.resources-hero-figure {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.resources-hero-figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Tablet (768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .page-fairy-lights {
+    width: clamp(110px, 14vw, 165px);
+  }
+  .page-hero:has(.page-fairy-lights) {
+    padding-top: clamp(64px, 8vw, 84px) !important;
+  }
+  .concerns-cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 960px) and (min-width: 768px) {
+  .therapy-hero-grid,
+  .resources-hero-grid,
+  .projects-hero-grid,
+  .connect-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  .aspirants-entry-grid,
+  .aspirants-thought-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (320px - 767px) */
+@media (max-width: 767px) {
+  .page-fairy-lights {
+    width: clamp(68px, 19vw, 96px);
+  }
+  .page-hero:has(.page-fairy-lights) {
+    padding-top: clamp(58px, 15vw, 76px) !important;
+    padding-bottom: 36px !important;
+  }
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section {
+    padding: clamp(36px, 8vw, 52px) 0;
+  }
+  .therapy-hero-grid,
+  .resources-hero-grid,
+  .projects-hero-grid,
+  .connect-hero-grid,
+  .split,
+  .contact-grid,
+  .concerns-cards-row,
+  .aspirants-entry-grid,
+  .aspirants-thought-grid,
+  .aspirants-two-col,
+  .anxiety-zones-grid-row,
+  .beyond-numbered-grid,
+  .project-ways-grid,
+  .resource-categories-grid,
+  .crisis-editorial-grid,
+  .reminder-editorial-grid,
+  .ways-editorial-grid,
+  .beyond-boards-hero,
+  .sharing-circles-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .therapy-hero-grid > *,
+  .resources-hero-grid > *,
+  .projects-hero-grid > *,
+  .connect-hero-grid > *,
+  .split > *,
+  .contact-grid > * {
+    min-width: 0;
+  }
+  .button-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .button-row .button,
+  .contact-card .button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .page-hero h1 {
+    font-size: clamp(30px, 8.2vw, 42px) !important;
+    line-height: 1.15;
+  }
+  .testimonial-carousel {
+    gap: 8px;
+  }
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .header-inner {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .brand-logo {
+    max-width: 132px;
+  }
+}
+
 /* Aspirants: Outside centered "Your journey..." heading & checklist tick marks */
 .beyond-exam-heading-outside {
   font-family: var(--serif-display);

@@ -54,8 +54,10 @@
 
   <main id="main">
     <!-- Hero Section -->
-    <section class="page-hero connect-hero" style="background: var(--sand); border-bottom: 1px solid var(--line); padding: clamp(44px, 5.5vw, 68px) 0;">
-      <div class="wrap connect-hero-grid" style="display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: clamp(28px, 5vw, 64px);">
+    <section class="page-hero connect-hero" style="background: var(--sand); border-bottom: 1px solid var(--line); padding: clamp(44px, 5.5vw, 68px) 0; position: relative; overflow: hidden;">
+      <img class="page-fairy-lights page-fairy-lights-left" src="assets/hero-fairy-light-left.png" alt="" width="409" height="311" aria-hidden="true">
+      <img class="page-fairy-lights page-fairy-lights-right" src="assets/hero-fairy-light-right.png" alt="" width="410" height="333" aria-hidden="true">
+      <div class="wrap connect-hero-grid" style="display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: clamp(28px, 5vw, 64px); position: relative; z-index: 2;">
         <div class="reveal-on-scroll">
           <span class="eyebrow">Connect with Take2</span>
           <h1 style="font-size: clamp(38px, 4.5vw, 62px); margin: 14px 0 16px;">Start with a conversation.</h1>
