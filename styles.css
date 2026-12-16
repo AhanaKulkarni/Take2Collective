@@ -7832,6 +7832,14 @@ input:focus, textarea:focus, select:focus {
   margin-bottom: 6px;
 }
 
+.hero-center-logo-img {
+  width: min(410px, 92%);
+  height: auto;
+  display: block;
+  margin: 4px auto 6px;
+  mix-blend-mode: multiply;
+}
+
 /* --- 7. Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
