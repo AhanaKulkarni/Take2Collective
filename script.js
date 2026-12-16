@@ -499,10 +499,45 @@
       const art = window.take2Articles[key];
       if (!art) return;
 
+      const titleText = currentLang === 'mr' && art.titleMr ? art.titleMr : art.title;
       modalCategory.textContent = art.category;
-      modalTitle.textContent = currentLang === 'mr' && art.titleMr ? art.titleMr : art.title;
-      modalTime.textContent = art.readTime + ' • ' + art.date;
-      modalBody.innerHTML = art.content;
+      modalTitle.textContent = titleText;
+
+      // Privacy-conscious unique-per-session view tracking (local client-side)
+      let views = parseInt(localStorage.getItem('take2_views_' + key) || '0', 10);
+      if (!sessionStorage.getItem('take2_viewed_' + key)) {
+        views += 1;
+        localStorage.setItem('take2_views_' + key, String(views));
+        sessionStorage.setItem('take2_viewed_' + key, '1');
+      }
+
+      modalTime.textContent = art.readTime + ' • ' + art.date + ' • ' + views + (views === 1 ? ' read' : ' reads');
+
+      const shareUrl = `${window.location.origin}${window.location.pathname}?article=${encodeURIComponent(key)}`;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', `?article=${encodeURIComponent(key)}`);
+      }
+
+      const waHref = `https://wa.me/?text=${encodeURIComponent(titleText + ' — ' + shareUrl)}`;
+      const mailHref = `mailto:?subject=${encodeURIComponent(titleText + ' | Take2 Collective')}&body=${encodeURIComponent('Read this reflection from Take2 Collective:\n\n' + shareUrl)}`;
+
+      modalBody.innerHTML = `${art.content}
+        <div class="article-share-bar" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #E5DAC4; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <span style="font-size: 13px; color: #6D6657; font-weight: 600;">Share:</span>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="button button-outline" style="padding: 6px 14px; font-size: 13px; min-height: 36px;">WhatsApp</a>
+          <a href="${mailHref}" class="button button-outline" style="padding: 6px 14px; font-size: 13px; min-height: 36px;">Email</a>
+          <button type="button" class="button button-outline copy-article-link-btn" style="padding: 6px 14px; font-size: 13px; min-height: 36px;">Copy Link</button>
+        </div>`;
+
+      const copyBtn = modalBody.querySelector('.copy-article-link-btn');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 2000);
+          });
+        });
+      }
 
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
@@ -514,6 +549,14 @@
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (window.history && window.history.replaceState && window.location.search.includes('article=')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
+    }
+
+    const initialArticle = new URLSearchParams(window.location.search).get('article');
+    if (initialArticle && window.take2Articles && window.take2Articles[initialArticle]) {
+      openArticle(initialArticle);
     }
 
     document.querySelectorAll('[data-open-article]').forEach(btn => {

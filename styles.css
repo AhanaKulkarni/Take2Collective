@@ -4816,7 +4816,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 .project-preview-visual {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1;
   background: var(--bg-primary);
 }
 
@@ -6679,6 +6679,7 @@ input:focus, textarea:focus, select:focus {
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 14px 0 0 !important;
+  display: block !important;
 }
 
 /* This Month at Take2 Editorial Split */
@@ -7731,6 +7732,62 @@ input:focus, textarea:focus, select:focus {
 #project-bhasha figure img,
 .beyond-figure img {
   mix-blend-mode: multiply;
+}
+
+/* Homepage Hero Upper-Corner Fairy Lights */
+.hero-fairy-lights-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .hero-fairy-lights-overlay {
+    opacity: 0.72;
+    max-height: 110px;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+
+/* Aspirants: Outside centered "Your journey..." heading & checklist tick marks */
+.beyond-exam-heading-outside {
+  font-family: var(--serif-display);
+  font-size: clamp(28px, 3vw, 38px);
+  color: var(--forest-green);
+  text-align: center;
+  margin: 34px auto 20px;
+  background: transparent;
+  line-height: 1.2;
+}
+
+.aspirants-bullet-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.aspirants-bullet-list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.aspirants-bullet-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--olive-green);
+  font-weight: 700;
+}
+
+/* Full-width editorial paragraph flow on Projects page */
+.projects-hero-copy p,
+#project-brain .split p,
+#project-bhasha .split p {
+  max-width: 100%;
 }
 
 /* --- 7. Reduced Motion Support --- */
