@@ -7776,25 +7776,6 @@ input:focus, textarea:focus, select:focus {
   position: relative;
 }
 
-@media (min-width: 1025px) {
-  .home-hero-cozy .hero-illustrated-scene {
-    min-height: 75vw;
-    background-color: #FBF5E9;
-    background-image: url('assets/hero-living-room-final.jpg');
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-  }
-  .home-hero-cozy .hero-illustrated-scene picture,
-  .hero-mobile-fairy-light,
-  .hero-mobile-fairy-lights {
-    display: none !important;
-  }
-  .home-hero-cozy .hero-overlay-copy {
-    top: clamp(110px, 12%, 155px);
-  }
-}
-
 .offerings-four-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -7845,11 +7826,11 @@ input:focus, textarea:focus, select:focus {
     justify-content: flex-start;
     position: relative;
     width: 100%;
-    min-height: clamp(560px, 150.15vw, 650px);
+    min-height: clamp(575px, 150vw, 650px);
     background-color: #FBF5E9;
     background-image: url('assets/hero-room-mobile-bg.jpg');
     background-size: cover;
-    background-position: center top;
+    background-position: center bottom;
     background-repeat: no-repeat;
   }
   .home-hero-cozy .hero-illustrated-scene::after {
@@ -7916,8 +7897,8 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
-/* iPad / Tablet Homepage Hero (scoped strictly to 768px - 1024px) */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* iPad / Tablet Homepage Hero (scoped strictly to 769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
   .home-hero-cozy {
     padding-bottom: 12px;
   }
@@ -7928,20 +7909,35 @@ input:focus, textarea:focus, select:focus {
     position: relative;
     width: 100%;
     max-width: 100%;
-    min-height: clamp(620px, 75vw, 768px);
+    min-height: clamp(780px, 108vw, 960px);
     background-color: #FBF5E9;
-    background-image: url('assets/hero-living-room-final.jpg');
+    background-image: url('assets/hero-room-mobile-bg.jpg');
     background-size: cover;
-    background-position: center top;
+    background-position: center bottom;
     background-repeat: no-repeat;
   }
   .home-hero-cozy .hero-illustrated-scene::after {
-    height: 32px;
+    height: 36px;
   }
-  .hero-mobile-fairy-light,
   .hero-mobile-fairy-lights,
   .home-hero-cozy .hero-illustrated-scene picture {
     display: none !important;
+  }
+  .hero-mobile-fairy-light {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: clamp(120px, 16.5vw, 160px);
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.92;
+  }
+  .hero-mobile-fairy-light.left {
+    left: 0;
+  }
+  .hero-mobile-fairy-light.right {
+    right: 0;
   }
   .home-hero-cozy .hero-overlay-copy {
     order: 0;
@@ -7950,55 +7946,52 @@ input:focus, textarea:focus, select:focus {
     left: auto !important;
     transform: none !important;
     width: 100% !important;
-    max-width: 390px;
+    max-width: 440px;
     margin: 0 auto;
-    padding: clamp(54px, 7.5vw, 72px) 16px 0 !important;
+    padding: clamp(78px, 11vw, 110px) 24px 0 !important;
     z-index: 3;
   }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-bar {
-    font-size: clamp(12.5px, 1.6vw, 15px);
-    line-height: 1.32;
-    max-width: 310px;
-    margin: 0 auto 6px;
+    font-size: clamp(14px, 1.8vw, 16.5px);
+    line-height: 1.38;
+    max-width: 320px;
+    margin: 0 auto 10px;
   }
   .home-hero-cozy .hero-center-logo-img {
-    width: clamp(210px, 26vw, 270px);
-    margin: 0 auto 4px;
+    width: clamp(235px, 30vw, 300px);
+    margin: 0 auto 6px;
     mix-blend-mode: normal;
   }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-script {
-    font-size: clamp(18px, 2.2vw, 22px);
+    font-size: clamp(20px, 2.6vw, 25px);
     margin: 0;
   }
   .home-hero-cozy .hero-overlay-copy .leaf-underline-flourish {
-    width: clamp(130px, 17vw, 170px);
-    margin: 3px auto 6px;
+    width: clamp(150px, 20vw, 195px);
+    margin: 4px auto 10px;
   }
   .home-hero-cozy .hero-overlay-copy .hero-support-text {
-    font-size: clamp(12px, 1.5vw, 14px);
-    line-height: 1.38;
-    max-width: 330px;
-    margin: 0 auto 12px;
+    font-size: clamp(13.5px, 1.7vw, 15.5px);
+    line-height: 1.45;
+    max-width: 340px;
+    margin: 0 auto 16px;
   }
   .home-hero-cozy .hero-cta-group {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 10px;
-    width: auto;
-    max-width: 100%;
+    width: 100%;
+    max-width: 350px;
     margin: 0 auto;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: nowrap;
+    align-items: stretch;
   }
   .home-hero-cozy .hero-cta-group .button {
-    width: auto;
-    min-height: 38px;
-    padding: 8px 18px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 20px;
     border-radius: 999px;
     justify-content: center;
-    font-size: 13px;
-    white-space: nowrap;
+    font-size: 14.5px;
   }
 }
 
