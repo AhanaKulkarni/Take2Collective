@@ -605,10 +605,10 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .hero-overlay-copy {
   position: absolute;
-  top: clamp(22px, 4.5%, 48px);
+  top: clamp(30px, 5.5%, 56px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(520px, 42%);
+  width: min(440px, 34%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7742,11 +7742,14 @@ input:focus, textarea:focus, select:focus {
 }
 
 .offerings-four-grid {
-  grid-template-columns: repeat(2, 1fr) !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 24px !important;
 }
 
 .offerings-four-grid .offer-story {
+  grid-column: auto !important;
+  grid-row: auto !important;
   display: flex;
   flex-direction: column;
   aspect-ratio: 1 / 1;
@@ -7770,13 +7773,14 @@ input:focus, textarea:focus, select:focus {
     aspect-ratio: auto;
   }
   .offerings-four-grid .offer-visual {
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: 4 / 3 !important;
   }
   .hero-illustrated-scene {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
   .hero-overlay-copy {
+    order: -1;
     position: static !important;
     transform: none !important;
     width: 100% !important;
