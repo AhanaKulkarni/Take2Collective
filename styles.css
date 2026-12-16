@@ -7800,7 +7800,8 @@ input:focus, textarea:focus, select:focus {
   flex: 0 0 auto;
 }
 
-.hero-mobile-fairy-lights {
+.hero-mobile-fairy-lights,
+.hero-mobile-fairy-light {
   display: none;
 }
 
@@ -7825,15 +7826,21 @@ input:focus, textarea:focus, select:focus {
     position: relative;
     background: #FBF5E9;
   }
-  .hero-mobile-fairy-lights {
+  .hero-mobile-fairy-light {
     display: block;
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
+    width: clamp(68px, 19vw, 84px);
     height: auto;
     pointer-events: none;
     z-index: 1;
+    opacity: 0.9;
+  }
+  .hero-mobile-fairy-light.left {
+    left: 0;
+  }
+  .hero-mobile-fairy-light.right {
+    right: 0;
   }
   .home-hero-cozy .hero-overlay-copy {
     order: -1;
@@ -7844,14 +7851,14 @@ input:focus, textarea:focus, select:focus {
     width: 100% !important;
     max-width: 380px;
     margin: 0 auto;
-    padding: clamp(44px, 12vw, 62px) 18px 10px !important;
+    padding: clamp(32px, 8.5vw, 44px) 18px 8px !important;
     z-index: 3;
   }
   .home-hero-cozy .hero-illustrated-scene picture {
     position: relative;
     display: block;
     width: 100%;
-    margin-top: -6px;
+    margin-top: 2px;
   }
   .home-hero-cozy .hero-illustrated-scene picture::before {
     content: '';
@@ -7859,7 +7866,7 @@ input:focus, textarea:focus, select:focus {
     top: 0;
     left: 0;
     right: 0;
-    height: 40px;
+    height: 52px;
     background: linear-gradient(to bottom, #FBF5E9 0%, rgba(251, 245, 233, 0) 100%);
     pointer-events: none;
     z-index: 2;
@@ -7867,17 +7874,17 @@ input:focus, textarea:focus, select:focus {
   .home-hero-cozy .hero-room-artwork {
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: auto;
     min-height: 0;
-    object-fit: cover;
-    object-position: center 80%;
+    object-fit: contain;
+    object-position: center bottom;
     display: block;
   }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-bar {
-    font-size: clamp(12.5px, 3.4vw, 14.5px);
+    font-size: clamp(12.5px, 3.3vw, 14px);
     line-height: 1.4;
-    max-width: 245px;
-    margin: 0 auto 10px;
+    max-width: 225px;
+    margin: 0 auto 8px;
   }
   .home-hero-cozy .hero-center-logo-img {
     width: min(280px, 84%);
