@@ -6925,55 +6925,124 @@ input:focus, textarea:focus, select:focus {
 }
 
 .beyond-explores-label {
-  margin: 8px 0 10px;
+  margin: 14px 0 10px;
   text-align: center;
 }
 
-.beyond-one-screen .beyond-numbered-grid {
-  gap: 14px;
-}
-
-.beyond-one-screen .beyond-numbered-item {
-  padding: 10px 12px;
-}
-
-.beyond-one-screen .beyond-numbered-item .beyond-num {
-  font-size: 18px;
-  margin-bottom: 2px;
-}
-
-.beyond-one-screen .beyond-numbered-item h4 {
-  font-size: 14.5px;
-  margin: 0 0 4px;
-  line-height: 1.25;
-}
-
-.beyond-one-screen .beyond-numbered-item p {
-  font-size: 12px;
-  line-height: 1.42;
-  margin: 0;
-}
-
-.beyond-closing-compact {
-  margin-top: 14px !important;
-  padding: 14px 20px !important;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Flowing Horizontal Wave — "The Initiative Explores" */
+.beyond-wave-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
-  text-align: left !important;
+  align-items: start;
+  padding: 14px 0 10px;
 }
 
-.beyond-closing-compact p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-primary);
+.beyond-wave-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 112px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.beyond-wave-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.beyond-wave-item.wave-up {
+  margin-top: 18px;
+}
+
+.beyond-wave-item.wave-down {
+  margin-top: 64px;
+}
+
+.beyond-wave-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 2px solid var(--bg-secondary);
+  box-shadow: 0 0 0 1px rgba(169, 101, 53, 0.35);
+  margin-bottom: 10px;
+}
+
+.beyond-wave-num {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--terracotta);
+  margin-bottom: 5px;
+}
+
+.beyond-wave-item h4 {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--forest-green);
   margin: 0;
 }
 
-.beyond-closing-compact .button {
-  white-space: nowrap;
-  flex-shrink: 0;
+@media (max-width: 1024px) and (min-width: 768px) {
+  .beyond-wave-track {
+    gap: 12px;
+  }
+  .beyond-wave-item.wave-down {
+    margin-top: 52px;
+  }
+  .beyond-wave-item h4 {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .beyond-wave-track {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 8px 0 4px 26px;
+  }
+  .beyond-wave-track::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 16px;
+    bottom: 16px;
+    width: 1.5px;
+    border-left: 1.5px dashed rgba(169, 101, 53, 0.35);
+  }
+  .beyond-wave-line {
+    display: none;
+  }
+  .beyond-wave-item {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0 0 0 8px;
+  }
+  .beyond-wave-item.wave-up,
+  .beyond-wave-item.wave-down {
+    margin-top: 0;
+  }
+  .beyond-wave-dot {
+    position: absolute;
+    left: -20px;
+    top: 5px;
+    margin-bottom: 0;
+  }
+  .beyond-wave-item h4 {
+    font-size: 17px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -6981,15 +7050,9 @@ input:focus, textarea:focus, select:focus {
   .projects-open-grid,
   .ways-editorial-grid,
   .beyond-one-screen .beyond-boards-hero,
-  .beyond-one-screen .beyond-numbered-grid,
   .split {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
-  }
-  .beyond-closing-compact {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px !important;
   }
   .beyond-figure img {
     max-height: 220px;
