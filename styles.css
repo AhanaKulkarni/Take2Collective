@@ -7745,12 +7745,16 @@ input:focus, textarea:focus, select:focus {
   z-index: 2;
 }
 
+.hero-overlay-copy {
+  top: clamp(44px, 6.5%, 64px);
+}
+
 @media (max-width: 768px) {
   .hero-fairy-lights-overlay {
-    opacity: 0.72;
-    max-height: 110px;
-    object-fit: cover;
-    object-position: top center;
+    display: none;
+  }
+  .hero-overlay-copy {
+    top: 16px;
   }
 }
 
