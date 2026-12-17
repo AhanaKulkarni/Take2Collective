@@ -787,42 +787,85 @@
     });
   }
 
-  // --- Newsletter Article View Tracking, Sharing & Infographic Modal ---
+  // --- Newsletter Article View Tracking, Qualified Reads, Dynamic Archive & Sharing ---
   function initArticleViewsAndSharing() {
+    function getVisitorId() {
+      let vid = sessionStorage.getItem('take2_vid');
+      if (!vid) {
+        vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        sessionStorage.setItem('take2_vid', vid);
+      }
+      return vid;
+    }
+
     const mainEl = document.querySelector('main[data-article-slug]');
     if (mainEl) {
       const slug = mainEl.getAttribute('data-article-slug');
-      const countEl = document.getElementById('articleViewCount');
+      const lang = mainEl.getAttribute('data-article-lang') || 'en';
+      const visitorId = getVisitorId();
       if (slug) {
         fetch('/api/articles/view', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug })
-        })
-          .then(r => r.json())
-          .then(data => {
-            if (data && data.ok && countEl) {
-              countEl.textContent = String(data.views);
-            }
-          })
-          .catch(() => {});
+          body: JSON.stringify({ slug, visitorId, language: lang })
+        }).catch(() => {});
+
+        // Qualified Read tracking: >= 15s active + >= 50% scroll depth
+        const startTime = Date.now();
+        let maxScroll = 0;
+        let readSent = false;
+        const checkRead = () => {
+          if (readSent) return;
+          const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.round((window.scrollY / docH) * 100);
+          if (pct > maxScroll) maxScroll = pct;
+          const elapsed = Date.now() - startTime;
+          if (elapsed >= 15000 && maxScroll >= 50) {
+            readSent = true;
+            fetch('/api/articles/read', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ slug, visitorId, language: lang, durationMs: elapsed, scrollDepth: maxScroll })
+            }).catch(() => {});
+          }
+        };
+        window.addEventListener('scroll', checkRead, { passive: true });
+        setTimeout(checkRead, 15500);
       }
     }
 
-    const viewBadges = document.querySelectorAll('[data-article-views-badge]');
-    viewBadges.forEach(badge => {
-      const slug = badge.getAttribute('data-article-views-badge');
-      const numEl = badge.querySelector('.view-count-num');
-      if (!slug || !numEl) return;
-      fetch(`/api/articles/view?slug=${encodeURIComponent(slug)}`)
+    // Load dynamically published CMS articles into newsletter.html
+    const enGrid = document.querySelector('#english-newsletter .newsletter-archive-grid');
+    const mrGrid = document.querySelector('#marathi-newsletter .newsletter-archive-grid');
+    if (enGrid || mrGrid) {
+      fetch('/api/articles/public')
         .then(r => r.json())
         .then(data => {
-          if (data && data.ok) {
-            numEl.textContent = String(data.views);
-          }
+          if (!data || !data.ok || !Array.isArray(data.articles)) return;
+          data.articles.forEach(art => {
+            if (art.builtin) return;
+            const targetGrid = art.language === 'mr' ? mrGrid : enGrid;
+            if (!targetGrid) return;
+            const item = document.createElement('article');
+            item.className = 'newsletter-preview-item';
+            item.innerHTML = `
+              <div class="newsletter-preview-meta">
+                <span class="newsletter-preview-date">${art.publishedAt || ''}</span>
+                <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
+                <span class="newsletter-lang-tag">${art.category || ''}</span>
+              </div>
+              ${art.coverImageUrl ? `<img src="${art.coverImageUrl}" alt="${art.title}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:14px;">` : ''}
+              <h3><a href="${art.url}">${art.title}</a></h3>
+              ${art.excerpt ? `<p class="newsletter-preview-excerpt">${art.excerpt}</p>` : ''}
+              <div class="newsletter-preview-actions">
+                <a class="button button-primary" href="${art.url}">Read Article &rarr;</a>
+              </div>
+            `;
+            targetGrid.prepend(item);
+          });
         })
         .catch(() => {});
-    });
+    }
 
     function buildShareUrl(relPath) {
       if (!relPath) return window.location.href;

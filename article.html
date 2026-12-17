@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344C35">
+  <title>Article | Notes &amp; Perspectives | Take2 Collective</title>
+  <link rel="icon" type="image/png" href="assets/ref-brand-leaf.png">
+  <link rel="stylesheet" href="styles.css?v=5.0">
+</head>
+<body>
+  <div class="scroll-progress-line" id="scrollProgressLine" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Take 2 Collective home">
+        Take<span class="brand-mark">2</span><span>Collective</span>
+        <img class="brand-leaf" src="assets/ref-brand-leaf.png" alt="" width="26" height="17" aria-hidden="true">
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
+        <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+        <a href="projects.html" data-i18n="nav.projects">Projects</a>
+        <a href="resources.html" data-i18n="nav.resources">Resources</a>
+        <a href="newsletter.html" aria-current="page" data-i18n="nav.newsletter">Newsletter</a>
+        <a href="testimonials.html" data-i18n="nav.testimonials">Testimonials</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-toggle-btn" data-i18n="lang.toggle" aria-label="Switch to Marathi">मराठी</button>
+        <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Connect</a>
+      </div>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
+          <a href="aspirants.html" data-i18n="nav.aspirants">Aspirants</a>
+          <a href="projects.html" data-i18n="nav.projects">Projects</a>
+          <a href="resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="newsletter.html" aria-current="page" data-i18n="nav.newsletter">Newsletter</a>
+          <a href="testimonials.html" data-i18n="nav.testimonials">Testimonials</a>
+          <a class="mobile-cta-btn" href="connect.html" data-i18n="nav.cta">Connect</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-soft); padding: clamp(56px, 6.5vw, 84px) 0 clamp(34px, 4.5vw, 48px); position: relative; overflow: hidden;">
+      <img class="page-fairy-lights page-fairy-lights-left" src="assets/hero-fairy-light-left.png" alt="" width="409" height="311" aria-hidden="true">
+      <img class="page-fairy-lights page-fairy-lights-right" src="assets/hero-fairy-light-right.png" alt="" width="410" height="333" aria-hidden="true">
+      <div class="wrap article-header-wrap reveal-on-scroll" style="position: relative; z-index: 2;">
+        <a class="article-back-link" href="newsletter.html">&larr; Back to Notes &amp; Perspectives</a>
+        <span class="eyebrow" id="dynArticleCategory" style="color: var(--terracotta); display: block; margin-top: 14px;">NOTES &amp; PERSPECTIVES</span>
+        <h1 class="article-title" id="dynArticleTitle">Loading article&hellip;</h1>
+        <div class="article-byline-row" id="dynArticleMeta"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-primary); border-bottom: 1px solid var(--border-soft);">
+      <div class="wrap">
+        <article class="article-body-container" id="dynArticleBody">
+          <div id="dynArticleCoverWrap"></div>
+          <div id="dynArticleContent"></div>
+
+          <div class="article-share-bar" aria-label="Share this article">
+            <span class="share-bar-label">Share this note:</span>
+            <div class="share-bar-buttons">
+              <button type="button" class="button button-outline share-copy-btn">Copy Link</button>
+              <a class="button button-outline share-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="button button-outline share-email-btn" href="#">Email</a>
+              <a class="button button-outline share-linkedin-btn" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <span class="share-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>© 2026 Take2 Collective</span>
+        <span>Psychological support rooted in awareness, agency and wellbeing.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=5.0"></script>
+  <script>
+  (async function () {
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    const titleEl = document.getElementById('dynArticleTitle');
+    const catEl = document.getElementById('dynArticleCategory');
+    const metaEl = document.getElementById('dynArticleMeta');
+    const coverEl = document.getElementById('dynArticleCoverWrap');
+    const contentEl = document.getElementById('dynArticleContent');
+    if (!slug) {
+      titleEl.textContent = 'Article not found';
+      return;
+    }
+    try {
+      const res = await fetch(`/api/articles/public?slug=${encodeURIComponent(slug)}`);
+      if (!res.ok) {
+        titleEl.textContent = 'This article is unavailable or unpublished.';
+        return;
+      }
+      const data = await res.json();
+      const art = data.article;
+      document.title = `${art.title} | Take2 Collective`;
+      catEl.textContent = art.category || 'Notes & Perspectives';
+      titleEl.textContent = art.title;
+      metaEl.textContent = `By Prachiti · ${art.publishedAt || ''}`;
+      if (art.coverImageUrl) {
+        coverEl.innerHTML = `<img src="${art.coverImageUrl}" alt="${art.title}" style="width:100%;height:auto;border-radius:16px;margin-bottom:24px;">`;
+      }
+      contentEl.innerHTML = art.contentHtml || `<p>${art.excerpt || ''}</p>`;
+      document.getElementById('main').setAttribute('data-article-slug', art.slug);
+      document.getElementById('main').setAttribute('data-article-lang', art.language || 'en');
+
+      const visitorId = sessionStorage.getItem('take2_vid') || (() => {
+        const v = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        sessionStorage.setItem('take2_vid', v);
+        return v;
+      })();
+      fetch('/api/articles/view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: art.slug, visitorId, language: art.language || 'en' })
+      }).catch(() => {});
+    } catch {
+      titleEl.textContent = 'Unable to load article.';
+    }
+  })();
+  </script>
+</body>
+</html>

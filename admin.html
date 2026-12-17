@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#344C35">
+  <title>Admin &amp; CMS | Take2 Collective</title>
+  <link rel="icon" type="image/png" href="assets/ref-brand-leaf.png">
+  <link rel="stylesheet" href="styles.css?v=5.0">
+  <style>
+    .admin-shell { min-height: 100vh; background: var(--bg-primary, #FBF6EA); color: var(--text-primary, #29291F); }
+    .admin-login-wrap { max-width: 440px; margin: 72px auto; padding: 34px; background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 22px; }
+    .admin-login-wrap h1 { font-family: var(--serif-display); color: var(--forest-green); margin: 8px 0 10px; font-size: 32px; }
+    .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; background: #F4EBD6; border-bottom: 1px solid #E8DCC5; }
+    .admin-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 68px); }
+    .admin-sidebar { background: #F4EBD6; border-right: 1px solid #E8DCC5; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .admin-nav-btn { text-align: left; background: transparent; border: none; padding: 10px 14px; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 600; color: var(--forest-green); cursor: pointer; }
+    .admin-nav-btn.is-active, .admin-nav-btn:hover { background: #E6EAD8; }
+    .admin-main { padding: clamp(20px, 3vw, 36px); min-width: 0; }
+    .admin-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 28px; }
+    .admin-kpi-card { background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 16px; padding: 18px; }
+    .admin-kpi-card span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); margin-bottom: 6px; }
+    .admin-kpi-card strong { font-family: var(--serif-display); font-size: 30px; color: var(--forest-green); }
+    .admin-card { background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 18px; padding: 22px; margin-bottom: 22px; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .admin-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .admin-field label { font-size: 13px; font-weight: 600; color: var(--forest-green); }
+    .admin-field input, .admin-field select, .admin-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #DCCBAA; border-radius: 10px; background: #FFF; font-family: inherit; font-size: 14.5px; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .admin-toolbar button { padding: 6px 10px; border: 1px solid #DCCBAA; background: #FBF6EA; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--forest-green); }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .admin-table th, .admin-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E8DCC5; vertical-align: top; }
+    .admin-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E6EAD8; color: var(--forest-green); }
+    .admin-badge.draft { background: #F4E3D7; color: #8c4a27; }
+    .admin-badge.archived { background: #E8DCC5; color: #5b5446; }
+    .admin-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+    .admin-img-card { background: #FFF; border: 1px solid #E8DCC5; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .admin-img-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; }
+    @media (max-width: 900px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #E8DCC5; }
+      .admin-kpi-grid, .admin-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="admin-shell">
+  <!-- Login View -->
+  <div id="adminLoginView" class="wrap" hidden>
+    <div class="admin-login-wrap">
+      <span class="eyebrow" style="color: var(--terracotta);">PRIVATE STUDIO</span>
+      <h1>Take 2 Collective Admin</h1>
+      <p style="font-size: 14.5px; color: var(--text-secondary); margin: 0 0 20px;">
+        Sign in to manage articles, English &amp; Marathi newsletters, images, and real readership analytics.
+      </p>
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminPassword">Administrator Password</label>
+          <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Enter password">
+        </div>
+        <button type="submit" class="button button-primary" style="width: 100%; justify-content: center;">Sign In</button>
+        <p id="adminLoginError" style="color: #9b3d28; font-size: 13.5px; margin: 12px 0 0;" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Dashboard -->
+  <div id="adminDashboardView" hidden>
+    <header class="admin-topbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a class="brand" href="index.html">Take<span class="brand-mark">2</span><span>Collective</span></a>
+        <span class="admin-badge">CMS &amp; Analytics</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a class="button button-outline" href="newsletter.html" target="_blank" rel="noopener noreferrer" style="padding: 7px 14px; font-size: 13px;">View Public Newsletter &nearr;</a>
+        <button type="button" class="button button-outline" id="adminLogoutBtn" style="padding: 7px 14px; font-size: 13px;">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="Admin sections">
+        <button type="button" class="admin-nav-btn is-active" data-tab="overview">Overview</button>
+        <button type="button" class="admin-nav-btn" data-tab="articles">Articles &amp; Editor</button>
+        <button type="button" class="admin-nav-btn" data-tab="english">English Newsletter</button>
+        <button type="button" class="admin-nav-btn" data-tab="marathi">Marathi Newsletter</button>
+        <button type="button" class="admin-nav-btn" data-tab="images">Image Library</button>
+        <button type="button" class="admin-nav-btn" data-tab="analytics">Analytics</button>
+      </aside>
+
+      <main class="admin-main">
+        <!-- Overview -->
+        <section id="tab-overview" class="admin-tab-panel">
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Overview</h2>
+          <div class="admin-kpi-grid" id="overviewKpis"></div>
+          <div class="admin-card">
+            <h3 style="margin-top: 0; font-family: var(--serif);">Quick Actions</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="button button-primary" id="quickNewArticleBtn">+ Write New Article</button>
+              <button type="button" class="button button-outline" data-jump-tab="images">Upload Images</button>
+              <button type="button" class="button button-outline" data-jump-tab="analytics">Inspect Readership Analytics</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Articles & Editor -->
+        <section id="tab-articles" class="admin-tab-panel" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">Articles &amp; Editor</h2>
+            <button type="button" class="button button-primary" id="newArticleBtn">+ New Article</button>
+          </div>
+
+          <div class="admin-card">
+            <form id="articleEditorForm">
+              <input type="hidden" id="editArticleId">
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="editTitle">Title</label>
+                  <input type="text" id="editTitle" required placeholder="Article title">
+                </div>
+                <div class="admin-field">
+                  <label for="editSubtitle">Subtitle</label>
+                  <input type="text" id="editSubtitle" placeholder="Optional subtitle">
+                </div>
+                <div class="admin-field">
+                  <label for="editLanguage">Language</label>
+                  <select id="editLanguage">
+                    <option value="en">English</option>
+                    <option value="mr">Marathi (मराठी)</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="editCategory">Category</label>
+                  <input type="text" id="editCategory" placeholder="e.g. Notes &amp; Perspectives">
+                </div>
+                <div class="admin-field">
+                  <label for="editDate">Publication Date</label>
+                  <input type="date" id="editDate">
+                </div>
+                <div class="admin-field">
+                  <label for="editCoverUrl">Cover Image URL (optional)</label>
+                  <input type="text" id="editCoverUrl" placeholder="/api/images?id=... or upload below">
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label for="editExcerpt">Short Excerpt</label>
+                <textarea id="editExcerpt" rows="2" placeholder="Brief 1-2 line preview shown in the archive"></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label for="editContent">Article Content (HTML or plain paragraphs)</label>
+                <div class="admin-toolbar">
+                  <button type="button" data-insert="&lt;h3&gt;Heading&lt;/h3&gt;">+ Heading</button>
+                  <button type="button" data-insert="&lt;p&gt;Paragraph text&lt;/p&gt;">+ Paragraph</button>
+                  <button type="button" data-insert="&lt;ul&gt;&lt;li&gt;Point 1&lt;/li&gt;&lt;/ul&gt;">+ List</button>
+                  <button type="button" data-insert="&lt;a href=&quot;https://&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Link text&lt;/a&gt;">+ Link</button>
+                  <button type="button" id="insertLibraryImageBtn">+ Insert Uploaded Image</button>
+                </div>
+                <textarea id="editContent" rows="10" placeholder="Write your article content here..."></textarea>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="button button-outline" id="previewArticleBtn">Preview</button>
+                <button type="button" class="button button-outline" id="saveDraftBtn">Save as Draft</button>
+                <button type="button" class="button button-primary" id="publishArticleBtn">Publish Article</button>
+              </div>
+              <p id="editorStatusMsg" style="font-size: 13.5px; margin: 12px 0 0;"></p>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h3 style="margin-top: 0; font-family: var(--serif);">All Articles</h3>
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="articlesTable">
+                <thead>
+                  <tr><th>Title</th><th>Language</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- English Newsletter -->
+        <section id="tab-english" class="admin-tab-panel" hidden>
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">English Newsletter Collection</h2>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="englishArticlesTable">
+                <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Marathi Newsletter -->
+        <section id="tab-marathi" class="admin-tab-panel" hidden>
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Marathi Newsletter Collection (Viskatlele Savartana Series)</h2>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="marathiArticlesTable">
+                <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Image Library -->
+        <section id="tab-images" class="admin-tab-panel" hidden>
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Persistent Image Library</h2>
+          <div class="admin-card">
+            <form id="imageUploadForm">
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="imageFileInput">Choose Image</label>
+                  <input type="file" id="imageFileInput" accept="image/*" required>
+                </div>
+                <div class="admin-field">
+                  <label for="imageAltInput">Image Description / Alt Text</label>
+                  <input type="text" id="imageAltInput" placeholder="Describe the image for accessibility">
+                </div>
+              </div>
+              <button type="submit" class="button button-primary">Upload to Library</button>
+              <p id="imageUploadStatus" style="font-size: 13.5px; margin: 10px 0 0;"></p>
+            </form>
+          </div>
+          <div class="admin-img-grid" id="adminImageGrid"></div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="tab-analytics" class="admin-tab-panel" hidden>
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Real Readership Analytics</h2>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 18px;">
+            Calculated strictly from recorded server events. Qualified reads require &ge; 15 seconds active visibility and &ge; 50% scroll depth (once per visitor per day).
+          </p>
+          <div class="admin-kpi-grid" id="analyticsKpis"></div>
+          <div class="admin-card">
+            <h3 style="margin-top: 0; font-family: var(--serif);">Individual Article Performance</h3>
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="analyticsArticlesTable">
+                <thead><tr><th>Article</th><th>Language</th><th>Views</th><th>Unique Visitors</th><th>Qualified Reads</th><th>Read-Through Rate</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="take2-modal" id="adminPreviewModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="lightbox-panel" style="background: #FBF6EA; max-width: min(92vw, 760px); max-height: 88vh; overflow: auto; position: relative; z-index: 2;">
+      <button type="button" class="modal-close-btn" id="closeAdminPreview" aria-label="Close preview">&times;</button>
+      <div id="adminPreviewBody" style="padding: 16px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const loginView = document.getElementById('adminLoginView');
+    const dashView = document.getElementById('adminDashboardView');
+    const loginForm = document.getElementById('adminLoginForm');
+    const loginErr = document.getElementById('adminLoginError');
+    let cachedArticles = [];
+    let cachedImages = [];
+
+    async function checkSession() {
+      try {
+        const res = await fetch('/api/admin/session');
+        if (res.ok) {
+          loginView.hidden = true;
+          dashView.hidden = false;
+          await loadAllData();
+        } else {
+          loginView.hidden = false;
+          dashView.hidden = true;
+        }
+      } catch {
+        loginView.hidden = false;
+        dashView.hidden = true;
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErr.textContent = '';
+      const password = document.getElementById('adminPassword').value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        document.getElementById('adminPassword').value = '';
+        await checkSession();
+      } else {
+        loginErr.textContent = data.error || 'Invalid credentials.';
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      await checkSession();
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tabName));
+      document.querySelectorAll('.admin-tab-panel').forEach(p => { p.hidden = p.id !== `tab-${tabName}`; });
+    }
+
+    document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+    });
+    document.getElementById('quickNewArticleBtn').addEventListener('click', () => {
+      resetEditor();
+      switchTab('articles');
+    });
+    document.getElementById('newArticleBtn').addEventListener('click', resetEditor);
+
+    function resetEditor() {
+      document.getElementById('editArticleId').value = '';
+      document.getElementById('editTitle').value = '';
+      document.getElementById('editSubtitle').value = '';
+      document.getElementById('editLanguage').value = 'en';
+      document.getElementById('editCategory').value = '';
+      document.getElementById('editDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('editCoverUrl').value = '';
+      document.getElementById('editExcerpt').value = '';
+      document.getElementById('editContent').value = '';
+      document.getElementById('editorStatusMsg').textContent = '';
+    }
+
+    document.querySelectorAll('.admin-toolbar button[data-insert]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ta = document.getElementById('editContent');
+        ta.value += (ta.value ? '\n' : '') + btn.getAttribute('data-insert');
+      });
+    });
+
+    document.getElementById('insertLibraryImageBtn').addEventListener('click', () => {
+      if (!cachedImages.length) {
+        alert('Upload an image in the Image Library tab first.');
+        return;
+      }
+      const img = cachedImages[0];
+      const ta = document.getElementById('editContent');
+      ta.value += `\n<figure><img src="${img.url}" alt="${img.altText || img.filename}" style="max-width:100%;height:auto;border-radius:12px;"></figure>`;
+    });
+
+    async function saveArticleWithStatus(status) {
+      const statusMsg = document.getElementById('editorStatusMsg');
+      const payload = {
+        id: document.getElementById('editArticleId').value || undefined,
+        title: document.getElementById('editTitle').value.trim(),
+        subtitle: document.getElementById('editSubtitle').value.trim(),
+        language: document.getElementById('editLanguage').value,
+        category: document.getElementById('editCategory').value.trim(),
+        publishedAt: document.getElementById('editDate').value,
+        coverImageUrl: document.getElementById('editCoverUrl').value.trim(),
+        excerpt: document.getElementById('editExcerpt').value.trim(),
+        contentHtml: document.getElementById('editContent').value,
+        status
+      };
+      if (!payload.title) {
+        statusMsg.textContent = 'Title is required.';
+        return;
+      }
+      const res = await fetch('/api/admin/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        document.getElementById('editArticleId').value = data.article.id;
+        statusMsg.textContent = status === 'published' ? 'Published! Live on the public archive.' : 'Saved as draft.';
+        await loadAllData();
+      } else {
+        statusMsg.textContent = data.error || 'Error saving article.';
+      }
+    }
+
+    document.getElementById('saveDraftBtn').addEventListener('click', () => saveArticleWithStatus('draft'));
+    document.getElementById('publishArticleBtn').addEventListener('click', () => saveArticleWithStatus('published'));
+
+    document.getElementById('previewArticleBtn').addEventListener('click', () => {
+      const modal = document.getElementById('adminPreviewModal');
+      const body = document.getElementById('adminPreviewBody');
+      const title = document.getElementById('editTitle').value || 'Untitled';
+      const cover = document.getElementById('editCoverUrl').value;
+      const content = document.getElementById('editContent').value;
+      body.innerHTML = `<h2 style="font-family:var(--serif-display);color:var(--forest-green);">${title}</h2>` +
+        (cover ? `<img src="${cover}" style="max-width:100%;border-radius:12px;margin:12px 0;">` : '') +
+        `<div>${content}</div>`;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('closeAdminPreview').addEventListener('click', () => {
+      const modal = document.getElementById('adminPreviewModal');
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    async function updateArticleStatus(id, status) {
+      await fetch('/api/admin/articles', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status })
+      });
+      await loadAllData();
+    }
+
+    async function removeArticle(id) {
+      if (!confirm('Delete this article permanently?')) return;
+      await fetch(`/api/admin/articles?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await loadAllData();
+    }
+
+    function editArticleIntoForm(art) {
+      document.getElementById('editArticleId').value = art.id;
+      document.getElementById('editTitle').value = art.title;
+      document.getElementById('editSubtitle').value = art.subtitle || '';
+      document.getElementById('editLanguage').value = art.language || 'en';
+      document.getElementById('editCategory').value = art.category || '';
+      document.getElementById('editDate').value = art.publishedAt || '';
+      document.getElementById('editCoverUrl').value = art.coverImageUrl || '';
+      document.getElementById('editExcerpt').value = art.excerpt || '';
+      document.getElementById('editContent').value = art.contentHtml || '';
+      switchTab('articles');
+    }
+
+    function renderArticleRows(tbody, list) {
+      tbody.innerHTML = '';
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5">No articles yet.</td></tr>';
+        return;
+      }
+      list.forEach(art => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${art.title}</strong></td>
+          <td>${art.language === 'mr' ? 'Marathi' : 'English'}</td>
+          <td><span class="admin-badge ${art.status}">${art.status}</span></td>
+          <td>${art.publishedAt || ''}</td>
+          <td style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="edit">Edit</button>
+            ${art.status !== 'published'
+              ? '<button type="button" class="button button-primary" style="padding:4px 10px;font-size:12px;" data-act="publish">Publish</button>'
+              : '<button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="unpublish">Unpublish</button>'}
+            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="archive">Archive</button>
+            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="delete">Delete</button>
+          </td>
+        `;
+        tr.querySelector('[data-act="edit"]').onclick = () => editArticleIntoForm(art);
+        const pub = tr.querySelector('[data-act="publish"]');
+        if (pub) pub.onclick = () => updateArticleStatus(art.id, 'published');
+        const unpub = tr.querySelector('[data-act="unpublish"]');
+        if (unpub) unpub.onclick = () => updateArticleStatus(art.id, 'draft');
+        tr.querySelector('[data-act="archive"]').onclick = () => updateArticleStatus(art.id, 'archived');
+        tr.querySelector('[data-act="delete"]').onclick = () => removeArticle(art.id);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('imageUploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('imageFileInput');
+      const altText = document.getElementById('imageAltInput').value.trim();
+      const status = document.getElementById('imageUploadStatus');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await fetch('/api/admin/images', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: file.name,
+            mimeType: file.type,
+            altText,
+            dataUrl: reader.result,
+            sizeBytes: file.size
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          status.textContent = `Uploaded! URL: ${data.image.url}`;
+          fileInput.value = '';
+          document.getElementById('imageAltInput').value = '';
+          await loadAllData();
+        } else {
+          status.textContent = data.error || 'Upload failed.';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function loadAllData() {
+      const [artRes, imgRes, anaRes] = await Promise.all([
+        fetch('/api/admin/articles'),
+        fetch('/api/admin/images'),
+        fetch('/api/admin/analytics')
+      ]);
+
+      if (artRes.ok) {
+        const d = await artRes.json();
+        cachedArticles = d.articles || [];
+        renderArticleRows(document.querySelector('#articlesTable tbody'), cachedArticles);
+        renderArticleRows(document.querySelector('#englishArticlesTable tbody'), cachedArticles.filter(a => a.language === 'en'));
+        renderArticleRows(document.querySelector('#marathiArticlesTable tbody'), cachedArticles.filter(a => a.language === 'mr'));
+      }
+
+      if (imgRes.ok) {
+        const d = await imgRes.json();
+        cachedImages = d.images || [];
+        const grid = document.getElementById('adminImageGrid');
+        grid.innerHTML = cachedImages.length ? '' : '<p>No uploaded images yet.</p>';
+        cachedImages.forEach(img => {
+          const card = document.createElement('div');
+          card.className = 'admin-img-card';
+          card.innerHTML = `
+            <img src="${img.url}" alt="${img.altText || img.filename}">
+            <strong style="font-size:13px;">${img.filename}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="button button-outline" style="padding:4px 8px;font-size:11.5px;" data-use-cover>Set Cover</button>
+              <button type="button" class="button button-outline" style="padding:4px 8px;font-size:11.5px;" data-del-img>Remove</button>
+            </div>
+          `;
+          card.querySelector('[data-use-cover]').onclick = () => {
+            document.getElementById('editCoverUrl').value = img.url;
+            switchTab('articles');
+          };
+          card.querySelector('[data-del-img]').onclick = async () => {
+            await fetch(`/api/admin/images?id=${encodeURIComponent(img.id)}`, { method: 'DELETE' });
+            await loadAllData();
+          };
+          grid.appendChild(card);
+        });
+      }
+
+      if (anaRes.ok) {
+        const d = await anaRes.json();
+        const a = d.analytics;
+        const kpiHtml = `
+          <div class="admin-kpi-card"><span>Total Views</span><strong>${a.totalViews}</strong></div>
+          <div class="admin-kpi-card"><span>Unique Visitors</span><strong>${a.uniqueVisitors}</strong></div>
+          <div class="admin-kpi-card"><span>Qualified Reads</span><strong>${a.qualifiedReads}</strong></div>
+          <div class="admin-kpi-card"><span>Read-Through Rate</span><strong>${a.readThroughRate}%</strong></div>
+          <div class="admin-kpi-card"><span>English Views</span><strong>${a.englishViews}</strong></div>
+          <div class="admin-kpi-card"><span>Marathi Views</span><strong>${a.marathiViews}</strong></div>
+          <div class="admin-kpi-card"><span>Subscribers</span><strong>${a.totalSubscribers}</strong></div>
+        `;
+        document.getElementById('overviewKpis').innerHTML = kpiHtml;
+        document.getElementById('analyticsKpis').innerHTML = kpiHtml;
+
+        const tbody = document.querySelector('#analyticsArticlesTable tbody');
+        tbody.innerHTML = a.articles.length ? '' : '<tr><td colspan="6">No data yet.</td></tr>';
+        a.articles.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.title}</td>
+            <td>${item.language === 'mr' ? 'Marathi' : 'English'}</td>
+            <td>${item.views}</td>
+            <td>${item.uniqueVisitors}</td>
+            <td>${item.reads}</td>
+            <td>${item.readThroughRate}%</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    checkSession();
+  })();
+  </script>
+</body>
+</html>

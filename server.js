@@ -3,8 +3,19 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 
-const subscribeHandler = require('./api/newsletter/subscribe');
-const viewHandler = require('./api/articles/view');
+const routes = {
+  '/api/newsletter/subscribe': require('./api/newsletter/subscribe'),
+  '/api/articles/view': require('./api/articles/view'),
+  '/api/articles/read': require('./api/articles/read'),
+  '/api/articles/public': require('./api/articles/public'),
+  '/api/images': require('./api/images'),
+  '/api/admin/login': require('./api/admin/login'),
+  '/api/admin/logout': require('./api/admin/logout'),
+  '/api/admin/session': require('./api/admin/session'),
+  '/api/admin/articles': require('./api/admin/articles'),
+  '/api/admin/images': require('./api/admin/images'),
+  '/api/admin/analytics': require('./api/admin/analytics')
+};
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8000);
@@ -35,20 +46,14 @@ const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const pathname = decodeURIComponent(urlObj.pathname);
 
-  // API Routes
-  if (pathname === '/api/newsletter/subscribe') {
+  if (routes[pathname]) {
     req.query = Object.fromEntries(urlObj.searchParams.entries());
-    req.body = req.method === 'POST' ? await readBody(req) : undefined;
-    return subscribeHandler(req, res);
+    req.body = (req.method === 'POST' || req.method === 'PUT' || req.method === 'DELETE')
+      ? await readBody(req)
+      : undefined;
+    return routes[pathname](req, res);
   }
 
-  if (pathname === '/api/articles/view') {
-    req.query = Object.fromEntries(urlObj.searchParams.entries());
-    req.body = req.method === 'POST' ? await readBody(req) : undefined;
-    return viewHandler(req, res);
-  }
-
-  // Static file serving
   let relPath = pathname === '/' ? '/index.html' : pathname;
   let fullPath = path.normalize(path.join(ROOT, relPath));
   if (!fullPath.startsWith(ROOT)) {
