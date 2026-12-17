@@ -605,7 +605,7 @@ h4 { font-size: clamp(18px, 1.7vw, 24px); }
 
 .hero-overlay-copy {
   position: absolute;
-  top: clamp(30px, 5.5%, 56px);
+  top: clamp(82px, 14.5%, 132px);
   left: 50%;
   transform: translateX(-50%);
   width: min(440px, 34%);
@@ -7876,7 +7876,7 @@ input:focus, textarea:focus, select:focus {
     mask-image: none;
   }
   .home-hero-cozy .hero-overlay-copy {
-    top: clamp(32px, 6.5%, 64px);
+    top: clamp(82px, 14.5%, 132px);
   }
 }
 
@@ -7898,21 +7898,26 @@ input:focus, textarea:focus, select:focus {
   flex: 1;
   min-height: 0;
   aspect-ratio: auto !important;
-  padding: clamp(14px, 2.2vw, 24px);
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .offerings-four-grid .offer-visual img {
   width: 100%;
   height: 100%;
+  max-width: 86%;
+  max-height: 86%;
   object-fit: contain;
 }
 
 .offerings-four-grid .offer-story-copy h3 {
-  font-size: clamp(22px, 2.1vw, 27px);
+  font-size: clamp(24px, 2.3vw, 30px);
 }
 
 .offerings-four-grid .offer-story-copy p {
-  font-size: clamp(14.5px, 1.25vw, 16px);
+  font-size: clamp(15.5px, 1.35vw, 17px);
   line-height: 1.55;
 }
 
@@ -7928,12 +7933,28 @@ input:focus, textarea:focus, select:focus {
 @media (max-width: 767px) {
   .offerings-four-grid {
     grid-template-columns: 1fr !important;
+    gap: 16px !important;
   }
   .offerings-four-grid .offer-story {
     aspect-ratio: auto;
   }
   .offerings-four-grid .offer-visual {
-    aspect-ratio: 4 / 3 !important;
+    aspect-ratio: 16 / 10 !important;
+    padding: 14px 20px !important;
+  }
+  .offerings-four-grid .offer-visual img {
+    max-width: 82%;
+    max-height: 82%;
+  }
+  .offerings-four-grid .offer-story-copy {
+    padding: 14px 18px 18px;
+  }
+  .offerings-four-grid .offer-story-copy h3 {
+    font-size: 21px;
+  }
+  .offerings-four-grid .offer-story-copy p {
+    font-size: 14.5px;
+    line-height: 1.5;
   }
 
   /* Cohesive Mobile Homepage Hero (scoped strictly to <= 768px) */
@@ -7970,7 +7991,7 @@ input:focus, textarea:focus, select:focus {
     width: 100% !important;
     max-width: 300px;
     margin: 0 auto;
-    padding: clamp(62px, 16vw, 74px) 16px 0 !important;
+    padding: clamp(78px, 20vw, 94px) 16px 0 !important;
     z-index: 3;
   }
   .home-hero-cozy .hero-overlay-copy .hero-tagline-bar {
