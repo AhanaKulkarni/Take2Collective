@@ -7858,7 +7858,7 @@ input:focus, textarea:focus, select:focus {
   }
   .home-hero-cozy .hero-illustrated-scene {
     width: 100%;
-    height: min(800px, calc(100vh - 96px));
+    height: min(760px, calc(100vh - 96px));
     min-height: 540px;
     background: var(--background);
     overflow: hidden;
@@ -7871,7 +7871,7 @@ input:focus, textarea:focus, select:focus {
   }
   .home-hero-cozy .hero-room-artwork {
     object-fit: cover;
-    object-position: center 38%;
+    object-position: center 30%;
     -webkit-mask-image: none;
     mask-image: none;
   }
