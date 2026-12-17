@@ -7857,8 +7857,9 @@ input:focus, textarea:focus, select:focus {
     padding-bottom: 10px;
   }
   .home-hero-cozy .hero-illustrated-scene {
-    height: min(675px, calc(100vh - 216px));
-    min-height: 520px;
+    width: 100%;
+    height: min(800px, calc(100vh - 96px));
+    min-height: 540px;
     background: var(--background);
     overflow: hidden;
   }
@@ -7869,13 +7870,13 @@ input:focus, textarea:focus, select:focus {
     height: 100%;
   }
   .home-hero-cozy .hero-room-artwork {
-    object-fit: contain;
-    object-position: center bottom;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    object-fit: cover;
+    object-position: center 38%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .home-hero-cozy .hero-overlay-copy {
-    top: clamp(18px, 3.5%, 36px);
+    top: clamp(32px, 6.5%, 64px);
   }
 }
 
@@ -8381,6 +8382,43 @@ body {
   .toolkit-feature-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+/* 3-Column Thoughts of the Therapist Grid (therapy.html) */
+.articles-grid.therapist-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.therapist-three-grid .article-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.therapist-three-grid .article-card h3 {
+  flex: 1;
+  margin: 0;
+}
+
+.therapist-three-grid .article-read-btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) and (min-width: 768px) {
+  .articles-grid.therapist-three-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .articles-grid.therapist-three-grid {
+    grid-template-columns: 1fr;
   }
 }
 
