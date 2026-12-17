@@ -897,6 +897,62 @@
     }
   }
 
+  // --- Aspirants "What Brings You Here?" Expandable Entry Drawer ---
+  function initAspirantsEntryDrawer() {
+    const cards = document.querySelectorAll('button.aspirants-entry-card[data-entry-target]');
+    const drawer = document.getElementById('aspirantsEntryDrawer');
+    const closeBtn = document.getElementById('closeAspirantsDrawer');
+    if (!cards.length || !drawer) return;
+
+    const panels = drawer.querySelectorAll('.aspirants-entry-panel');
+    let activeTarget = null;
+
+    function closeDrawer() {
+      activeTarget = null;
+      drawer.hidden = true;
+      panels.forEach(p => { p.hidden = true; });
+      cards.forEach(c => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function openPanel(targetId) {
+      if (activeTarget === targetId) {
+        closeDrawer();
+        return;
+      }
+      activeTarget = targetId;
+      drawer.hidden = false;
+      panels.forEach(p => {
+        p.hidden = p.id !== targetId;
+      });
+      cards.forEach(c => {
+        const isMatch = c.getAttribute('data-entry-target') === targetId;
+        c.classList.toggle('is-active', isMatch);
+        c.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+      });
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', function () {
+        const targetId = card.getAttribute('data-entry-target');
+        if (targetId) openPanel(targetId);
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDrawer);
+    }
+
+    drawer.querySelectorAll('.aspirants-drawer-ctas a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+  }
+
   // --- Contact Form Submission & Validation (connect.html) ---
   function initContactForm() {
     const form = document.getElementById('take2ContactForm');
@@ -1334,6 +1390,7 @@
     initLightbox();
     initNewsletterForm();
     initArticleViewsAndSharing();
+    initAspirantsEntryDrawer();
     initContactForm();
     initTestimonialSlider();
     initAnxietySlider();

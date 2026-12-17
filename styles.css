@@ -8537,6 +8537,92 @@ body {
   text-align: center;
 }
 
+/* Aspirants "What Brings You Here?" Expandable Entry Drawer */
+button.aspirants-entry-card {
+  appearance: none;
+  border: 1px solid var(--border-soft);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+button.aspirants-entry-card.is-active {
+  border-color: var(--olive-green);
+  box-shadow: 0 6px 20px rgba(52, 69, 43, 0.08);
+}
+
+.aspirants-entry-drawer {
+  margin-top: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  background: #FBF6EA;
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+}
+
+.aspirants-drawer-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.aspirants-entry-panel h3 {
+  font-family: var(--serif-display);
+  font-size: clamp(24px, 2.8vw, 34px);
+  color: var(--forest-green);
+  margin: 6px 0 14px;
+  line-height: 1.24;
+}
+
+.aspirants-entry-panel h4 {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2vw, 23px);
+  color: var(--forest-green);
+  margin: 22px 0 10px;
+}
+
+.aspirants-entry-panel p {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+  max-width: 78ch;
+}
+
+.aspirants-check-list {
+  margin: 10px 0 18px;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 78ch;
+}
+
+.aspirants-check-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.aspirants-check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--olive-green);
+  font-weight: 700;
+}
+
+.aspirants-drawer-ctas {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
 /* ==========================================================================
    DEDICATED TESTIMONIALS PAGE (testimonials.html)
    ========================================================================== */
