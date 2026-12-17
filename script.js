@@ -17,6 +17,7 @@
       'nav.aspirants': 'अ‍ॅस्परंट्स',
       'nav.projects': 'प्रकल्प',
       'nav.resources': 'संसाधने',
+      'nav.newsletter': 'वृत्तपत्र',
       'nav.testimonials': 'प्रतिक्रिया',
       'nav.contact': 'संपर्क',
       'nav.cta': 'संवाद साधा',
@@ -107,6 +108,7 @@
       'nav.aspirants': 'Aspirants',
       'nav.projects': 'Projects',
       'nav.resources': 'Resources',
+      'nav.newsletter': 'Newsletter',
       'nav.testimonials': 'Testimonials',
       'nav.contact': 'Contact',
       'nav.cta': 'Connect',
@@ -620,30 +622,228 @@
     });
   }
 
-  // --- Newsletter Form Submission ---
+  // --- Newsletter Form Submission (Backend Persisted) ---
   function initNewsletterForm() {
-    const forms = document.querySelectorAll('.take2-newsletter-form');
-    forms.forEach(form => {
-      form.addEventListener('submit', function (e) {
+    const legacyForms = document.querySelectorAll('.take2-newsletter-form');
+    legacyForms.forEach(form => {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const emailInput = form.querySelector('input[type="email"]');
         const edition = form.querySelector('input[name="newsletter_edition"]:checked')?.value || 'both';
         const msgBox = form.querySelector('.form-feedback');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const email = emailInput ? emailInput.value.trim() : '';
 
-        if (!emailInput || !emailInput.value.trim()) return;
+        if (!email) return;
+        if (submitBtn) submitBtn.disabled = true;
 
-        const successMsgEn = `Thank you! You’re subscribed to the Take2 newsletter (${edition} edition). Welcome to our monthly pause.`;
-        const successMsgMr = `धन्यवाद! आपण टेक २ च्या मासिक पत्रिकेचे सदस्य झाला आहात (${edition === 'mr' ? 'मराठी आवृत्ती' : 'मासिक आवृत्ती'}).`;
-
-        if (msgBox) {
-          msgBox.className = 'form-feedback success';
-          msgBox.textContent = currentLang === 'mr' ? successMsgMr : successMsgEn;
-          msgBox.style.display = 'block';
+        try {
+          const res = await fetch('/api/newsletter/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, edition, consent: true, source: 'homepage' })
+          });
+          const data = await res.json();
+          if (msgBox) {
+            msgBox.className = `form-feedback ${res.ok && data.ok ? 'success' : 'error'}`;
+            msgBox.textContent = data.ok
+              ? (currentLang === 'mr'
+                ? 'धन्यवाद! आपण टेक २ च्या मासिक पत्रिकेचे सदस्य झाला आहात.'
+                : data.message)
+              : (data.error || 'Please enter a valid email address.');
+            msgBox.style.display = 'block';
+          }
+          if (res.ok && data.ok && emailInput) {
+            emailInput.value = '';
+          }
+        } catch {
+          if (msgBox) {
+            msgBox.className = 'form-feedback error';
+            msgBox.textContent = 'Unable to connect right now. Please try again.';
+            msgBox.style.display = 'block';
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
-
-        emailInput.value = '';
       });
     });
+
+    const apiForms = document.querySelectorAll('.take2-api-subscribe-form');
+    apiForms.forEach(form => {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const nameInput = form.querySelector('input[name="name"]');
+        const emailInput = form.querySelector('input[name="email"]');
+        const consentInput = form.querySelector('input[name="consent"]');
+        const statusEl = form.querySelector('.newsletter-form-status');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const source = form.getAttribute('data-source') || 'newsletter';
+
+        const email = emailInput ? emailInput.value.trim() : '';
+        const name = nameInput ? nameInput.value.trim() : '';
+        const consent = consentInput ? consentInput.checked : true;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          if (statusEl) {
+            statusEl.className = 'newsletter-form-status is-error';
+            statusEl.textContent = 'Please enter a valid email address.';
+          }
+          return;
+        }
+        if (!consent) {
+          if (statusEl) {
+            statusEl.className = 'newsletter-form-status is-error';
+            statusEl.textContent = 'Please confirm your consent to subscribe.';
+          }
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.className = 'newsletter-form-status';
+          statusEl.textContent = 'Saving your subscription...';
+        }
+
+        try {
+          const res = await fetch('/api/newsletter/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, consent, edition: 'english', source })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            if (statusEl) {
+              statusEl.className = 'newsletter-form-status is-success';
+              statusEl.textContent = data.message || 'Thank you for subscribing.';
+            }
+            if (emailInput) emailInput.value = '';
+            if (nameInput) nameInput.value = '';
+          } else {
+            if (statusEl) {
+              statusEl.className = 'newsletter-form-status is-error';
+              statusEl.textContent = data.error || 'Unable to subscribe. Please check your email.';
+            }
+          }
+        } catch {
+          if (statusEl) {
+            statusEl.className = 'newsletter-form-status is-error';
+            statusEl.textContent = 'Network error while subscribing. Please try again.';
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  }
+
+  // --- Newsletter Article View Tracking, Sharing & Infographic Modal ---
+  function initArticleViewsAndSharing() {
+    const mainEl = document.querySelector('main[data-article-slug]');
+    if (mainEl) {
+      const slug = mainEl.getAttribute('data-article-slug');
+      const countEl = document.getElementById('articleViewCount');
+      if (slug) {
+        fetch('/api/articles/view', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug })
+        })
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.ok && countEl) {
+              countEl.textContent = String(data.views);
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    const viewBadges = document.querySelectorAll('[data-article-views-badge]');
+    viewBadges.forEach(badge => {
+      const slug = badge.getAttribute('data-article-views-badge');
+      const numEl = badge.querySelector('.view-count-num');
+      if (!slug || !numEl) return;
+      fetch(`/api/articles/view?slug=${encodeURIComponent(slug)}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.ok) {
+            numEl.textContent = String(data.views);
+          }
+        })
+        .catch(() => {});
+    });
+
+    function buildShareUrl(relPath) {
+      if (!relPath) return window.location.href;
+      try {
+        return new URL(relPath, window.location.origin + '/').href;
+      } catch {
+        return window.location.href;
+      }
+    }
+
+    document.querySelectorAll('.share-copy-btn').forEach(btn => {
+      btn.addEventListener('click', async function () {
+        const relPath = btn.getAttribute('data-share-path');
+        const url = relPath ? buildShareUrl(relPath) : window.location.href;
+        const originalText = btn.textContent;
+        const feedback = btn.closest('.article-share-bar')?.querySelector('.share-feedback');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          btn.textContent = 'Link Copied';
+          if (feedback) feedback.textContent = 'Article link copied to clipboard.';
+          setTimeout(() => {
+            btn.textContent = originalText;
+            if (feedback) feedback.textContent = '';
+          }, 2400);
+        } catch {
+          if (feedback) feedback.textContent = url;
+        }
+      });
+    });
+
+    const pageUrl = encodeURIComponent(window.location.href);
+    const pageTitle = encodeURIComponent(document.title.split('|')[0].trim() || 'Notes & Perspectives | Take2 Collective');
+
+    document.querySelectorAll('.share-whatsapp-btn').forEach(a => {
+      a.href = `https://wa.me/?text=${pageTitle}%20%E2%80%94%20${pageUrl}`;
+    });
+    document.querySelectorAll('.share-email-btn').forEach(a => {
+      a.href = `mailto:?subject=${pageTitle}&body=Thought%20you%20might%20find%20this%20helpful:%20${pageUrl}`;
+    });
+    document.querySelectorAll('.share-linkedin-btn').forEach(a => {
+      a.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+    });
+
+    const modal = document.getElementById('infographicModal');
+    const openBtn = document.getElementById('openInfographicModal');
+    const closeBtn = document.getElementById('closeInfographicModal');
+    if (modal && openBtn) {
+      const close = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      openBtn.addEventListener('click', () => {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      modal.querySelector('.modal-backdrop')?.addEventListener('click', close);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+      });
+    }
   }
 
   // --- Contact Form Submission & Validation (connect.html) ---
@@ -1089,6 +1289,7 @@
     initArticleModal();
     initLightbox();
     initNewsletterForm();
+    initArticleViewsAndSharing();
     initContactForm();
     initTestimonialSlider();
     initAnxietySlider();
