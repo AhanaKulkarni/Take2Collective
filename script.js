@@ -926,7 +926,6 @@
     carousels.forEach(carousel => {
       const cards = carousel.querySelectorAll('.testimonial-slide');
       const dotsContainer = carousel.querySelector('.carousel-dots');
-      const counterEl = carousel.querySelector('.carousel-counter');
       const prevBtn = carousel.querySelector('.carousel-prev');
       const nextBtn = carousel.querySelector('.carousel-next');
 
@@ -953,12 +952,6 @@
           card.classList.toggle('active', isActive);
           card.setAttribute('aria-hidden', isActive ? 'false' : 'true');
         });
-
-        if (counterEl) {
-          const currentStr = String(currentIndex + 1).padStart(2, '0');
-          const totalStr = String(cards.length).padStart(2, '0');
-          counterEl.textContent = `${currentStr} / ${totalStr}`;
-        }
 
         if (dotsContainer) {
           Array.from(dotsContainer.children).forEach((dot, idx) => {
