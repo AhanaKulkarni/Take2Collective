@@ -596,9 +596,27 @@
         </div>
 
         <div class="aspirants-articles-list">
-          <div class="aspirants-article-row"><strong>The unspoken emotional world of aspirants</strong><span>Stigma, help-seeking and collective emotional experiences.</span></div>
-          <div class="aspirants-article-row"><strong>What can working with a mental health professional look like?</strong><span>Understanding psychological support.</span></div>
-          <div class="aspirants-article-row"><strong>Who is Aspirants Corner for?</strong><span>Different examination ecosystems and audiences.</span></div>
+          <button type="button" class="aspirants-article-row" data-aspirant-article="unspoken-emotional-world" style="width:100%;text-align:left;cursor:pointer;font:inherit;">
+            <div>
+              <strong>The Unspoken Emotional World of Aspirants</strong>
+              <span>There's more to competitive examination preparation than what meets the eye.</span>
+            </div>
+            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+          </button>
+          <button type="button" class="aspirants-article-row" data-aspirant-article="working-with-mental-health-professional" style="width:100%;text-align:left;cursor:pointer;font:inherit;">
+            <div>
+              <strong>What Can Working With a Mental Health Professional Look Like?</strong>
+              <span>Support isn't just for when things get difficult. It's also about building the capacity to do better.</span>
+            </div>
+            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+          </button>
+          <button type="button" class="aspirants-article-row" data-aspirant-article="who-is-aspirants-corner-for" style="width:100%;text-align:left;cursor:pointer;font:inherit;">
+            <div>
+              <strong>Who Is Aspirants Corner For?</strong>
+              <span>Different examinations. Different demands. A shared need for psychological support.</span>
+            </div>
+            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+          </button>
         </div>
       </div>
     </section>
@@ -658,6 +676,227 @@
     </div>
   </footer>
 
+  <div id="aspirant-article-modal" class="aspirant-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aspirant-modal-title" hidden>
+    <div class="aspirant-modal-dialog">
+      <button type="button" class="aspirant-modal-close" aria-label="Close article">&times;</button>
+      <div class="aspirant-modal-body">
+        <h2 id="aspirant-modal-title"></h2>
+        <p id="aspirant-modal-subtitle" class="aspirant-modal-subtitle"></p>
+        <div id="aspirant-modal-content" class="aspirant-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .aspirant-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(41, 41, 31, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .aspirant-modal-backdrop[hidden] { display: none; }
+    .aspirant-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      max-height: 86vh;
+      background: #FBF6EA;
+      color: #29291F;
+      border: 1px solid #E8DCC5;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(41, 41, 31, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .aspirant-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #E8DCC5;
+      background: #F8EFDF;
+      color: #34452B;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .aspirant-modal-close:hover { background: #E6EAD8; }
+    .aspirant-modal-body {
+      padding: 40px 44px 36px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .aspirant-modal-body h2 {
+      font-family: var(--serif-display, Georgia, serif);
+      color: #34452B;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      margin: 0 36px 12px 0;
+    }
+    .aspirant-modal-subtitle {
+      font-family: var(--serif-display, Georgia, serif);
+      font-style: italic;
+      color: #6D6657;
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 0 0 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #E8DCC5;
+    }
+    .aspirant-modal-content p {
+      font-size: 16px;
+      line-height: 1.72;
+      margin: 0 0 16px;
+      color: #29291F;
+    }
+    .aspirant-modal-content ul {
+      margin: 0 0 18px 20px;
+      padding: 0;
+    }
+    .aspirant-modal-content li {
+      font-size: 16px;
+      line-height: 1.65;
+      margin-bottom: 8px;
+      color: #29291F;
+    }
+    .aspirants-article-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (max-width: 767px) {
+      .aspirant-modal-backdrop { padding: 10px; }
+      .aspirant-modal-dialog {
+        max-width: 100%;
+        max-height: 94vh;
+        border-radius: 14px;
+      }
+      .aspirant-modal-body { padding: 28px 20px 24px; }
+      .aspirant-modal-close { top: 10px; right: 10px; }
+      .aspirants-article-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+
   <script src="script.js?v=4.7"></script>
+  <script>
+    (function () {
+      const ARTICLES = {
+        "unspoken-emotional-world": {
+          title: "The Unspoken Emotional World of Aspirants",
+          subtitle: "There's more to competitive examination preparation than what meets the eye.",
+          html: `
+            <p>Preparing for a competitive examination comes with a unique emotional landscape. The uncertainty of selection, intense competition, prolonged preparation cycles and the pressure to keep going can take a considerable toll.</p>
+            <p>There's the anxiety of not knowing how things will turn out. The frustration of putting in hours without seeing the results you hoped for. The comparison with peers who seem to be moving ahead. The feeling of being left behind while friends build careers, become financially independent or move into different phases of life.</p>
+            <p>And then there's the pressure of time. Am I getting too old? How many attempts do I have left? What if this doesn't work out?</p>
+            <p>All of this happens while you're still figuring out adulthood, building your identity, navigating relationships and managing family responsibilities. Life doesn't pause while you're preparing.</p>
+            <p>Over time, these emotions can become difficult to sit with. Anxiety, loneliness, self-doubt, demotivation and emotional exhaustion may begin to feel like normal parts of the journey. When you don't have the skills or space to process them, they can spill into your preparation too. Focus becomes harder, consistency suffers and even small setbacks can feel overwhelming.</p>
+            <p>There's also a tendency to normalise unhealthy coping patterns. Compromising on sleep, withdrawing from relationships, giving up movement and recreation or relying on substances to cope can start looking like signs of commitment.</p>
+            <p>Perhaps the most difficult part is that much of this remains unspoken. Everyone is trying to appear resilient and in control, even when they're struggling.</p>
+            <p><strong>We believe it's time to make space for these conversations. You deserve to take your preparation seriously without having to dismiss what you're experiencing along the way.</strong></p>
+          `
+        },
+        "working-with-mental-health-professional": {
+          title: "What Can Working With a Mental Health Professional Look Like?",
+          subtitle: "Support isn't just for when things get difficult. It's also about building the capacity to do better.",
+          html: `
+            <p>Competitive examination preparation asks a lot of you. Your attention, memory, decision-making, emotional regulation and ability to manage uncertainty are constantly at work.</p>
+            <p>Your mind and body are among your most important resources through this journey. How you care for them, understand them and work with them can influence how you prepare and perform.</p>
+            <p>So, what can working with a mental health professional look like?</p>
+            <p>It can be about getting support when you're feeling anxious, overwhelmed, exhausted or stuck. But it can also be about proactively working on your psychological skills to prepare more effectively.</p>
+            <p>Through one-on-one sessions, you can work with a psychologist to:</p>
+            <ul>
+              <li>Understand your strengths, vulnerabilities and personal patterns.</li>
+              <li>Build healthier and more sustainable preparation systems.</li>
+              <li>Strengthen attention, consistency, motivation and accountability.</li>
+              <li>Develop emotional regulation and uncertainty tolerance.</li>
+              <li>Work with performance anxiety, procrastination and self-doubt.</li>
+              <li>Understand the role of sleep, movement, stress and cognitive functioning.</li>
+              <li>Develop strategies to navigate setbacks, repeated attempts and changing expectations.</li>
+              <li>Build a healthier relationship with preparation, productivity and yourself.</li>
+            </ul>
+            <p>The challenges you face can look very different at different stages. Starting preparation, navigating a second or third attempt, dealing with burnout or considering an alternative pathway each brings its own set of demands. Working individually with a psychologist allows you to understand these challenges in the context of your experiences and develop strategies that work for you.</p>
+            <p>We also recognise that seeking psychological support can come with hesitation. There's still a perception that you should be able to manage everything on your own, and that asking for help somehow reflects a lack of resilience. We see it differently.</p>
+            <p><strong>Seeking support is not a sign of weakness. It's an opportunity to understand yourself better and invest in your psychological resources.</strong></p>
+            <p>Why does it help? Because having a dedicated space to reflect allows you to recognise patterns you may not notice on your own. A psychologist can help you make sense of your experiences, introduce evidence-informed techniques and work with you to practise new ways of responding to challenges.</p>
+            <p>The intention isn't just to help you get through an examination. It's to help you develop skills, confidence and self-awareness that stay with you well beyond it.</p>
+            <p><strong>Prepare with intention. Build your capacities. Give yourself the opportunity to grow through the journey and flourish in whatever comes next.</strong></p>
+          `
+        },
+        "who-is-aspirants-corner-for": {
+          title: "Who Is Aspirants Corner For?",
+          subtitle: "Different examinations. Different demands. A shared need for psychological support.",
+          html: `
+            <p>Aspirants Corner is for individuals navigating the demands of competitive examinations, across different stages of education and professional life.</p>
+            <p><strong>Civil Services and Government Examinations</strong></p>
+            <p>For UPSC, MPSC, State PSC and other government examination aspirants navigating prolonged preparation cycles, repeated attempts, uncertainty, intense competition and the pressure of delayed career stability.</p>
+            <p><strong>Medical Entrance Examinations</strong></p>
+            <p>For NEET-UG and NEET-PG aspirants. Whether you're 18 and navigating the pressure of choosing a medical career, or already a medical graduate balancing clinical responsibilities with another demanding entrance examination, the psychological demands can be significant. Expectations, performance pressure and the weight of previous investments can make the journey particularly challenging.</p>
+            <p><strong>Chartered Accountancy</strong></p>
+            <p>For CA students navigating multiple examination levels, demanding study schedules, practical training, repeated attempts and the uncertainty of a prolonged qualification journey. Balancing professional training, personal life and examination preparation brings its own set of challenges.</p>
+            <p><strong>MBA and Management Entrances</strong></p>
+            <p>For CAT and other MBA entrance aspirants, including working professionals considering a career transition. There can be pressure to make the right career move, manage preparation alongside work and navigate uncertainty around professional growth and future opportunities.</p>
+            <p><strong>Engineering and Undergraduate Entrances</strong></p>
+            <p>For JEE and other engineering entrance aspirants, many of whom are still in their formative years. Academic competition, parental expectations, identity development and the transition from school to higher education can make this an especially demanding phase.</p>
+            <p>Each examination has its own ecosystem, expectations and psychological demands. The challenges of a school student preparing for JEE may look very different from those of a working professional preparing for CAT or someone navigating their fourth civil services attempt.</p>
+            <p>We recognise these differences and believe psychological support should account for them.</p>
+            <p><strong>Wherever you are in your preparation journey, there's space to understand yourself, build your psychological resources and navigate the road ahead.</strong></p>
+          `
+        }
+      };
+
+      const modal = document.getElementById("aspirant-article-modal");
+      const titleEl = document.getElementById("aspirant-modal-title");
+      const subtitleEl = document.getElementById("aspirant-modal-subtitle");
+      const contentEl = document.getElementById("aspirant-modal-content");
+      const closeBtn = modal && modal.querySelector(".aspirant-modal-close");
+
+      function openArticle(id) {
+        const article = ARTICLES[id];
+        if (!article || !modal) return;
+        titleEl.textContent = article.title;
+        subtitleEl.textContent = article.subtitle;
+        contentEl.innerHTML = article.html;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        const body = modal.querySelector(".aspirant-modal-body");
+        if (body) body.scrollTop = 0;
+      }
+
+      function closeArticle() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-aspirant-article]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openArticle(btn.getAttribute("data-aspirant-article"));
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeArticle);
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeArticle();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeArticle();
+      });
+    })();
+  </script>
 </body>
 </html>
