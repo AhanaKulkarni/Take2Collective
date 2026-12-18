@@ -601,21 +601,21 @@
               <strong>The Unspoken Emotional World of Aspirants</strong>
               <span>There's more to competitive examination preparation than what meets the eye.</span>
             </div>
-            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+            <span class="button button-outline" style="flex-shrink:0;padding:9px 18px;font-size:14px;">Read More &rarr;</span>
           </button>
           <button type="button" class="aspirants-article-row" data-aspirant-article="working-with-mental-health-professional" style="width:100%;text-align:left;cursor:pointer;font:inherit;">
             <div>
               <strong>What Can Working With a Mental Health Professional Look Like?</strong>
               <span>Support isn't just for when things get difficult. It's also about building the capacity to do better.</span>
             </div>
-            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+            <span class="button button-outline" style="flex-shrink:0;padding:9px 18px;font-size:14px;">Read More &rarr;</span>
           </button>
           <button type="button" class="aspirants-article-row" data-aspirant-article="who-is-aspirants-corner-for" style="width:100%;text-align:left;cursor:pointer;font:inherit;">
             <div>
               <strong>Who Is Aspirants Corner For?</strong>
               <span>Different examinations. Different demands. A shared need for psychological support.</span>
             </div>
-            <span class="story-link-btn" style="flex-shrink:0;">Read More &rarr;</span>
+            <span class="button button-outline" style="flex-shrink:0;padding:9px 18px;font-size:14px;">Read More &rarr;</span>
           </button>
         </div>
       </div>
@@ -771,11 +771,50 @@
       margin-bottom: 8px;
       color: #29291F;
     }
+    .aspirants-articles-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
     .aspirants-article-row {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+      height: 100%;
+      padding: 28px;
+      background: #F8EFDF;
+      border: 1px solid #E8DCC5;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(41, 41, 31, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .aspirants-article-row:hover {
+      transform: translateY(-2px);
+      border-color: #C58B45;
+      box-shadow: 0 10px 26px rgba(41, 41, 31, 0.08);
+    }
+    .aspirants-article-row strong {
+      display: block;
+      font-family: var(--serif-display, Georgia, serif);
+      font-size: clamp(20px, 1.8vw, 24px);
+      font-weight: 500;
+      line-height: 1.25;
+      color: #34452B;
+      margin: 0 0 10px;
+    }
+    .aspirants-article-row > div > span {
+      display: block;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #6D6657;
+    }
+    @media (max-width: 1024px) {
+      .aspirants-articles-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media (max-width: 767px) {
       .aspirant-modal-backdrop { padding: 10px; }
@@ -786,7 +825,13 @@
       }
       .aspirant-modal-body { padding: 28px 20px 24px; }
       .aspirant-modal-close { top: 10px; right: 10px; }
-      .aspirants-article-row { flex-direction: column; align-items: flex-start; }
+      .aspirants-articles-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .aspirants-article-row {
+        padding: 22px;
+      }
     }
   </style>
 
