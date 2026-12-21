@@ -2,13 +2,13 @@ const fs = require('fs');
 const path = require('path');
 
 const COLLECTIONS = {
-  english_notes: {
-    id: 'english_notes',
+  english_notes_perspectives: {
+    id: 'english_notes_perspectives',
     label: 'English – Notes & Perspectives',
     language: 'en'
   },
-  marathi_notes: {
-    id: 'marathi_notes',
+  marathi_notes_perspectives: {
+    id: 'marathi_notes_perspectives',
     label: 'मराठी – Notes & Perspectives',
     language: 'mr'
   },
@@ -31,7 +31,7 @@ function seedArticles() {
       slug: 'october-2026-english',
       title: 'October at Take 2 | A Few Beginnings',
       subtitle: 'October 2026 English Newsletter',
-      collection: 'english_notes',
+      collection: 'english_notes_perspectives',
       type: 'newsletter',
       issueNumber: '',
       author: 'Prachiti',
@@ -53,7 +53,7 @@ function seedArticles() {
       slug: 'myth-20s',
       title: 'The Myth of Having It All Figured Out in Your 20s: A Lifespan Perspective',
       subtitle: 'Thoughts of the Therapist',
-      collection: 'english_notes',
+      collection: 'english_notes_perspectives',
       type: 'article',
       issueNumber: '',
       author: 'Prachiti',
@@ -75,7 +75,7 @@ function seedArticles() {
       slug: 'knowing-changing',
       title: "When You Know What Needs to Change, But Can't Seem to Change It!",
       subtitle: 'Thoughts of the Therapist',
-      collection: 'english_notes',
+      collection: 'english_notes_perspectives',
       type: 'article',
       issueNumber: '',
       author: 'Prachiti',
@@ -97,7 +97,7 @@ function seedArticles() {
       slug: 'beyond-being-okay',
       title: 'Beyond Being Okay: What Does It Mean to Flourish?',
       subtitle: 'Thoughts of the Therapist',
-      collection: 'english_notes',
+      collection: 'english_notes_perspectives',
       type: 'article',
       issueNumber: '',
       author: 'Prachiti',
@@ -119,7 +119,7 @@ function seedArticles() {
       slug: 'october-2026-marathi',
       title: 'ऑक्टोबर २०२६ - न्यूजलेटर (मराठी आवृत्ती)',
       subtitle: 'ऑक्टोबर २०२६ मराठी आवृत्ती',
-      collection: 'marathi_notes',
+      collection: 'marathi_notes_perspectives',
       type: 'newsletter',
       issueNumber: '',
       author: 'Prachiti',
@@ -163,7 +163,7 @@ function seedArticles() {
       slug: 'two-kinds-of-exhaustion',
       title: 'Two Kinds of Exhaustion',
       subtitle: 'Effort vs Overwhelm',
-      collection: 'english_notes',
+      collection: 'english_notes_perspectives',
       type: 'article',
       issueNumber: '',
       author: 'Prachiti',
@@ -185,13 +185,15 @@ function seedArticles() {
 
 function normalizeArticle(art) {
   let collection = art.collection;
+  if (collection === 'english_notes') collection = 'english_notes_perspectives';
+  if (collection === 'marathi_notes') collection = 'marathi_notes_perspectives';
   if (!collection || !COLLECTIONS[collection]) {
     if (art.id === 'art_viskatlele_1' || (art.category && art.category.includes('विस्कटलेलं'))) {
       collection = 'viskatlele_savartana';
     } else if (art.language === 'mr') {
-      collection = 'marathi_notes';
+      collection = 'marathi_notes_perspectives';
     } else {
-      collection = 'english_notes';
+      collection = 'english_notes_perspectives';
     }
   }
   const type = art.type === 'newsletter' || (art.pdfUrl && !art.contentHtml) || String(art.url || '').endsWith('.pdf')
@@ -219,8 +221,8 @@ function migrateArticles(existingList) {
       a.status = 'draft';
       changed = true;
     }
-    if (a.id === 'art_oct_mr' && a.collection !== 'marathi_notes') {
-      a.collection = 'marathi_notes';
+    if (a.id === 'art_oct_mr' && a.collection !== 'marathi_notes_perspectives') {
+      a.collection = 'marathi_notes_perspectives';
       a.subtitle = 'ऑक्टोबर २०२६ मराठी आवृत्ती';
       changed = true;
     }
@@ -327,7 +329,7 @@ async function recordArticleEvent({ type, slug, visitorId, language, collection,
   const dayKey = now.toISOString().slice(0, 10);
 
   const matchedArticle = store.articles.find(a => a.slug === cleanSlug);
-  const resolvedCollection = collection || (matchedArticle ? matchedArticle.collection : (language === 'mr' ? 'marathi_notes' : 'english_notes'));
+  const resolvedCollection = collection || (matchedArticle ? matchedArticle.collection : (language === 'mr' ? 'marathi_notes_perspectives' : 'english_notes_perspectives'));
   const resolvedLang = COLLECTIONS[resolvedCollection] ? COLLECTIONS[resolvedCollection].language : (language === 'mr' ? 'mr' : 'en');
 
   if (type === 'view') {
@@ -465,7 +467,7 @@ function saveArticle(payload) {
 
   const collection = COLLECTIONS[payload.collection]
     ? payload.collection
-    : (payload.language === 'mr' ? 'marathi_notes' : 'english_notes');
+    : (payload.language === 'mr' ? 'marathi_notes_perspectives' : 'english_notes_perspectives');
   const language = COLLECTIONS[collection].language;
   const type = payload.type === 'newsletter' ? 'newsletter' : 'article';
 
@@ -580,8 +582,8 @@ function getAnalyticsSummary() {
   });
 
   const byCollection = {
-    english_notes: { id: 'english_notes', label: COLLECTIONS.english_notes.label, views: 0, reads: 0, articles: 0 },
-    marathi_notes: { id: 'marathi_notes', label: COLLECTIONS.marathi_notes.label, views: 0, reads: 0, articles: 0 },
+    english_notes_perspectives: { id: 'english_notes_perspectives', label: COLLECTIONS.english_notes_perspectives.label, views: 0, reads: 0, articles: 0 },
+    marathi_notes_perspectives: { id: 'marathi_notes_perspectives', label: COLLECTIONS.marathi_notes_perspectives.label, views: 0, reads: 0, articles: 0 },
     viskatlele_savartana: { id: 'viskatlele_savartana', label: COLLECTIONS.viskatlele_savartana.label, views: 0, reads: 0, articles: 0 }
   };
 
@@ -591,7 +593,7 @@ function getAnalyticsSummary() {
 
   views.forEach(v => {
     if (!byArticle[v.slug]) {
-      const col = v.collection || (v.language === 'mr' ? 'marathi_notes' : 'english_notes');
+      const col = v.collection || (v.language === 'mr' ? 'marathi_notes_perspectives' : 'english_notes_perspectives');
       byArticle[v.slug] = { slug: v.slug, title: v.slug, collection: col, type: 'article', language: v.language || 'en', status: 'published', publishedAt: '', views: 0, uniqueVisitors: new Set(), reads: 0 };
     }
     byArticle[v.slug].views += 1;
@@ -602,7 +604,7 @@ function getAnalyticsSummary() {
 
   reads.forEach(r => {
     if (!byArticle[r.slug]) {
-      const col = r.collection || (r.language === 'mr' ? 'marathi_notes' : 'english_notes');
+      const col = r.collection || (r.language === 'mr' ? 'marathi_notes_perspectives' : 'english_notes_perspectives');
       byArticle[r.slug] = { slug: r.slug, title: r.slug, collection: col, type: 'article', language: r.language || 'en', status: 'published', publishedAt: '', views: 0, uniqueVisitors: new Set(), reads: 0 };
     }
     byArticle[r.slug].reads += 1;

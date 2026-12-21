@@ -153,8 +153,8 @@
                 <div class="admin-field">
                   <label for="editCollection">Publication Collection *</label>
                   <select id="editCollection">
-                    <option value="english_notes">English – Notes &amp; Perspectives</option>
-                    <option value="marathi_notes">मराठी – Notes &amp; Perspectives</option>
+                    <option value="english_notes_perspectives">English – Notes &amp; Perspectives</option>
+                    <option value="marathi_notes_perspectives">मराठी – Notes &amp; Perspectives</option>
                     <option value="viskatlele_savartana">विस्कटलेलं सावरताना</option>
                   </select>
                 </div>
@@ -247,15 +247,15 @@
         <section id="tab-articles" class="admin-tab-panel" hidden>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">All Articles &amp; Newsletters</h2>
-            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes">+ Create New Article</button>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes_perspectives">+ Create New Article</button>
           </div>
           <div class="admin-card">
             <div class="admin-filter-bar">
               <input type="search" id="filterSearch" placeholder="Search by title..." style="min-width:200px;flex:1;">
               <select id="filterCollection">
                 <option value="">All Collections</option>
-                <option value="english_notes">English – Notes &amp; Perspectives</option>
-                <option value="marathi_notes">मराठी – Notes &amp; Perspectives</option>
+                <option value="english_notes_perspectives">English – Notes &amp; Perspectives</option>
+                <option value="marathi_notes_perspectives">मराठी – Notes &amp; Perspectives</option>
                 <option value="viskatlele_savartana">विस्कटलेलं सावरताना</option>
               </select>
               <select id="filterStatus">
@@ -284,7 +284,7 @@
         <section id="tab-english" class="admin-tab-panel" hidden>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">English – Notes &amp; Perspectives</h2>
-            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes">+ Add English Entry</button>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes_perspectives">+ Add English Entry</button>
           </div>
           <div class="admin-card">
             <div style="overflow-x: auto;">
@@ -300,7 +300,7 @@
         <section id="tab-marathi" class="admin-tab-panel" hidden>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">मराठी – Notes &amp; Perspectives</h2>
-            <button type="button" class="button button-primary admin-btn-sm" data-new-for="marathi_notes">+ Add Marathi Newsletter</button>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="marathi_notes_perspectives">+ Add Marathi Newsletter</button>
           </div>
           <div class="admin-card">
             <div style="overflow-x: auto;">
@@ -401,8 +401,8 @@
   <script>
   (function () {
     const COLLECTION_LABELS = {
-      english_notes: 'English – Notes & Perspectives',
-      marathi_notes: 'मराठी – Notes & Perspectives',
+      english_notes_perspectives: 'English – Notes & Perspectives',
+      marathi_notes_perspectives: 'मराठी – Notes & Perspectives',
       viskatlele_savartana: 'विस्कटलेलं सावरताना'
     };
 
@@ -472,8 +472,8 @@
         switchTab('editor');
       });
     });
-    document.getElementById('quickNewArticleBtn').addEventListener('click', () => { resetEditor('english_notes'); switchTab('editor'); });
-    document.getElementById('topCreateBtn').addEventListener('click', () => { resetEditor('english_notes'); switchTab('editor'); });
+    document.getElementById('quickNewArticleBtn').addEventListener('click', () => { resetEditor('english_notes_perspectives'); switchTab('editor'); });
+    document.getElementById('topCreateBtn').addEventListener('click', () => { resetEditor('english_notes_perspectives'); switchTab('editor'); });
     document.getElementById('newArticleBtn').addEventListener('click', () => resetEditor(document.getElementById('editCollection').value));
 
     const collectionSelect = document.getElementById('editCollection');
@@ -500,8 +500,8 @@
     function resetEditor(col) {
       document.getElementById('editorHeading').textContent = 'Create New Article / Newsletter';
       document.getElementById('editArticleId').value = '';
-      document.getElementById('editCollection').value = col || 'english_notes';
-      document.getElementById('editType').value = col === 'marathi_notes' ? 'newsletter' : 'article';
+      document.getElementById('editCollection').value = col || 'english_notes_perspectives';
+      document.getElementById('editType').value = col === 'marathi_notes_perspectives' ? 'newsletter' : 'article';
       document.getElementById('editIssueNumber').value = '';
       document.getElementById('editTitle').value = '';
       document.getElementById('editSubtitle').value = '';
@@ -521,7 +521,7 @@
     function editArticleIntoForm(art) {
       document.getElementById('editorHeading').textContent = `Edit: ${art.title}`;
       document.getElementById('editArticleId').value = art.id;
-      document.getElementById('editCollection').value = art.collection || 'english_notes';
+      document.getElementById('editCollection').value = art.collection || 'english_notes_perspectives';
       document.getElementById('editType').value = art.type || 'article';
       document.getElementById('editIssueNumber').value = art.issueNumber || '';
       document.getElementById('editTitle').value = art.title || '';
@@ -870,8 +870,8 @@
         const d = await artRes.json();
         cachedArticles = d.articles || [];
         applyAllFilters();
-        renderRows(document.querySelector('#englishArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'english_notes'), 'col');
-        renderRows(document.querySelector('#marathiArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'marathi_notes'), 'col');
+        renderRows(document.querySelector('#englishArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'english_notes_perspectives'), 'col');
+        renderRows(document.querySelector('#marathiArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'marathi_notes_perspectives'), 'col');
         renderRows(document.querySelector('#viskatleleArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'viskatlele_savartana'), 'viskatlele');
       }
 

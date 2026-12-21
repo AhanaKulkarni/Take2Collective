@@ -74,11 +74,11 @@
           <h2>English – Notes &amp; Perspectives</h2>
           <p class="newsletter-section-sub">Monthly newsletters, essays, and reflections from Take2 Collective.</p>
         </div>
-        <div class="newsletter-archive-grid" id="grid-english_notes">
+        <div class="newsletter-archive-grid" id="grid-english_notes_perspectives">
           <article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">Loading published English editions&hellip;</p></article>
         </div>
         <div class="collection-view-all-row">
-          <button type="button" class="button button-outline" id="viewAll-english_notes" data-collection-toggle="english_notes" hidden>View All English Editions &rarr;</button>
+          <button type="button" class="button button-outline" id="viewAll-english_notes_perspectives" data-collection-toggle="english_notes_perspectives" hidden>View All English Editions &rarr;</button>
         </div>
       </div>
     </section>
@@ -91,11 +91,11 @@
           <h2>मराठी – Notes &amp; Perspectives</h2>
           <p class="newsletter-section-sub">Take 2 Collective चे नियमित मराठी न्यूजलेटर अंक.</p>
         </div>
-        <div class="newsletter-archive-grid" id="grid-marathi_notes">
+        <div class="newsletter-archive-grid" id="grid-marathi_notes_perspectives">
           <article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">मराठी अंक लोड होत आहेत&hellip;</p></article>
         </div>
         <div class="collection-view-all-row">
-          <button type="button" class="button button-outline" id="viewAll-marathi_notes" data-collection-toggle="marathi_notes" hidden>सर्व मराठी आवृत्त्या &rarr;</button>
+          <button type="button" class="button button-outline" id="viewAll-marathi_notes_perspectives" data-collection-toggle="marathi_notes_perspectives" hidden>सर्व मराठी आवृत्त्या &rarr;</button>
         </div>
       </div>
     </section>
@@ -193,11 +193,11 @@
   <script>
   (function () {
     const PREVIEW_LIMIT = 4;
-    const expanded = { english_notes: false, marathi_notes: false, viskatlele_savartana: false };
-    const allByCol = { english_notes: [], marathi_notes: [], viskatlele_savartana: [] };
+    const expanded = { english_notes_perspectives: false, marathi_notes_perspectives: false, viskatlele_savartana: false };
+    const allByCol = { english_notes_perspectives: [], marathi_notes_perspectives: [], viskatlele_savartana: [] };
     const LABELS = {
-      english_notes: { more: 'View All English Editions →', less: 'Show Latest 4 ←' },
-      marathi_notes: { more: 'सर्व मराठी आवृत्त्या →', less: 'अलीकडील ४ दाखवा ←' },
+      english_notes_perspectives: { more: 'View All English Editions →', less: 'Show Latest 4 ←' },
+      marathi_notes_perspectives: { more: 'सर्व मराठी आवृत्त्या →', less: 'अलीकडील ४ दाखवा ←' },
       viskatlele_savartana: { more: 'सर्व लेख →', less: 'अलीकडील ४ दाखवा ←' }
     };
 
@@ -279,7 +279,7 @@
       .then(data => {
         if (!data || !data.ok || !Array.isArray(data.articles)) return;
         data.articles.forEach(art => {
-          const key = allByCol[art.collection] ? art.collection : (art.language === 'mr' ? 'marathi_notes' : 'english_notes');
+          const key = allByCol[art.collection] ? art.collection : (art.language === 'mr' ? 'marathi_notes_perspectives' : 'english_notes_perspectives');
           allByCol[key].push(art);
         });
         Object.keys(allByCol).forEach(colId => {
