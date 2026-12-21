@@ -1,3 +1,4 @@
+const { getAdminSession } = require('../_lib/auth');
 const { recordArticleEvent } = require('../_lib/store');
 
 module.exports = async function handler(req, res) {
@@ -16,11 +17,16 @@ module.exports = async function handler(req, res) {
     res.statusCode = 400;
     return res.end(JSON.stringify({ ok: false, error: 'Missing article slug.' }));
   }
+  if (getAdminSession(req)) {
+    res.statusCode = 200;
+    return res.end(JSON.stringify({ ok: true, recorded: false, reason: 'admin_session' }));
+  }
   const result = await recordArticleEvent({
     type: 'read',
     slug,
     visitorId: body.visitorId || 'anon',
     language: body.language || 'en',
+    collection: body.collection || '',
     durationMs: body.durationMs || 0,
     scrollDepth: body.scrollDepth || 0,
     userAgent: req.headers ? req.headers['user-agent'] : ''

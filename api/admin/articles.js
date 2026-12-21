@@ -17,12 +17,13 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === 'POST' || req.method === 'PUT') {
-    if (!body || !body.title) {
+    const isUpdate = Boolean(body && body.id);
+    if (!body || (!isUpdate && !body.title)) {
       res.statusCode = 400;
       return res.end(JSON.stringify({ ok: false, error: 'Article title is required.' }));
     }
     const article = saveArticle(body);
-    res.statusCode = req.method === 'POST' && !body.id ? 201 : 200;
+    res.statusCode = req.method === 'POST' && !isUpdate ? 201 : 200;
     return res.end(JSON.stringify({ ok: true, article }));
   }
 

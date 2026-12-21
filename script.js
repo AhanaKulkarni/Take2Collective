@@ -834,38 +834,7 @@
       }
     }
 
-    // Load dynamically published CMS articles into newsletter.html
-    const enGrid = document.querySelector('#english-newsletter .newsletter-archive-grid');
-    const mrGrid = document.querySelector('#marathi-newsletter .newsletter-archive-grid');
-    if (enGrid || mrGrid) {
-      fetch('/api/articles/public')
-        .then(r => r.json())
-        .then(data => {
-          if (!data || !data.ok || !Array.isArray(data.articles)) return;
-          data.articles.forEach(art => {
-            if (art.builtin) return;
-            const targetGrid = art.language === 'mr' ? mrGrid : enGrid;
-            if (!targetGrid) return;
-            const item = document.createElement('article');
-            item.className = 'newsletter-preview-item';
-            item.innerHTML = `
-              <div class="newsletter-preview-meta">
-                <span class="newsletter-preview-date">${art.publishedAt || ''}</span>
-                <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-                <span class="newsletter-lang-tag">${art.category || ''}</span>
-              </div>
-              ${art.coverImageUrl ? `<img src="${art.coverImageUrl}" alt="${art.title}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:14px;">` : ''}
-              <h3><a href="${art.url}">${art.title}</a></h3>
-              ${art.excerpt ? `<p class="newsletter-preview-excerpt">${art.excerpt}</p>` : ''}
-              <div class="newsletter-preview-actions">
-                <a class="button button-primary" href="${art.url}">Read Article &rarr;</a>
-              </div>
-            `;
-            targetGrid.prepend(item);
-          });
-        })
-        .catch(() => {});
-    }
+    // Dynamic 3-collection archive loading is handled directly by newsletter.html
 
     function buildShareUrl(relPath) {
       if (!relPath) return window.location.href;

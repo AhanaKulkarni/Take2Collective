@@ -1,4 +1,4 @@
-const { requireAdmin } = require('../_lib/auth');
+const { requireAdmin, getAdminSession } = require('../_lib/auth');
 const { getArticleViews, incrementArticleViews } = require('../_lib/store');
 
 module.exports = async function handler(req, res) {
@@ -33,9 +33,14 @@ module.exports = async function handler(req, res) {
         res.statusCode = 400;
         return res.end(JSON.stringify({ ok: false, error: 'Missing article slug.' }));
       }
+      if (getAdminSession(req)) {
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ ok: true, slug, skipped: 'admin_session' }));
+      }
       await incrementArticleViews(slug, {
         visitorId: body && body.visitorId ? body.visitorId : 'anon',
         language: body && body.language ? body.language : 'en',
+        collection: body && body.collection ? body.collection : '',
         userAgent: req.headers ? req.headers['user-agent'] : ''
       });
       res.statusCode = 200;

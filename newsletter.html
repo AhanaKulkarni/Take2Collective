@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#344C35">
-  <title>Notes &amp; Perspectives | Take2 Collective</title>
-  <meta name="description" content="Thoughts, reflections and ideas on navigating life with greater awareness from Take2 Collective.">
+  <title>Notes &amp; Perspectives | Newsletter | Take2 Collective</title>
+  <meta name="description" content="Thoughts, reflections and monthly editions from Take2 Collective in English and Marathi, including the विस्कटलेलं सावरताना series.">
   <link rel="icon" type="image/png" href="assets/ref-brand-leaf.png">
   <link rel="stylesheet" href="styles.css?v=5.0">
+  <style>
+    .collection-view-all-row { margin-top: 24px; display: flex; justify-content: flex-start; }
+    .newsletter-cover-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--border-soft); }
+    .newsletter-issue-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E6EAD8; color: #34452B; margin-bottom: 8px; }
+  </style>
 </head>
 <body>
   <div class="scroll-progress-line" id="scrollProgressLine" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Take 2 Collective home">
         Take<span class="brand-mark">2</span><span>Collective</span>
         <img class="brand-leaf" src="assets/ref-brand-leaf.png" alt="" width="26" height="17" aria-hidden="true">
       </a>
-
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="index.html" data-i18n="nav.home">Home</a>
         <a href="therapy.html" data-i18n="nav.therapy">Therapy</a>
@@ -30,12 +33,10 @@
         <a href="newsletter.html" aria-current="page" data-i18n="nav.newsletter">Newsletter</a>
         <a href="testimonials.html" data-i18n="nav.testimonials">Testimonials</a>
       </nav>
-
       <div class="header-actions">
         <button type="button" class="lang-toggle-btn" data-i18n="lang.toggle" aria-label="Switch to Marathi">मराठी</button>
         <a class="nav-cta" href="connect.html" data-i18n="nav.cta">Connect</a>
       </div>
-
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
@@ -53,127 +54,65 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="page-hero" style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-soft); padding: clamp(56px, 6.5vw, 84px) 0 clamp(40px, 5vw, 56px); position: relative; overflow: hidden;">
+    <section class="page-hero" style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-soft); padding: clamp(56px, 6.5vw, 88px) 0 clamp(38px, 5vw, 56px); position: relative; overflow: hidden;">
       <img class="page-fairy-lights page-fairy-lights-left" src="assets/hero-fairy-light-left.png" alt="" width="409" height="311" aria-hidden="true">
       <img class="page-fairy-lights page-fairy-lights-right" src="assets/hero-fairy-light-right.png" alt="" width="410" height="333" aria-hidden="true">
-
-      <div class="wrap centered-heading reveal-on-scroll" style="position: relative; z-index: 2;">
-        <span class="eyebrow">NEWSLETTER &amp; ARTICLE LIBRARY</span>
-        <h1 style="font-size: clamp(36px, 4.4vw, 56px); margin: 10px 0 14px;">Notes &amp; Perspectives</h1>
-        <p class="lead" style="max-width: 640px; margin: 0 auto 24px;">
+      <div class="wrap" style="text-align: center; max-width: 780px; margin: 0 auto; position: relative; z-index: 2;">
+        <span class="eyebrow reveal-on-scroll" style="color: var(--terracotta);">TAKE2 PUBLICATIONS</span>
+        <h1 class="reveal-on-scroll" style="font-size: clamp(36px, 4.5vw, 56px); margin: 12px 0 14px;">Notes &amp; Perspectives</h1>
+        <p class="reveal-on-scroll" style="font-size: clamp(16px, 1.5vw, 19px); color: var(--text-secondary); margin: 0 auto; line-height: 1.65;">
           Thoughts, reflections and ideas on navigating life with greater awareness.
         </p>
-        <div class="button-row" style="justify-content: center;">
-          <a class="button button-primary" href="#articles">Read Latest Note &darr;</a>
-          <a class="button button-outline" href="#newsletter-subscribe">Subscribe</a>
-        </div>
       </div>
     </section>
 
-    <!-- English Newsletter & Articles Archive -->
+    <!-- Collection 1: English – Notes & Perspectives -->
     <section class="section" id="english-newsletter" style="background: var(--bg-primary); border-bottom: 1px solid var(--border-soft);">
       <div class="wrap">
         <div class="newsletter-section-head reveal-on-scroll">
           <span class="eyebrow" style="color: var(--terracotta);">ENGLISH EDITION &middot; NOTES &amp; PERSPECTIVES</span>
-          <h2>English Newsletters &amp; Reflections</h2>
+          <h2>English – Notes &amp; Perspectives</h2>
           <p class="newsletter-section-sub">Monthly newsletters, essays, and reflections from Take2 Collective.</p>
         </div>
-
-        <div class="newsletter-archive-grid">
-          <article class="newsletter-preview-item reveal-on-scroll">
-            <div class="newsletter-preview-meta">
-              <span class="newsletter-preview-date">October 2026</span>
-              <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-              <span class="newsletter-lang-tag">English Newsletter</span>
-            </div>
-            <h3>
-              <a href="assets/newsletter-october-2026-english.pdf" target="_blank" rel="noopener noreferrer">October at Take 2 | A Few Beginnings</a>
-            </h3>
-            <p class="newsletter-preview-excerpt">
-              The birth of Take 2 Collective, October Brain Health workshops, and the launch of Movement Lab.
-            </p>
-            <div class="newsletter-preview-actions">
-              <a class="button button-primary" href="assets/newsletter-october-2026-english.pdf" target="_blank" rel="noopener noreferrer">Read Newsletter &rarr;</a>
-              <a class="button button-outline" href="assets/newsletter-october-2026-english.pdf" download="Take2Collective-October-2026-English.pdf">Download PDF &darr;</a>
-            </div>
-          </article>
-
-          <article class="newsletter-preview-item reveal-on-scroll">
-            <div class="newsletter-preview-meta">
-              <span class="newsletter-preview-date">Thoughts of the Therapist</span>
-              <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-              <span class="newsletter-lang-tag">3-minute read</span>
-            </div>
-            <h3>
-              <a href="therapy.html?article=myth-20s">The Myth of Having It All Figured Out in Your 20s: A Lifespan Perspective</a>
-            </h3>
-            <div class="newsletter-preview-actions">
-              <a class="button button-primary" href="therapy.html?article=myth-20s">Read Article &rarr;</a>
-              <button type="button" class="button button-outline share-copy-btn" data-share-path="therapy.html?article=myth-20s">Share Link</button>
-            </div>
-          </article>
-
-          <article class="newsletter-preview-item reveal-on-scroll">
-            <div class="newsletter-preview-meta">
-              <span class="newsletter-preview-date">Thoughts of the Therapist</span>
-              <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-              <span class="newsletter-lang-tag">3-minute read</span>
-            </div>
-            <h3>
-              <a href="therapy.html?article=knowing-changing">When You Know What Needs to Change, But Can&rsquo;t Seem to Change It!</a>
-            </h3>
-            <div class="newsletter-preview-actions">
-              <a class="button button-primary" href="therapy.html?article=knowing-changing">Read Article &rarr;</a>
-              <button type="button" class="button button-outline share-copy-btn" data-share-path="therapy.html?article=knowing-changing">Share Link</button>
-            </div>
-          </article>
-
-          <article class="newsletter-preview-item reveal-on-scroll">
-            <div class="newsletter-preview-meta">
-              <span class="newsletter-preview-date">Thoughts of the Therapist</span>
-              <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-              <span class="newsletter-lang-tag">3-minute read</span>
-            </div>
-            <h3>
-              <a href="therapy.html?article=beyond-being-okay">Beyond Being Okay: What Does It Mean to Flourish?</a>
-            </h3>
-            <div class="newsletter-preview-actions">
-              <a class="button button-primary" href="therapy.html?article=beyond-being-okay">Read Article &rarr;</a>
-              <button type="button" class="button button-outline share-copy-btn" data-share-path="therapy.html?article=beyond-being-okay">Share Link</button>
-            </div>
-          </article>
+        <div class="newsletter-archive-grid" id="grid-english_notes">
+          <article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">Loading published English editions&hellip;</p></article>
+        </div>
+        <div class="collection-view-all-row">
+          <button type="button" class="button button-outline" id="viewAll-english_notes" data-collection-toggle="english_notes" hidden>View All English Editions &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- Marathi Newsletter Archive (Viskatlele Savartana Series) -->
+    <!-- Collection 2: मराठी – Notes & Perspectives -->
     <section class="section" id="marathi-newsletter" lang="mr" style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-soft);">
       <div class="wrap">
         <div class="newsletter-section-head reveal-on-scroll">
-          <span class="eyebrow" style="color: var(--terracotta);">मराठी आवृत्ती &middot; MARATHI ARCHIVE</span>
-          <h2>Viskatlele Savartana Series</h2>
-          <p class="newsletter-section-sub">दर महिन्याला प्रकाशित होणारे मराठी अंक आणि विचार.</p>
+          <span class="eyebrow" style="color: var(--terracotta);">मराठी आवृत्ती &middot; MARATHI NEWSLETTERS</span>
+          <h2>मराठी – Notes &amp; Perspectives</h2>
+          <p class="newsletter-section-sub">Take 2 Collective चे नियमित मराठी न्यूजलेटर अंक.</p>
         </div>
+        <div class="newsletter-archive-grid" id="grid-marathi_notes">
+          <article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">मराठी अंक लोड होत आहेत&hellip;</p></article>
+        </div>
+        <div class="collection-view-all-row">
+          <button type="button" class="button button-outline" id="viewAll-marathi_notes" data-collection-toggle="marathi_notes" hidden>सर्व मराठी आवृत्त्या &rarr;</button>
+        </div>
+      </div>
+    </section>
 
-        <div class="newsletter-archive-grid">
-          <article class="newsletter-preview-item reveal-on-scroll">
-            <div class="newsletter-preview-meta">
-              <span class="newsletter-preview-date">ऑक्टोबर २०२६</span>
-              <span class="newsletter-preview-sep" aria-hidden="true">&middot;</span>
-              <span class="newsletter-lang-tag">मराठी आवृत्ती</span>
-            </div>
-            <h3>
-              <a href="assets/newsletter-october-2026-marathi.pdf" target="_blank" rel="noopener noreferrer">ऑक्टोबर २०२६ - न्यूजलेटर (मराठी आवृत्ती)</a>
-            </h3>
-            <p class="newsletter-preview-excerpt">
-              Take 2 Collective ची सुरुवात, ऑक्टोबरमधील कार्यशाळा आणि Movement Lab उपक्रमाची झलक.
-            </p>
-            <div class="newsletter-preview-actions">
-              <a class="button button-primary" href="assets/newsletter-october-2026-marathi.pdf" target="_blank" rel="noopener noreferrer">Read Newsletter &rarr;</a>
-              <a class="button button-outline" href="assets/newsletter-october-2026-marathi.pdf" download="Take2Collective-October-2026-Marathi.pdf">Download PDF &darr;</a>
-            </div>
-          </article>
+    <!-- Collection 3: विस्कटलेलं सावरताना -->
+    <section class="section" id="viskatlele-newsletter" lang="mr" style="background: var(--bg-primary); border-bottom: 1px solid var(--border-soft);">
+      <div class="wrap">
+        <div class="newsletter-section-head reveal-on-scroll">
+          <span class="eyebrow" style="color: var(--terracotta);">मासिक मराठी लेखमाला &middot; MONTHLY SERIES</span>
+          <h2>विस्कटलेलं सावरताना</h2>
+          <p class="newsletter-section-sub">दर महिन्याला प्रकाशित होणारी स्वतंत्र मराठी लेखमाला.</p>
+        </div>
+        <div class="newsletter-archive-grid" id="grid-viskatlele_savartana">
+          <article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">लेखमाला लोड होत आहे&hellip;</p></article>
+        </div>
+        <div class="collection-view-all-row">
+          <button type="button" class="button button-outline" id="viewAll-viskatlele_savartana" data-collection-toggle="viskatlele_savartana" hidden>सर्व लेख &rarr;</button>
         </div>
       </div>
     </section>
@@ -185,31 +124,31 @@
           <span class="eyebrow" style="color: var(--terracotta);">STAY CONNECTED</span>
           <h2>Subscribe to Notes &amp; Perspectives</h2>
           <img class="testimonials-leaf-divider" src="assets/ref-leaf-divider.png" alt="" width="160" height="14" aria-hidden="true" style="margin-bottom: 14px;">
-          <p class="newsletter-subscribe-lead">
-            Receive new reflections and thoughtful pieces directly in your inbox.
+          <p style="font-size: 15px; color: var(--text-secondary); max-width: 540px; margin: 0 auto 24px; line-height: 1.65;">
+            Receive new notes, reflections, and updates in your preferred language.
           </p>
-
-          <form class="take2-api-subscribe-form" data-source="newsletter-page" novalidate>
+          <form class="newsletter-sub-form take2-newsletter-form" method="POST">
             <div class="newsletter-form-grid">
               <label class="newsletter-field">
-                <span>Name <em>(optional)</em></span>
+                <span>Name (optional)</span>
                 <input type="text" name="name" autocomplete="name" placeholder="Your name">
               </label>
               <label class="newsletter-field">
-                <span>Email address</span>
-                <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+                <span>Email address *</span>
+                <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              </label>
+              <label class="newsletter-field">
+                <span>Preferred edition</span>
+                <select name="edition">
+                  <option value="english">English</option>
+                  <option value="marathi">Marathi (मराठी)</option>
+                  <option value="both">Both English &amp; Marathi</option>
+                </select>
               </label>
             </div>
-
-            <label class="newsletter-consent-row">
-              <input type="checkbox" name="consent" checked required>
-              <span>I agree to receive occasional reflections and updates from Take2 Collective. You can unsubscribe at any time.</span>
-            </label>
-
-            <div class="newsletter-submit-row">
-              <button type="submit" class="button button-primary">Subscribe</button>
+            <div style="margin-top: 20px; text-align: center;">
+              <button type="submit" class="button button-primary">Subscribe to Notes &amp; Perspectives &rarr;</button>
             </div>
-
             <p class="newsletter-form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -217,17 +156,17 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
-        <div>
+        <div class="footer-brand-col">
           <a class="brand" href="index.html">Take<span class="brand-mark">2</span><span>Collective</span></a>
-          <p>Creating spaces for intentional living, with psychology at heart.</p>
+          <p>Spaces, experiences and resources for navigating the many dimensions of adult life.</p>
+          <p style="font-size: 13px; margin-top: 10px; opacity: 0.75;">Online: Pan-India &amp; Global Diaspora<br>In-person: Mumbai</p>
         </div>
-
-        <div class="footer-links">
-          <strong>Explore</strong>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
           <a href="therapy.html">Therapy</a>
           <a href="aspirants.html">Aspirants</a>
           <a href="projects.html">Projects</a>
@@ -235,22 +174,14 @@
           <a href="newsletter.html">Newsletter</a>
           <a href="testimonials.html">Testimonials</a>
         </div>
-
-        <div class="footer-links">
-          <strong>Connect</strong>
-          <a href="connect.html">Get in touch</a>
-          <a href="https://forms.gle/K35eiPrayfF6hj1S9" target="_blank" rel="noopener noreferrer">Therapy Inquiry Form</a>
-          <a href="https://www.linkedin.com/in/prachitimhatre1503" target="_blank" rel="noopener noreferrer">Prachiti on LinkedIn</a>
-        </div>
-
-        <div class="footer-links">
-          <strong>Community &amp; Editions</strong>
-          <span>English Monthly Newsletter</span>
-          <span>मराठी मासिक आवृत्ती</span>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://forms.gle/K35eiPrayfF6hj1S9" target="_blank" rel="noopener noreferrer">Therapy Inquiry</a>
+          <a href="mailto:connectwithprachiti@gmail.com">connectwithprachiti@gmail.com</a>
+          <a href="https://instagram.com/take2.collective" target="_blank" rel="noopener noreferrer">Instagram</a>
           <span>YouTube (Eng + मराठी)</span>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>© 2026 Take2 Collective</span>
         <span>Psychological support rooted in awareness, agency and wellbeing.</span>
@@ -259,5 +190,105 @@
   </footer>
 
   <script src="script.js?v=5.0"></script>
+  <script>
+  (function () {
+    const PREVIEW_LIMIT = 4;
+    const expanded = { english_notes: false, marathi_notes: false, viskatlele_savartana: false };
+    const allByCol = { english_notes: [], marathi_notes: [], viskatlele_savartana: [] };
+    const LABELS = {
+      english_notes: { more: 'View All English Editions →', less: 'Show Latest 4 ←' },
+      marathi_notes: { more: 'सर्व मराठी आवृत्त्या →', less: 'अलीकडील ४ दाखवा ←' },
+      viskatlele_savartana: { more: 'सर्व लेख →', less: 'अलीकडील ४ दाखवा ←' }
+    };
+
+    const focusCol = new URLSearchParams(window.location.search).get('collection');
+    if (focusCol && expanded.hasOwnProperty(focusCol)) {
+      expanded[focusCol] = true;
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function renderCard(art) {
+      const readHref = art.url || (art.pdfUrl ? art.pdfUrl : `article.html?slug=${encodeURIComponent(art.slug)}`);
+      const isExternalPdf = readHref.endsWith('.pdf') || readHref.includes('/api/images?id=');
+      const primaryLabel = art.type === 'newsletter' ? 'Read Newsletter →' : 'Read Article →';
+      const targetAttr = isExternalPdf ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `
+        <article class="newsletter-preview-item">
+          <div class="newsletter-preview-meta">
+            <span class="newsletter-preview-date">${esc(art.publishedAt || '')}</span>
+            ${art.category ? `<span class="newsletter-preview-sep" aria-hidden="true">&middot;</span><span class="newsletter-lang-tag">${esc(art.category)}</span>` : ''}
+          </div>
+          ${art.issueNumber ? `<span class="newsletter-issue-badge">${esc(art.issueNumber)}</span>` : ''}
+          ${art.coverImageUrl ? `<img class="newsletter-cover-img" src="${esc(art.coverImageUrl)}" alt="${esc(art.title)}" loading="lazy">` : ''}
+          <h3><a href="${esc(readHref)}"${targetAttr}>${esc(art.title)}</a></h3>
+          ${art.excerpt ? `<p class="newsletter-preview-excerpt">${esc(art.excerpt)}</p>` : ''}
+          <div class="newsletter-preview-actions">
+            <a class="button button-primary" href="${esc(readHref)}"${targetAttr}>${primaryLabel}</a>
+            ${art.pdfUrl
+              ? `<a class="button button-outline" href="${esc(art.pdfUrl)}" download>Download PDF &darr;</a>`
+              : `<button type="button" class="button button-outline share-copy-btn" data-share-path="${esc(readHref)}">Share Link</button>`}
+          </div>
+        </article>`;
+    }
+
+    function renderCollection(colId) {
+      const grid = document.getElementById(`grid-${colId}`);
+      const btn = document.getElementById(`viewAll-${colId}`);
+      if (!grid) return;
+      const list = allByCol[colId] || [];
+      if (!list.length) {
+        grid.innerHTML = `<article class="newsletter-preview-item"><p style="color:var(--text-secondary);margin:0;">No published editions in this collection yet.</p></article>`;
+        if (btn) btn.hidden = true;
+        return;
+      }
+      const shown = expanded[colId] ? list : list.slice(0, PREVIEW_LIMIT);
+      grid.innerHTML = shown.map(renderCard).join('');
+      if (btn) {
+        if (list.length > PREVIEW_LIMIT) {
+          btn.hidden = false;
+          btn.textContent = expanded[colId] ? LABELS[colId].less : `${LABELS[colId].more.replace(' →', '')} (${list.length}) →`;
+        } else {
+          btn.hidden = true;
+        }
+      }
+      grid.querySelectorAll('.share-copy-btn').forEach(copyBtn => {
+        copyBtn.addEventListener('click', async () => {
+          const rel = copyBtn.getAttribute('data-share-path');
+          const url = new URL(rel, window.location.origin + '/').href;
+          try { await navigator.clipboard.writeText(url); } catch {}
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = 'Link Copied';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-collection-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const colId = btn.getAttribute('data-collection-toggle');
+        expanded[colId] = !expanded[colId];
+        renderCollection(colId);
+      });
+    });
+
+    fetch('/api/articles/public')
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.ok || !Array.isArray(data.articles)) return;
+        data.articles.forEach(art => {
+          const key = allByCol[art.collection] ? art.collection : (art.language === 'mr' ? 'marathi_notes' : 'english_notes');
+          allByCol[key].push(art);
+        });
+        Object.keys(allByCol).forEach(colId => {
+          allByCol[colId].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+          renderCollection(colId);
+        });
+      })
+      .catch(() => {});
+  })();
+  </script>
 </body>
 </html>

@@ -52,9 +52,10 @@
       <img class="page-fairy-lights page-fairy-lights-left" src="assets/hero-fairy-light-left.png" alt="" width="409" height="311" aria-hidden="true">
       <img class="page-fairy-lights page-fairy-lights-right" src="assets/hero-fairy-light-right.png" alt="" width="410" height="333" aria-hidden="true">
       <div class="wrap article-header-wrap reveal-on-scroll" style="position: relative; z-index: 2;">
-        <a class="article-back-link" href="newsletter.html">&larr; Back to Notes &amp; Perspectives</a>
+        <a class="article-back-link" id="dynBackLink" href="newsletter.html">&larr; Back to Notes &amp; Perspectives</a>
         <span class="eyebrow" id="dynArticleCategory" style="color: var(--terracotta); display: block; margin-top: 14px;">NOTES &amp; PERSPECTIVES</span>
         <h1 class="article-title" id="dynArticleTitle">Loading article&hellip;</h1>
+        <p id="dynArticleSubtitle" style="font-style:italic;color:var(--text-secondary);margin:8px 0 0;"></p>
         <div class="article-byline-row" id="dynArticleMeta"></div>
       </div>
     </section>
@@ -63,6 +64,7 @@
       <div class="wrap">
         <article class="article-body-container" id="dynArticleBody">
           <div id="dynArticleCoverWrap"></div>
+          <div id="dynArticlePdfWrap" style="margin-bottom: 18px;"></div>
           <div id="dynArticleContent"></div>
 
           <div class="article-share-bar" aria-label="Share this article">
@@ -92,34 +94,56 @@
   <script src="script.js?v=5.0"></script>
   <script>
   (async function () {
+    const COLLECTION_LABELS = {
+      english_notes: 'English – Notes & Perspectives',
+      marathi_notes: 'मराठी – Notes & Perspectives',
+      viskatlele_savartana: 'विस्कटलेलं सावरताना'
+    };
     const slug = new URLSearchParams(window.location.search).get('slug');
     const titleEl = document.getElementById('dynArticleTitle');
+    const subEl = document.getElementById('dynArticleSubtitle');
     const catEl = document.getElementById('dynArticleCategory');
     const metaEl = document.getElementById('dynArticleMeta');
+    const backEl = document.getElementById('dynBackLink');
     const coverEl = document.getElementById('dynArticleCoverWrap');
+    const pdfEl = document.getElementById('dynArticlePdfWrap');
     const contentEl = document.getElementById('dynArticleContent');
-    if (!slug) {
-      titleEl.textContent = 'Article not found';
-      return;
-    }
+
+    if (!slug) { titleEl.textContent = 'Article not found'; return; }
     try {
       const res = await fetch(`/api/articles/public?slug=${encodeURIComponent(slug)}`);
-      if (!res.ok) {
-        titleEl.textContent = 'This article is unavailable or unpublished.';
-        return;
-      }
+      if (!res.ok) { titleEl.textContent = 'This article is unavailable or unpublished.'; return; }
       const data = await res.json();
       const art = data.article;
       document.title = `${art.title} | Take2 Collective`;
-      catEl.textContent = art.category || 'Notes & Perspectives';
+      if (art.language === 'mr') document.documentElement.lang = 'mr';
+      const colLabel = COLLECTION_LABELS[art.collection] || art.category || 'Notes & Perspectives';
+      catEl.textContent = art.issueNumber ? `${colLabel} · ${art.issueNumber}` : colLabel;
+      backEl.href = `newsletter.html?collection=${encodeURIComponent(art.collection || 'english_notes')}`;
+      backEl.textContent = `← Back to ${colLabel}`;
       titleEl.textContent = art.title;
-      metaEl.textContent = `By Prachiti · ${art.publishedAt || ''}`;
+      subEl.textContent = art.subtitle || '';
+      metaEl.textContent = `By ${art.author || 'Prachiti'} · ${art.publishedAt || ''}`;
       if (art.coverImageUrl) {
-        coverEl.innerHTML = `<img src="${art.coverImageUrl}" alt="${art.title}" style="width:100%;height:auto;border-radius:16px;margin-bottom:24px;">`;
+        const img = document.createElement('img');
+        img.src = art.coverImageUrl;
+        img.alt = art.title;
+        img.style.cssText = 'width:100%;height:auto;border-radius:16px;margin-bottom:24px;';
+        coverEl.appendChild(img);
+      }
+      if (art.pdfUrl) {
+        pdfEl.innerHTML = `<a class="button button-primary" href="${art.pdfUrl}" target="_blank" rel="noopener noreferrer">Open PDF &rarr;</a> <a class="button button-outline" href="${art.pdfUrl}" download>Download PDF &darr;</a>`;
       }
       contentEl.innerHTML = art.contentHtml || `<p>${art.excerpt || ''}</p>`;
-      document.getElementById('main').setAttribute('data-article-slug', art.slug);
-      document.getElementById('main').setAttribute('data-article-lang', art.language || 'en');
+
+      const pageUrl = encodeURIComponent(window.location.href);
+      const shareText = encodeURIComponent(`${art.title} — Take2 Collective`);
+      const wa = document.querySelector('.share-whatsapp-btn');
+      const em = document.querySelector('.share-email-btn');
+      const li = document.querySelector('.share-linkedin-btn');
+      if (wa) wa.href = `https://wa.me/?text=${shareText}%20${pageUrl}`;
+      if (em) em.href = `mailto:?subject=${shareText}&body=${pageUrl}`;
+      if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
 
       const visitorId = sessionStorage.getItem('take2_vid') || (() => {
         const v = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -129,8 +153,29 @@
       fetch('/api/articles/view', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: art.slug, visitorId, language: art.language || 'en' })
+        body: JSON.stringify({ slug: art.slug, visitorId, language: art.language || 'en', collection: art.collection })
       }).catch(() => {});
+
+      const startTime = Date.now();
+      let maxScroll = 0;
+      let readSent = false;
+      const checkRead = () => {
+        if (readSent) return;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.round((window.scrollY / docH) * 100);
+        if (pct > maxScroll) maxScroll = pct;
+        const elapsed = Date.now() - startTime;
+        if (elapsed >= 15000 && maxScroll >= 50) {
+          readSent = true;
+          fetch('/api/articles/read', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slug: art.slug, visitorId, language: art.language || 'en', collection: art.collection, durationMs: elapsed, scrollDepth: maxScroll })
+          }).catch(() => {});
+        }
+      };
+      window.addEventListener('scroll', checkRead, { passive: true });
+      setTimeout(checkRead, 15500);
     } catch {
       titleEl.textContent = 'Unable to load article.';
     }

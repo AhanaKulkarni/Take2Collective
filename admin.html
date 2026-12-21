@@ -10,37 +10,61 @@
   <link rel="stylesheet" href="styles.css?v=5.0">
   <style>
     .admin-shell { min-height: 100vh; background: var(--bg-primary, #FBF6EA); color: var(--text-primary, #29291F); }
-    .admin-login-wrap { max-width: 440px; margin: 72px auto; padding: 34px; background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 22px; }
-    .admin-login-wrap h1 { font-family: var(--serif-display); color: var(--forest-green); margin: 8px 0 10px; font-size: 32px; }
-    .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; background: #F4EBD6; border-bottom: 1px solid #E8DCC5; }
-    .admin-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 68px); }
+    .admin-login-wrap { max-width: 440px; margin: 72px auto; padding: 34px; background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 22px; box-shadow: 0 12px 32px rgba(41,41,31,0.06); }
+    .admin-login-wrap h1 { font-family: var(--serif-display); color: var(--forest-green); margin: 8px 0 10px; font-size: 30px; }
+    .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; background: #F4EBD6; border-bottom: 1px solid #E8DCC5; position: sticky; top: 0; z-index: 20; }
+    .admin-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: calc(100vh - 68px); }
     .admin-sidebar { background: #F4EBD6; border-right: 1px solid #E8DCC5; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
-    .admin-nav-btn { text-align: left; background: transparent; border: none; padding: 10px 14px; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 600; color: var(--forest-green); cursor: pointer; }
+    .admin-nav-btn { text-align: left; background: transparent; border: none; padding: 10px 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--forest-green); cursor: pointer; line-height: 1.35; }
     .admin-nav-btn.is-active, .admin-nav-btn:hover { background: #E6EAD8; }
-    .admin-main { padding: clamp(20px, 3vw, 36px); min-width: 0; }
-    .admin-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 28px; }
-    .admin-kpi-card { background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 16px; padding: 18px; }
-    .admin-kpi-card span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); margin-bottom: 6px; }
-    .admin-kpi-card strong { font-family: var(--serif-display); font-size: 30px; color: var(--forest-green); }
+    .admin-main { padding: clamp(18px, 2.8vw, 34px); min-width: 0; }
+    .admin-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0 24px; }
+    .admin-kpi-card { background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 16px; padding: 16px 18px; }
+    .admin-kpi-card span { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--terracotta); margin-bottom: 6px; }
+    .admin-kpi-card strong { font-family: var(--serif-display); font-size: 28px; color: var(--forest-green); }
     .admin-card { background: #F8EFDF; border: 1px solid #E8DCC5; border-radius: 18px; padding: 22px; margin-bottom: 22px; }
-    .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .admin-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 12px; }
     .admin-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .admin-field label { font-size: 13px; font-weight: 600; color: var(--forest-green); }
-    .admin-field input, .admin-field select, .admin-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #DCCBAA; border-radius: 10px; background: #FFF; font-family: inherit; font-size: 14.5px; }
-    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .admin-field input, .admin-field select, .admin-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #DCCBAA; border-radius: 10px; background: #FFF; font-family: inherit; font-size: 14.5px; color: #29291F; }
+    .admin-field textarea { resize: vertical; line-height: 1.6; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .admin-toolbar button { padding: 6px 10px; border: 1px solid #DCCBAA; background: #FBF6EA; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--forest-green); }
-    .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .admin-table th, .admin-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E8DCC5; vertical-align: top; }
-    .admin-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E6EAD8; color: var(--forest-green); }
+    .admin-toolbar button:hover { background: #E6EAD8; }
+    .admin-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .admin-filter-bar input, .admin-filter-bar select { padding: 8px 12px; border: 1px solid #DCCBAA; border-radius: 10px; background: #FFF; font-size: 13.5px; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .admin-table th, .admin-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #E8DCC5; vertical-align: top; }
+    .admin-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--terracotta); white-space: nowrap; }
+    .admin-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #E6EAD8; color: var(--forest-green); white-space: nowrap; }
     .admin-badge.draft { background: #F4E3D7; color: #8c4a27; }
     .admin-badge.archived { background: #E8DCC5; color: #5b5446; }
-    .admin-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+    .admin-badge.col { background: #F1EBDD; color: #34452B; border: 1px solid #DCCBAA; }
+    .admin-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
     .admin-img-card { background: #FFF; border: 1px solid #E8DCC5; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .admin-img-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; }
+    .admin-img-card img { width: 100%; height: 128px; object-fit: cover; border-radius: 10px; }
+    .admin-pdf-chip { width: 100%; height: 128px; border-radius: 10px; background: #F4EBD6; border: 1px dashed #C58B45; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #34452B; font-weight: 600; font-size: 13px; }
+    .admin-upload-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+    .admin-cover-preview { max-width: 240px; max-height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid #E8DCC5; margin-top: 6px; }
+    .admin-list { list-style: none; padding: 0; margin: 0; }
+    .admin-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E8DCC5; font-size: 14px; }
+    .admin-list li:last-child { border-bottom: none; }
+    .admin-btn-sm { padding: 4px 10px !important; font-size: 12px !important; }
+    @media (max-width: 1024px) {
+      .admin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-two-col { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .admin-layout { grid-template-columns: 1fr; }
       .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #E8DCC5; }
-      .admin-kpi-grid, .admin-form-grid { grid-template-columns: 1fr; }
+      .admin-nav-btn { white-space: nowrap; }
+      .admin-form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .admin-kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .admin-card { padding: 16px; }
+      .admin-login-wrap { margin: 32px 14px; padding: 24px; }
     }
   </style>
 </head>
@@ -51,9 +75,13 @@
       <span class="eyebrow" style="color: var(--terracotta);">PRIVATE STUDIO</span>
       <h1>Take 2 Collective Admin</h1>
       <p style="font-size: 14.5px; color: var(--text-secondary); margin: 0 0 20px;">
-        Sign in to manage articles, English &amp; Marathi newsletters, images, and real readership analytics.
+        Sign in to manage English &amp; Marathi newsletters, विस्कटलेलं सावरताना, media uploads, and real readership analytics.
       </p>
       <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminEmail">Administrator Email</label>
+          <input type="email" id="adminEmail" required autocomplete="username" placeholder="connectwithprachiti@gmail.com">
+        </div>
         <div class="admin-field">
           <label for="adminPassword">Administrator Password</label>
           <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Enter password">
@@ -71,42 +99,51 @@
         <a class="brand" href="index.html">Take<span class="brand-mark">2</span><span>Collective</span></a>
         <span class="admin-badge">CMS &amp; Analytics</span>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <a class="button button-outline" href="newsletter.html" target="_blank" rel="noopener noreferrer" style="padding: 7px 14px; font-size: 13px;">View Public Newsletter &nearr;</a>
-        <button type="button" class="button button-outline" id="adminLogoutBtn" style="padding: 7px 14px; font-size: 13px;">Logout</button>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="button button-primary admin-btn-sm" id="topCreateBtn">+ Create New Article</button>
+        <a class="button button-outline admin-btn-sm" href="newsletter.html" target="_blank" rel="noopener noreferrer">Public Newsletter &nearr;</a>
+        <button type="button" class="button button-outline admin-btn-sm" id="adminLogoutBtn">Logout</button>
       </div>
     </header>
 
     <div class="admin-layout">
       <aside class="admin-sidebar" aria-label="Admin sections">
         <button type="button" class="admin-nav-btn is-active" data-tab="overview">Overview</button>
-        <button type="button" class="admin-nav-btn" data-tab="articles">Articles &amp; Editor</button>
-        <button type="button" class="admin-nav-btn" data-tab="english">English Newsletter</button>
-        <button type="button" class="admin-nav-btn" data-tab="marathi">Marathi Newsletter</button>
-        <button type="button" class="admin-nav-btn" data-tab="images">Image Library</button>
+        <button type="button" class="admin-nav-btn" data-tab="english">English – Notes &amp; Perspectives</button>
+        <button type="button" class="admin-nav-btn" data-tab="marathi">मराठी – Notes &amp; Perspectives</button>
+        <button type="button" class="admin-nav-btn" data-tab="viskatlele">विस्कटलेलं सावरताना</button>
+        <button type="button" class="admin-nav-btn" data-tab="articles">All Articles &amp; Newsletters</button>
+        <button type="button" class="admin-nav-btn" data-tab="editor">+ Create / Edit Article</button>
+        <button type="button" class="admin-nav-btn" data-tab="images">Media Library (Images &amp; PDFs)</button>
         <button type="button" class="admin-nav-btn" data-tab="analytics">Analytics</button>
       </aside>
 
       <main class="admin-main">
         <!-- Overview -->
         <section id="tab-overview" class="admin-tab-panel">
-          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Overview</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">Dashboard Overview</h2>
+            <button type="button" class="button button-primary" id="quickNewArticleBtn">+ Create New Article</button>
+          </div>
           <div class="admin-kpi-grid" id="overviewKpis"></div>
-          <div class="admin-card">
-            <h3 style="margin-top: 0; font-family: var(--serif);">Quick Actions</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <button type="button" class="button button-primary" id="quickNewArticleBtn">+ Write New Article</button>
-              <button type="button" class="button button-outline" data-jump-tab="images">Upload Images</button>
-              <button type="button" class="button button-outline" data-jump-tab="analytics">Inspect Readership Analytics</button>
+
+          <div class="admin-two-col">
+            <div class="admin-card">
+              <h3 style="margin-top: 0; font-family: var(--serif-display); color: var(--forest-green);">Most Viewed Articles</h3>
+              <ul class="admin-list" id="overviewMostViewed"></ul>
+            </div>
+            <div class="admin-card">
+              <h3 style="margin-top: 0; font-family: var(--serif-display); color: var(--forest-green);">Recent Publishing Activity</h3>
+              <ul class="admin-list" id="overviewRecentActivity"></ul>
             </div>
           </div>
         </section>
 
-        <!-- Articles & Editor -->
-        <section id="tab-articles" class="admin-tab-panel" hidden>
+        <!-- Editor -->
+        <section id="tab-editor" class="admin-tab-panel" hidden>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">Articles &amp; Editor</h2>
-            <button type="button" class="button button-primary" id="newArticleBtn">+ New Article</button>
+            <h2 id="editorHeading" style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">Create New Article / Newsletter</h2>
+            <button type="button" class="button button-outline" id="newArticleBtn">Clear Form</button>
           </div>
 
           <div class="admin-card">
@@ -114,66 +151,128 @@
               <input type="hidden" id="editArticleId">
               <div class="admin-form-grid">
                 <div class="admin-field">
-                  <label for="editTitle">Title</label>
-                  <input type="text" id="editTitle" required placeholder="Article title">
+                  <label for="editCollection">Publication Collection *</label>
+                  <select id="editCollection">
+                    <option value="english_notes">English – Notes &amp; Perspectives</option>
+                    <option value="marathi_notes">मराठी – Notes &amp; Perspectives</option>
+                    <option value="viskatlele_savartana">विस्कटलेलं सावरताना</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="editType">Entry Type</label>
+                  <select id="editType">
+                    <option value="article">Article</option>
+                    <option value="newsletter">Newsletter Edition</option>
+                  </select>
+                </div>
+                <div class="admin-field" id="issueNumberWrap" hidden>
+                  <label for="editIssueNumber">पुष्प क्रमांक (Issue Number)</label>
+                  <input type="text" id="editIssueNumber" placeholder="उदा. पुष्प क्र. २">
+                </div>
+                <div class="admin-field">
+                  <label for="editTitle">Title *</label>
+                  <input type="text" id="editTitle" required placeholder="Article or newsletter title">
                 </div>
                 <div class="admin-field">
                   <label for="editSubtitle">Subtitle</label>
                   <input type="text" id="editSubtitle" placeholder="Optional subtitle">
                 </div>
                 <div class="admin-field">
-                  <label for="editLanguage">Language</label>
-                  <select id="editLanguage">
-                    <option value="en">English</option>
-                    <option value="mr">Marathi (मराठी)</option>
-                  </select>
+                  <label for="editCategory">Category Label</label>
+                  <input type="text" id="editCategory" placeholder="e.g. Notes &amp; Perspectives">
                 </div>
                 <div class="admin-field">
-                  <label for="editCategory">Category</label>
-                  <input type="text" id="editCategory" placeholder="e.g. Notes &amp; Perspectives">
+                  <label for="editAuthor">Author Name</label>
+                  <input type="text" id="editAuthor" value="Prachiti" placeholder="Prachiti">
                 </div>
                 <div class="admin-field">
                   <label for="editDate">Publication Date</label>
                   <input type="date" id="editDate">
                 </div>
+              </div>
+
+              <div class="admin-form-grid">
                 <div class="admin-field">
-                  <label for="editCoverUrl">Cover Image URL (optional)</label>
+                  <label for="editCoverUrl">Cover Image</label>
                   <input type="text" id="editCoverUrl" placeholder="/api/images?id=... or upload below">
+                  <div class="admin-upload-inline">
+                    <input type="file" id="directCoverUpload" accept="image/*" style="max-width:240px;">
+                    <button type="button" class="button button-outline admin-btn-sm" id="removeCoverBtn">Remove</button>
+                  </div>
+                  <img id="coverPreviewImg" class="admin-cover-preview" alt="Cover preview" hidden>
+                </div>
+                <div class="admin-field">
+                  <label for="editPdfUrl">Newsletter PDF (optional)</label>
+                  <input type="text" id="editPdfUrl" placeholder="assets/...pdf or upload below">
+                  <div class="admin-upload-inline">
+                    <input type="file" id="directPdfUpload" accept="application/pdf" style="max-width:240px;">
+                    <button type="button" class="button button-outline admin-btn-sm" id="removePdfBtn">Remove</button>
+                  </div>
+                  <p id="pdfUploadStatus" style="font-size:12.5px;margin:4px 0 0;color:var(--text-secondary);"></p>
                 </div>
               </div>
 
               <div class="admin-field">
-                <label for="editExcerpt">Short Excerpt</label>
-                <textarea id="editExcerpt" rows="2" placeholder="Brief 1-2 line preview shown in the archive"></textarea>
+                <label for="editExcerpt">Short Description / Excerpt</label>
+                <textarea id="editExcerpt" rows="2" placeholder="Brief 1–2 line summary shown on the Newsletter page"></textarea>
               </div>
 
               <div class="admin-field">
-                <label for="editContent">Article Content (HTML or plain paragraphs)</label>
+                <label for="editContent">Article Content (supports English &amp; मराठी Unicode/Devanagari)</label>
                 <div class="admin-toolbar">
-                  <button type="button" data-insert="&lt;h3&gt;Heading&lt;/h3&gt;">+ Heading</button>
+                  <button type="button" data-wrap="h2">H2</button>
+                  <button type="button" data-wrap="h3">H3</button>
+                  <button type="button" data-wrap="strong"><strong>B</strong></button>
+                  <button type="button" data-wrap="em"><em>I</em></button>
                   <button type="button" data-insert="&lt;p&gt;Paragraph text&lt;/p&gt;">+ Paragraph</button>
-                  <button type="button" data-insert="&lt;ul&gt;&lt;li&gt;Point 1&lt;/li&gt;&lt;/ul&gt;">+ List</button>
+                  <button type="button" data-insert="&lt;ul&gt;&#10;  &lt;li&gt;Point 1&lt;/li&gt;&#10;  &lt;li&gt;Point 2&lt;/li&gt;&#10;&lt;/ul&gt;">+ Bullet List</button>
+                  <button type="button" data-insert="&lt;ol&gt;&#10;  &lt;li&gt;Step 1&lt;/li&gt;&#10;  &lt;li&gt;Step 2&lt;/li&gt;&#10;&lt;/ol&gt;">+ Numbered List</button>
                   <button type="button" data-insert="&lt;a href=&quot;https://&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Link text&lt;/a&gt;">+ Link</button>
-                  <button type="button" id="insertLibraryImageBtn">+ Insert Uploaded Image</button>
+                  <button type="button" id="insertLibraryImageBtn">+ Insert Image</button>
                 </div>
-                <textarea id="editContent" rows="10" placeholder="Write your article content here..."></textarea>
+                <textarea id="editContent" rows="12" placeholder="Write or paste your full English or Marathi article here..."></textarea>
               </div>
 
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <button type="button" class="button button-outline" id="previewArticleBtn">Preview</button>
                 <button type="button" class="button button-outline" id="saveDraftBtn">Save as Draft</button>
-                <button type="button" class="button button-primary" id="publishArticleBtn">Publish Article</button>
+                <button type="button" class="button button-primary" id="publishArticleBtn">Publish Now</button>
               </div>
-              <p id="editorStatusMsg" style="font-size: 13.5px; margin: 12px 0 0;"></p>
+              <p id="editorStatusMsg" style="font-size: 13.5px; margin: 12px 0 0; font-weight: 600;"></p>
             </form>
           </div>
+        </section>
 
+        <!-- All Articles & Newsletters -->
+        <section id="tab-articles" class="admin-tab-panel" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">All Articles &amp; Newsletters</h2>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes">+ Create New Article</button>
+          </div>
           <div class="admin-card">
-            <h3 style="margin-top: 0; font-family: var(--serif);">All Articles</h3>
+            <div class="admin-filter-bar">
+              <input type="search" id="filterSearch" placeholder="Search by title..." style="min-width:200px;flex:1;">
+              <select id="filterCollection">
+                <option value="">All Collections</option>
+                <option value="english_notes">English – Notes &amp; Perspectives</option>
+                <option value="marathi_notes">मराठी – Notes &amp; Perspectives</option>
+                <option value="viskatlele_savartana">विस्कटलेलं सावरताना</option>
+              </select>
+              <select id="filterStatus">
+                <option value="">All Statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archived</option>
+              </select>
+              <select id="filterSort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
             <div style="overflow-x: auto;">
               <table class="admin-table" id="articlesTable">
                 <thead>
-                  <tr><th>Title</th><th>Language</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                  <tr><th>Title</th><th>Collection</th><th>Type</th><th>Date</th><th>Status</th><th>Views</th><th>Actions</th></tr>
                 </thead>
                 <tbody></tbody>
               </table>
@@ -181,45 +280,67 @@
           </div>
         </section>
 
-        <!-- English Newsletter -->
+        <!-- English Collection -->
         <section id="tab-english" class="admin-tab-panel" hidden>
-          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">English Newsletter Collection</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">English – Notes &amp; Perspectives</h2>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="english_notes">+ Add English Entry</button>
+          </div>
           <div class="admin-card">
             <div style="overflow-x: auto;">
               <table class="admin-table" id="englishArticlesTable">
-                <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- Marathi Newsletter -->
+        <!-- Marathi Notes Collection -->
         <section id="tab-marathi" class="admin-tab-panel" hidden>
-          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Marathi Newsletter Collection (Viskatlele Savartana Series)</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">मराठी – Notes &amp; Perspectives</h2>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="marathi_notes">+ Add Marathi Newsletter</button>
+          </div>
           <div class="admin-card">
             <div style="overflow-x: auto;">
               <table class="admin-table" id="marathiArticlesTable">
-                <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- Image Library -->
+        <!-- Viskatlele Savartana Collection -->
+        <section id="tab-viskatlele" class="admin-tab-panel" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">विस्कटलेलं सावरताना</h2>
+            <button type="button" class="button button-primary admin-btn-sm" data-new-for="viskatlele_savartana">+ नवीन लेख जोडा</button>
+          </div>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="viskatleleArticlesTable">
+                <thead><tr><th>Title</th><th>पुष्प</th><th>Date</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Media Library -->
         <section id="tab-images" class="admin-tab-panel" hidden>
-          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Persistent Image Library</h2>
+          <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Media Library (Images &amp; PDFs)</h2>
           <div class="admin-card">
             <form id="imageUploadForm">
               <div class="admin-form-grid">
                 <div class="admin-field">
-                  <label for="imageFileInput">Choose Image</label>
-                  <input type="file" id="imageFileInput" accept="image/*" required>
+                  <label for="imageFileInput">Choose Image or PDF (max ~8 MB)</label>
+                  <input type="file" id="imageFileInput" accept="image/*,application/pdf" required>
                 </div>
                 <div class="admin-field">
-                  <label for="imageAltInput">Image Description / Alt Text</label>
-                  <input type="text" id="imageAltInput" placeholder="Describe the image for accessibility">
+                  <label for="imageAltInput">Description / Alt Text</label>
+                  <input type="text" id="imageAltInput" placeholder="Describe the image or newsletter PDF">
                 </div>
               </div>
               <button type="submit" class="button button-primary">Upload to Library</button>
@@ -232,15 +353,33 @@
         <!-- Analytics -->
         <section id="tab-analytics" class="admin-tab-panel" hidden>
           <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin-top: 0;">Real Readership Analytics</h2>
-          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 18px;">
-            Calculated strictly from recorded server events. Qualified reads require &ge; 15 seconds active visibility and &ge; 50% scroll depth (once per visitor per day).
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+            Strictly recorded from real public server events. Views are deduplicated per visitor within 30 minutes. Admin previews are excluded. Qualified reads require &ge; 15s active time and &ge; 50% scroll depth.
           </p>
           <div class="admin-kpi-grid" id="analyticsKpis"></div>
+
+          <div class="admin-two-col">
+            <div class="admin-card">
+              <h3 style="margin-top: 0; font-family: var(--serif-display); color: var(--forest-green);">Readership by Collection</h3>
+              <table class="admin-table" id="collectionAnalyticsTable">
+                <thead><tr><th>Collection</th><th>Items</th><th>Views</th><th>Qualified Reads</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="admin-card">
+              <h3 style="margin-top: 0; font-family: var(--serif-display); color: var(--forest-green);">Views Over Time (Monthly)</h3>
+              <table class="admin-table" id="monthlyTrendsTable">
+                <thead><tr><th>Month</th><th>Views</th><th>Qualified Reads</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="admin-card">
-            <h3 style="margin-top: 0; font-family: var(--serif);">Individual Article Performance</h3>
+            <h3 style="margin-top: 0; font-family: var(--serif-display); color: var(--forest-green);">Individual Article Performance</h3>
             <div style="overflow-x: auto;">
               <table class="admin-table" id="analyticsArticlesTable">
-                <thead><tr><th>Article</th><th>Language</th><th>Views</th><th>Unique Visitors</th><th>Qualified Reads</th><th>Read-Through Rate</th></tr></thead>
+                <thead><tr><th>Article</th><th>Collection</th><th>Views</th><th>Unique Readers</th><th>Qualified Reads</th><th>Read-Through</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -255,18 +394,30 @@
     <div class="modal-backdrop"></div>
     <div class="lightbox-panel" style="background: #FBF6EA; max-width: min(92vw, 760px); max-height: 88vh; overflow: auto; position: relative; z-index: 2;">
       <button type="button" class="modal-close-btn" id="closeAdminPreview" aria-label="Close preview">&times;</button>
-      <div id="adminPreviewBody" style="padding: 16px;"></div>
+      <div id="adminPreviewBody" style="padding: 18px;"></div>
     </div>
   </div>
 
   <script>
   (function () {
+    const COLLECTION_LABELS = {
+      english_notes: 'English – Notes & Perspectives',
+      marathi_notes: 'मराठी – Notes & Perspectives',
+      viskatlele_savartana: 'विस्कटलेलं सावरताना'
+    };
+
     const loginView = document.getElementById('adminLoginView');
     const dashView = document.getElementById('adminDashboardView');
     const loginForm = document.getElementById('adminLoginForm');
     const loginErr = document.getElementById('adminLoginError');
     let cachedArticles = [];
     let cachedImages = [];
+    let cachedAnalytics = null;
+    let viewsMap = {};
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
 
     async function checkSession() {
       try {
@@ -288,11 +439,12 @@
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       loginErr.textContent = '';
+      const email = document.getElementById('adminEmail').value.trim();
       const password = document.getElementById('adminPassword').value;
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ email, password })
       });
       const data = await res.json();
       if (res.ok && data.ok) {
@@ -313,75 +465,196 @@
       document.querySelectorAll('.admin-tab-panel').forEach(p => { p.hidden = p.id !== `tab-${tabName}`; });
     }
 
-    document.querySelectorAll('.admin-nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-new-for]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        resetEditor(btn.getAttribute('data-new-for'));
+        switchTab('editor');
+      });
     });
-    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
-    });
-    document.getElementById('quickNewArticleBtn').addEventListener('click', () => {
-      resetEditor();
-      switchTab('articles');
-    });
-    document.getElementById('newArticleBtn').addEventListener('click', resetEditor);
+    document.getElementById('quickNewArticleBtn').addEventListener('click', () => { resetEditor('english_notes'); switchTab('editor'); });
+    document.getElementById('topCreateBtn').addEventListener('click', () => { resetEditor('english_notes'); switchTab('editor'); });
+    document.getElementById('newArticleBtn').addEventListener('click', () => resetEditor(document.getElementById('editCollection').value));
 
-    function resetEditor() {
+    const collectionSelect = document.getElementById('editCollection');
+    const issueWrap = document.getElementById('issueNumberWrap');
+    function syncCollectionFields() {
+      issueWrap.hidden = collectionSelect.value !== 'viskatlele_savartana';
+    }
+    collectionSelect.addEventListener('change', syncCollectionFields);
+
+    const coverInput = document.getElementById('editCoverUrl');
+    const coverPreview = document.getElementById('coverPreviewImg');
+    function syncCoverPreview() {
+      const val = coverInput.value.trim();
+      if (val) { coverPreview.src = val; coverPreview.hidden = false; }
+      else { coverPreview.removeAttribute('src'); coverPreview.hidden = true; }
+    }
+    coverInput.addEventListener('input', syncCoverPreview);
+    document.getElementById('removeCoverBtn').addEventListener('click', () => { coverInput.value = ''; syncCoverPreview(); });
+    document.getElementById('removePdfBtn').addEventListener('click', () => {
+      document.getElementById('editPdfUrl').value = '';
+      document.getElementById('pdfUploadStatus').textContent = '';
+    });
+
+    function resetEditor(col) {
+      document.getElementById('editorHeading').textContent = 'Create New Article / Newsletter';
       document.getElementById('editArticleId').value = '';
+      document.getElementById('editCollection').value = col || 'english_notes';
+      document.getElementById('editType').value = col === 'marathi_notes' ? 'newsletter' : 'article';
+      document.getElementById('editIssueNumber').value = '';
       document.getElementById('editTitle').value = '';
       document.getElementById('editSubtitle').value = '';
-      document.getElementById('editLanguage').value = 'en';
       document.getElementById('editCategory').value = '';
+      document.getElementById('editAuthor').value = 'Prachiti';
       document.getElementById('editDate').value = new Date().toISOString().slice(0, 10);
       document.getElementById('editCoverUrl').value = '';
+      document.getElementById('editPdfUrl').value = '';
+      document.getElementById('pdfUploadStatus').textContent = '';
       document.getElementById('editExcerpt').value = '';
       document.getElementById('editContent').value = '';
       document.getElementById('editorStatusMsg').textContent = '';
+      syncCollectionFields();
+      syncCoverPreview();
     }
 
+    function editArticleIntoForm(art) {
+      document.getElementById('editorHeading').textContent = `Edit: ${art.title}`;
+      document.getElementById('editArticleId').value = art.id;
+      document.getElementById('editCollection').value = art.collection || 'english_notes';
+      document.getElementById('editType').value = art.type || 'article';
+      document.getElementById('editIssueNumber').value = art.issueNumber || '';
+      document.getElementById('editTitle').value = art.title || '';
+      document.getElementById('editSubtitle').value = art.subtitle || '';
+      document.getElementById('editCategory').value = art.category || '';
+      document.getElementById('editAuthor').value = art.author || 'Prachiti';
+      document.getElementById('editDate').value = art.publishedAt || '';
+      document.getElementById('editCoverUrl').value = art.coverImageUrl || '';
+      document.getElementById('editPdfUrl').value = art.pdfUrl || '';
+      document.getElementById('pdfUploadStatus').textContent = art.pdfUrl ? `Attached PDF: ${art.pdfUrl}` : '';
+      document.getElementById('editExcerpt').value = art.excerpt || '';
+      document.getElementById('editContent').value = art.contentHtml || '';
+      document.getElementById('editorStatusMsg').textContent = '';
+      syncCollectionFields();
+      syncCoverPreview();
+      switchTab('editor');
+    }
+
+    // Editor toolbar formatting
+    document.querySelectorAll('.admin-toolbar button[data-wrap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.getAttribute('data-wrap');
+        const ta = document.getElementById('editContent');
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const selected = ta.value.slice(start, end) || 'Text';
+        const wrapped = `<${tag}>${selected}</${tag}>`;
+        ta.value = ta.value.slice(0, start) + wrapped + ta.value.slice(end);
+        ta.focus();
+      });
+    });
     document.querySelectorAll('.admin-toolbar button[data-insert]').forEach(btn => {
       btn.addEventListener('click', () => {
         const ta = document.getElementById('editContent');
         ta.value += (ta.value ? '\n' : '') + btn.getAttribute('data-insert');
+        ta.focus();
       });
     });
-
     document.getElementById('insertLibraryImageBtn').addEventListener('click', () => {
-      if (!cachedImages.length) {
-        alert('Upload an image in the Image Library tab first.');
+      const imgs = cachedImages.filter(i => String(i.mimeType || '').startsWith('image/'));
+      if (!imgs.length) {
+        alert('Upload an image in the Media Library tab first.');
         return;
       }
-      const img = cachedImages[0];
+      const img = imgs[0];
       const ta = document.getElementById('editContent');
-      ta.value += `\n<figure><img src="${img.url}" alt="${img.altText || img.filename}" style="max-width:100%;height:auto;border-radius:12px;"></figure>`;
+      ta.value += `\n<figure><img src="${img.url}" alt="${esc(img.altText || img.filename)}" style="max-width:100%;height:auto;border-radius:12px;"></figure>`;
+    });
+
+    async function uploadFile(file, altText) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const res = await fetch('/api/admin/images', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                filename: file.name,
+                mimeType: file.type,
+                altText: altText || file.name,
+                dataUrl: reader.result,
+                sizeBytes: file.size
+              })
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) resolve(data.image);
+            else reject(new Error(data.error || 'Upload failed'));
+          } catch (err) { reject(err); }
+        };
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('directCoverUpload').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const img = await uploadFile(file, document.getElementById('editTitle').value || file.name);
+        coverInput.value = img.url;
+        syncCoverPreview();
+        await loadAllData();
+      } catch (err) {
+        alert(err.message);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('directPdfUpload').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const st = document.getElementById('pdfUploadStatus');
+      st.textContent = 'Uploading PDF...';
+      try {
+        const doc = await uploadFile(file, document.getElementById('editTitle').value || file.name);
+        document.getElementById('editPdfUrl').value = doc.url;
+        st.textContent = `Uploaded PDF: ${doc.filename}`;
+        await loadAllData();
+      } catch (err) {
+        st.textContent = err.message;
+      }
+      e.target.value = '';
     });
 
     async function saveArticleWithStatus(status) {
       const statusMsg = document.getElementById('editorStatusMsg');
       const payload = {
         id: document.getElementById('editArticleId').value || undefined,
+        collection: document.getElementById('editCollection').value,
+        type: document.getElementById('editType').value,
+        issueNumber: document.getElementById('editIssueNumber').value.trim(),
         title: document.getElementById('editTitle').value.trim(),
         subtitle: document.getElementById('editSubtitle').value.trim(),
-        language: document.getElementById('editLanguage').value,
         category: document.getElementById('editCategory').value.trim(),
+        author: document.getElementById('editAuthor').value.trim() || 'Prachiti',
         publishedAt: document.getElementById('editDate').value,
         coverImageUrl: document.getElementById('editCoverUrl').value.trim(),
+        pdfUrl: document.getElementById('editPdfUrl').value.trim(),
         excerpt: document.getElementById('editExcerpt').value.trim(),
         contentHtml: document.getElementById('editContent').value,
         status
       };
-      if (!payload.title) {
-        statusMsg.textContent = 'Title is required.';
-        return;
-      }
+      if (!payload.title) { statusMsg.textContent = 'Title is required.'; return; }
       const res = await fetch('/api/admin/articles', {
-        method: 'POST',
+        method: payload.id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (res.ok && data.ok) {
         document.getElementById('editArticleId').value = data.article.id;
-        statusMsg.textContent = status === 'published' ? 'Published! Live on the public archive.' : 'Saved as draft.';
+        statusMsg.textContent = status === 'published' ? 'Published! Now live on the public Newsletter page.' : 'Saved as draft.';
         await loadAllData();
       } else {
         statusMsg.textContent = data.error || 'Error saving article.';
@@ -391,17 +664,35 @@
     document.getElementById('saveDraftBtn').addEventListener('click', () => saveArticleWithStatus('draft'));
     document.getElementById('publishArticleBtn').addEventListener('click', () => saveArticleWithStatus('published'));
 
-    document.getElementById('previewArticleBtn').addEventListener('click', () => {
+    function openPreview(art) {
       const modal = document.getElementById('adminPreviewModal');
       const body = document.getElementById('adminPreviewBody');
-      const title = document.getElementById('editTitle').value || 'Untitled';
-      const cover = document.getElementById('editCoverUrl').value;
-      const content = document.getElementById('editContent').value;
-      body.innerHTML = `<h2 style="font-family:var(--serif-display);color:var(--forest-green);">${title}</h2>` +
-        (cover ? `<img src="${cover}" style="max-width:100%;border-radius:12px;margin:12px 0;">` : '') +
-        `<div>${content}</div>`;
+      body.innerHTML =
+        `<span class="admin-badge col" style="margin-bottom:8px;">${esc(COLLECTION_LABELS[art.collection] || art.collection)}</span>` +
+        (art.issueNumber ? ` <span class="admin-badge">${esc(art.issueNumber)}</span>` : '') +
+        `<h2 style="font-family:var(--serif-display);color:var(--forest-green);margin:10px 0 6px;">${esc(art.title)}</h2>` +
+        (art.subtitle ? `<p style="font-style:italic;color:#6D6657;margin:0 0 12px;">${esc(art.subtitle)}</p>` : '') +
+        `<p style="font-size:13px;color:#6D6657;margin:0 0 14px;">By ${esc(art.author || 'Prachiti')} &middot; ${esc(art.publishedAt || '')}</p>` +
+        (art.coverImageUrl ? `<img src="${esc(art.coverImageUrl)}" style="max-width:100%;border-radius:12px;margin:0 0 16px;">` : '') +
+        (art.pdfUrl ? `<p><a class="button button-outline admin-btn-sm" href="${esc(art.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open PDF &nearr;</a></p>` : '') +
+        `<div>${art.contentHtml || `<p>${esc(art.excerpt || '')}</p>`}</div>`;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
+    }
+
+    document.getElementById('previewArticleBtn').addEventListener('click', () => {
+      openPreview({
+        collection: document.getElementById('editCollection').value,
+        issueNumber: document.getElementById('editIssueNumber').value.trim(),
+        title: document.getElementById('editTitle').value || 'Untitled',
+        subtitle: document.getElementById('editSubtitle').value,
+        author: document.getElementById('editAuthor').value || 'Prachiti',
+        publishedAt: document.getElementById('editDate').value,
+        coverImageUrl: document.getElementById('editCoverUrl').value,
+        pdfUrl: document.getElementById('editPdfUrl').value,
+        excerpt: document.getElementById('editExcerpt').value,
+        contentHtml: document.getElementById('editContent').value
+      });
     });
     document.getElementById('closeAdminPreview').addEventListener('click', () => {
       const modal = document.getElementById('adminPreviewModal');
@@ -418,57 +709,78 @@
       await loadAllData();
     }
 
-    async function removeArticle(id) {
-      if (!confirm('Delete this article permanently?')) return;
+    async function removeArticle(id, title) {
+      if (!confirm(`Delete "${title}" permanently?`)) return;
       await fetch(`/api/admin/articles?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
       await loadAllData();
     }
 
-    function editArticleIntoForm(art) {
-      document.getElementById('editArticleId').value = art.id;
-      document.getElementById('editTitle').value = art.title;
-      document.getElementById('editSubtitle').value = art.subtitle || '';
-      document.getElementById('editLanguage').value = art.language || 'en';
-      document.getElementById('editCategory').value = art.category || '';
-      document.getElementById('editDate').value = art.publishedAt || '';
-      document.getElementById('editCoverUrl').value = art.coverImageUrl || '';
-      document.getElementById('editExcerpt').value = art.excerpt || '';
-      document.getElementById('editContent').value = art.contentHtml || '';
-      switchTab('articles');
-    }
-
-    function renderArticleRows(tbody, list) {
+    function renderRows(tbody, list, mode) {
       tbody.innerHTML = '';
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5">No articles yet.</td></tr>';
+        const cols = mode === 'all' ? 7 : 6;
+        tbody.innerHTML = `<tr><td colspan="${cols}" style="color:#6D6657;">No items in this view yet.</td></tr>`;
         return;
       }
       list.forEach(art => {
+        const views = viewsMap[art.slug] || 0;
         const tr = document.createElement('tr');
+        const colCell = mode === 'all'
+          ? `<td><span class="admin-badge col">${esc(COLLECTION_LABELS[art.collection] || art.collection)}</span></td>`
+          : '';
+        const midCell = mode === 'viskatlele'
+          ? `<td>${esc(art.issueNumber || '—')}</td>`
+          : `<td>${art.type === 'newsletter' ? 'Newsletter' : 'Article'}</td>`;
         tr.innerHTML = `
-          <td><strong>${art.title}</strong></td>
-          <td>${art.language === 'mr' ? 'Marathi' : 'English'}</td>
-          <td><span class="admin-badge ${art.status}">${art.status}</span></td>
-          <td>${art.publishedAt || ''}</td>
-          <td style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="edit">Edit</button>
+          <td><strong>${esc(art.title)}</strong></td>
+          ${colCell}
+          ${midCell}
+          <td style="white-space:nowrap;">${esc(art.publishedAt || '')}</td>
+          <td><span class="admin-badge ${esc(art.status)}">${esc(art.status)}</span></td>
+          <td><strong>${views}</strong></td>
+          <td style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" class="button button-outline admin-btn-sm" data-act="edit">Edit</button>
+            <button type="button" class="button button-outline admin-btn-sm" data-act="preview">Preview</button>
             ${art.status !== 'published'
-              ? '<button type="button" class="button button-primary" style="padding:4px 10px;font-size:12px;" data-act="publish">Publish</button>'
-              : '<button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="unpublish">Unpublish</button>'}
-            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="archive">Archive</button>
-            <button type="button" class="button button-outline" style="padding:4px 10px;font-size:12px;" data-act="delete">Delete</button>
+              ? '<button type="button" class="button button-primary admin-btn-sm" data-act="publish">Publish</button>'
+              : '<button type="button" class="button button-outline admin-btn-sm" data-act="unpublish">Unpublish</button>'}
+            <button type="button" class="button button-outline admin-btn-sm" data-act="archive">Archive</button>
+            <button type="button" class="button button-outline admin-btn-sm" data-act="delete">Delete</button>
           </td>
         `;
         tr.querySelector('[data-act="edit"]').onclick = () => editArticleIntoForm(art);
+        tr.querySelector('[data-act="preview"]').onclick = () => openPreview(art);
         const pub = tr.querySelector('[data-act="publish"]');
         if (pub) pub.onclick = () => updateArticleStatus(art.id, 'published');
         const unpub = tr.querySelector('[data-act="unpublish"]');
         if (unpub) unpub.onclick = () => updateArticleStatus(art.id, 'draft');
         tr.querySelector('[data-act="archive"]').onclick = () => updateArticleStatus(art.id, 'archived');
-        tr.querySelector('[data-act="delete"]').onclick = () => removeArticle(art.id);
+        tr.querySelector('[data-act="delete"]').onclick = () => removeArticle(art.id, art.title);
         tbody.appendChild(tr);
       });
     }
+
+    function applyAllFilters() {
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const col = document.getElementById('filterCollection').value;
+      const st = document.getElementById('filterStatus').value;
+      const sort = document.getElementById('filterSort').value;
+      let filtered = cachedArticles.filter(a => {
+        if (q && !String(a.title || '').toLowerCase().includes(q)) return false;
+        if (col && a.collection !== col) return false;
+        if (st && a.status !== st) return false;
+        return true;
+      });
+      filtered.sort((a, b) => sort === 'oldest'
+        ? String(a.publishedAt || '').localeCompare(String(b.publishedAt || ''))
+        : String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+      renderRows(document.querySelector('#articlesTable tbody'), filtered, 'all');
+    }
+
+    ['filterSearch', 'filterCollection', 'filterStatus', 'filterSort'].forEach(id => {
+      document.getElementById(id).addEventListener('input', applyAllFilters);
+      document.getElementById(id).addEventListener('change', applyAllFilters);
+    });
 
     document.getElementById('imageUploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -477,31 +789,16 @@
       const status = document.getElementById('imageUploadStatus');
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const res = await fetch('/api/admin/images', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            filename: file.name,
-            mimeType: file.type,
-            altText,
-            dataUrl: reader.result,
-            sizeBytes: file.size
-          })
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          status.textContent = `Uploaded! URL: ${data.image.url}`;
-          fileInput.value = '';
-          document.getElementById('imageAltInput').value = '';
-          await loadAllData();
-        } else {
-          status.textContent = data.error || 'Upload failed.';
-        }
-      };
-      reader.readAsDataURL(file);
+      status.textContent = 'Uploading...';
+      try {
+        const doc = await uploadFile(file, altText);
+        status.textContent = `Uploaded! URL: ${doc.url}`;
+        fileInput.value = '';
+        document.getElementById('imageAltInput').value = '';
+        await loadAllData();
+      } catch (err) {
+        status.textContent = err.message;
+      }
     });
 
     async function loadAllData() {
@@ -511,70 +808,102 @@
         fetch('/api/admin/analytics')
       ]);
 
+      if (anaRes.ok) {
+        const d = await anaRes.json();
+        cachedAnalytics = d.analytics;
+        viewsMap = {};
+        (cachedAnalytics.articles || []).forEach(a => { viewsMap[a.slug] = a.views; });
+
+        document.getElementById('overviewKpis').innerHTML = `
+          <div class="admin-kpi-card"><span>Published Articles</span><strong>${cachedAnalytics.totalPublished}</strong></div>
+          <div class="admin-kpi-card"><span>Draft Articles</span><strong>${cachedAnalytics.totalDrafts}</strong></div>
+          <div class="admin-kpi-card"><span>Newsletter Editions</span><strong>${cachedAnalytics.totalNewsletters}</strong></div>
+          <div class="admin-kpi-card"><span>Total Views</span><strong>${cachedAnalytics.totalViews}</strong></div>
+          <div class="admin-kpi-card"><span>Unique Readers</span><strong>${cachedAnalytics.uniqueVisitors}</strong></div>
+          <div class="admin-kpi-card"><span>Qualified Reads</span><strong>${cachedAnalytics.qualifiedReads}</strong></div>
+          <div class="admin-kpi-card"><span>English Views</span><strong>${cachedAnalytics.englishViews}</strong></div>
+          <div class="admin-kpi-card"><span>Marathi Views</span><strong>${cachedAnalytics.marathiViews}</strong></div>
+        `;
+
+        document.getElementById('analyticsKpis').innerHTML = `
+          <div class="admin-kpi-card"><span>Total Views</span><strong>${cachedAnalytics.totalViews}</strong></div>
+          <div class="admin-kpi-card"><span>Unique Readers</span><strong>${cachedAnalytics.uniqueVisitors}</strong></div>
+          <div class="admin-kpi-card"><span>Qualified Reads</span><strong>${cachedAnalytics.qualifiedReads}</strong></div>
+          <div class="admin-kpi-card"><span>Read-Through Rate</span><strong>${cachedAnalytics.readThroughRate}%</strong></div>
+          <div class="admin-kpi-card"><span>English Views</span><strong>${cachedAnalytics.englishViews}</strong></div>
+          <div class="admin-kpi-card"><span>Marathi Views</span><strong>${cachedAnalytics.marathiViews}</strong></div>
+          <div class="admin-kpi-card"><span>Subscribers</span><strong>${cachedAnalytics.totalSubscribers}</strong></div>
+        `;
+
+        const mvEl = document.getElementById('overviewMostViewed');
+        mvEl.innerHTML = (cachedAnalytics.mostViewed || []).map(x =>
+          `<li><span>${esc(x.title)}</span><strong>${x.views} views</strong></li>`
+        ).join('') || '<li>No views recorded yet.</li>';
+
+        const actEl = document.getElementById('overviewRecentActivity');
+        actEl.innerHTML = (cachedAnalytics.recentActivity || []).map(x =>
+          `<li><span>${esc(x.title)}</span><span class="admin-badge ${esc(x.status)}">${esc(x.status)}</span></li>`
+        ).join('') || '<li>No activity yet.</li>';
+
+        document.querySelector('#collectionAnalyticsTable tbody').innerHTML = (cachedAnalytics.byCollection || []).map(c =>
+          `<tr><td><strong>${esc(c.label)}</strong></td><td>${c.articles}</td><td>${c.views}</td><td>${c.reads}</td></tr>`
+        ).join('');
+
+        document.querySelector('#monthlyTrendsTable tbody').innerHTML = (cachedAnalytics.monthlyTrends || []).length
+          ? cachedAnalytics.monthlyTrends.map(m => `<tr><td>${esc(m.month)}</td><td>${m.views}</td><td>${m.reads}</td></tr>`).join('')
+          : '<tr><td colspan="3" style="color:#6D6657;">No monthly data recorded yet.</td></tr>';
+
+        document.querySelector('#analyticsArticlesTable tbody').innerHTML = (cachedAnalytics.articles || []).length
+          ? cachedAnalytics.articles.map(item => `
+              <tr>
+                <td>${esc(item.title)}</td>
+                <td>${esc(COLLECTION_LABELS[item.collection] || item.collection)}</td>
+                <td>${item.views}</td>
+                <td>${item.uniqueVisitors}</td>
+                <td>${item.reads}</td>
+                <td>${item.readThroughRate}%</td>
+              </tr>`).join('')
+          : '<tr><td colspan="6" style="color:#6D6657;">No data yet.</td></tr>';
+      }
+
       if (artRes.ok) {
         const d = await artRes.json();
         cachedArticles = d.articles || [];
-        renderArticleRows(document.querySelector('#articlesTable tbody'), cachedArticles);
-        renderArticleRows(document.querySelector('#englishArticlesTable tbody'), cachedArticles.filter(a => a.language === 'en'));
-        renderArticleRows(document.querySelector('#marathiArticlesTable tbody'), cachedArticles.filter(a => a.language === 'mr'));
+        applyAllFilters();
+        renderRows(document.querySelector('#englishArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'english_notes'), 'col');
+        renderRows(document.querySelector('#marathiArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'marathi_notes'), 'col');
+        renderRows(document.querySelector('#viskatleleArticlesTable tbody'), cachedArticles.filter(a => a.collection === 'viskatlele_savartana'), 'viskatlele');
       }
 
       if (imgRes.ok) {
         const d = await imgRes.json();
         cachedImages = d.images || [];
         const grid = document.getElementById('adminImageGrid');
-        grid.innerHTML = cachedImages.length ? '' : '<p>No uploaded images yet.</p>';
-        cachedImages.forEach(img => {
+        grid.innerHTML = cachedImages.length ? '' : '<p style="color:#6D6657;">No uploaded images or PDFs yet.</p>';
+        cachedImages.forEach(item => {
+          const isPdf = item.mimeType === 'application/pdf' || /\.pdf$/i.test(item.filename || '');
           const card = document.createElement('div');
           card.className = 'admin-img-card';
           card.innerHTML = `
-            <img src="${img.url}" alt="${img.altText || img.filename}">
-            <strong style="font-size:13px;">${img.filename}</strong>
+            ${isPdf ? `<div class="admin-pdf-chip">PDF<br><span style="font-size:11px;font-weight:400;">${esc(item.filename)}</span></div>` : `<img src="${esc(item.url)}" alt="${esc(item.altText || item.filename)}">`}
+            <strong style="font-size:12.5px;word-break:break-word;">${esc(item.filename)}</strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="button button-outline" style="padding:4px 8px;font-size:11.5px;" data-use-cover>Set Cover</button>
-              <button type="button" class="button button-outline" style="padding:4px 8px;font-size:11.5px;" data-del-img>Remove</button>
+              ${isPdf
+                ? `<button type="button" class="button button-outline admin-btn-sm" data-use-pdf>Use as PDF</button>`
+                : `<button type="button" class="button button-outline admin-btn-sm" data-use-cover>Set Cover</button>`}
+              <button type="button" class="button button-outline admin-btn-sm" data-del-img>Remove</button>
             </div>
           `;
-          card.querySelector('[data-use-cover]').onclick = () => {
-            document.getElementById('editCoverUrl').value = img.url;
-            switchTab('articles');
-          };
+          const uc = card.querySelector('[data-use-cover]');
+          if (uc) uc.onclick = () => { coverInput.value = item.url; syncCoverPreview(); switchTab('editor'); };
+          const up = card.querySelector('[data-use-pdf]');
+          if (up) up.onclick = () => { document.getElementById('editPdfUrl').value = item.url; document.getElementById('pdfUploadStatus').textContent = `Selected: ${item.filename}`; switchTab('editor'); };
           card.querySelector('[data-del-img]').onclick = async () => {
-            await fetch(`/api/admin/images?id=${encodeURIComponent(img.id)}`, { method: 'DELETE' });
+            if (!confirm(`Delete ${item.filename}?`)) return;
+            await fetch(`/api/admin/images?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' });
             await loadAllData();
           };
           grid.appendChild(card);
-        });
-      }
-
-      if (anaRes.ok) {
-        const d = await anaRes.json();
-        const a = d.analytics;
-        const kpiHtml = `
-          <div class="admin-kpi-card"><span>Total Views</span><strong>${a.totalViews}</strong></div>
-          <div class="admin-kpi-card"><span>Unique Visitors</span><strong>${a.uniqueVisitors}</strong></div>
-          <div class="admin-kpi-card"><span>Qualified Reads</span><strong>${a.qualifiedReads}</strong></div>
-          <div class="admin-kpi-card"><span>Read-Through Rate</span><strong>${a.readThroughRate}%</strong></div>
-          <div class="admin-kpi-card"><span>English Views</span><strong>${a.englishViews}</strong></div>
-          <div class="admin-kpi-card"><span>Marathi Views</span><strong>${a.marathiViews}</strong></div>
-          <div class="admin-kpi-card"><span>Subscribers</span><strong>${a.totalSubscribers}</strong></div>
-        `;
-        document.getElementById('overviewKpis').innerHTML = kpiHtml;
-        document.getElementById('analyticsKpis').innerHTML = kpiHtml;
-
-        const tbody = document.querySelector('#analyticsArticlesTable tbody');
-        tbody.innerHTML = a.articles.length ? '' : '<tr><td colspan="6">No data yet.</td></tr>';
-        a.articles.forEach(item => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>${item.title}</td>
-            <td>${item.language === 'mr' ? 'Marathi' : 'English'}</td>
-            <td>${item.views}</td>
-            <td>${item.uniqueVisitors}</td>
-            <td>${item.reads}</td>
-            <td>${item.readThroughRate}%</td>
-          `;
-          tbody.appendChild(tr);
         });
       }
     }

@@ -1,4 +1,4 @@
-const { verifyPassword, setSessionCookie } = require('../_lib/auth');
+const { verifyCredentials, getAdminEmail, setSessionCookie } = require('../_lib/auth');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -11,12 +11,14 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body || '{}'); } catch { body = {}; }
   }
+  const email = body && body.email ? body.email : '';
   const password = body && body.password ? body.password : '';
-  if (!verifyPassword(password)) {
+  if (!verifyCredentials(email, password)) {
     res.statusCode = 401;
-    return res.end(JSON.stringify({ ok: false, error: 'Invalid administrator password.' }));
+    return res.end(JSON.stringify({ ok: false, error: 'Invalid administrator email or password.' }));
   }
-  setSessionCookie(res, 'connectwithprachiti@gmail.com');
+  const adminEmail = getAdminEmail();
+  setSessionCookie(res, adminEmail);
   res.statusCode = 200;
-  return res.end(JSON.stringify({ ok: true, email: 'connectwithprachiti@gmail.com' }));
+  return res.end(JSON.stringify({ ok: true, email: adminEmail }));
 };

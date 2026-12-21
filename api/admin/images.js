@@ -17,9 +17,15 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    if (!body || !body.dataUrl || !String(body.dataUrl).startsWith('data:image/')) {
+    const dataUrl = body && body.dataUrl ? String(body.dataUrl) : '';
+    const isAllowed = /^data:(image\/(png|jpe?g|webp|gif)|application\/pdf);base64,/i.test(dataUrl);
+    if (!isAllowed) {
       res.statusCode = 400;
-      return res.end(JSON.stringify({ ok: false, error: 'Valid image dataUrl is required.' }));
+      return res.end(JSON.stringify({ ok: false, error: 'Upload a valid PNG, JPG, WebP, GIF image or PDF file.' }));
+    }
+    if (dataUrl.length > 12 * 1024 * 1024) {
+      res.statusCode = 413;
+      return res.end(JSON.stringify({ ok: false, error: 'File is too large (max ~8 MB).' }));
     }
     const image = saveImage(body);
     res.statusCode = 201;

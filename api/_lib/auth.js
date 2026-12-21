@@ -7,6 +7,10 @@ function getSecret() {
   return process.env.TAKE2_SESSION_SECRET || 'take2-collective-local-dev-secret-change-in-prod';
 }
 
+function getAdminEmail() {
+  return String(process.env.TAKE2_ADMIN_EMAIL || 'connectwithprachiti@gmail.com').trim().toLowerCase();
+}
+
 function getAdminPassword() {
   return process.env.TAKE2_ADMIN_PASSWORD || 'Take2Admin!2026';
 }
@@ -94,10 +98,19 @@ function verifyPassword(input) {
   return crypto.timingSafeEqual(a, b);
 }
 
+function verifyCredentials(email, password) {
+  const expectedEmail = getAdminEmail();
+  const providedEmail = String(email || '').trim().toLowerCase();
+  if (providedEmail && providedEmail !== expectedEmail) return false;
+  return verifyPassword(password);
+}
+
 module.exports = {
+  getAdminEmail,
   getAdminSession,
   requireAdmin,
   setSessionCookie,
   clearSessionCookie,
-  verifyPassword
+  verifyPassword,
+  verifyCredentials
 };
