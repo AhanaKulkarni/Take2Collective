@@ -15,7 +15,7 @@ function seedArticles() {
       subtitle: 'Effort vs Overwhelm',
       language: 'en',
       category: 'Notes & Perspectives',
-      status: 'published',
+      status: 'draft',
       publishedAt: '2026-12-01',
       url: 'articles/two-kinds-of-exhaustion.html',
       builtin: true,
