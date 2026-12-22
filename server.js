@@ -10,13 +10,10 @@ const routes = {
   '/api/articles/public': require('./api/articles/public'),
   '/api/images': require('./api/images'),
   '/api/admin/login': require('./api/admin/login'),
-  '/api/admin/logout': require('./api/admin/logout'),
-  '/api/admin/session': require('./api/admin/session'),
   '/api/admin/articles': require('./api/admin/articles'),
   '/api/admin/images': require('./api/admin/images'),
   '/api/admin/analytics': require('./api/admin/analytics'),
-  '/api/testimonials/public': require('./api/testimonials/public'),
-  '/api/admin/testimonials': require('./api/admin/testimonials')
+  '/api/testimonials': require('./api/testimonials')
 };
 
 const ROOT = __dirname;

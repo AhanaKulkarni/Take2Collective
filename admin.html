@@ -477,7 +477,7 @@
 
     async function checkSession() {
       try {
-        const res = await fetch('/api/admin/session');
+        const res = await fetch('/api/admin/login');
         if (res.ok) {
           loginView.hidden = true;
           dashView.hidden = false;
@@ -512,7 +512,7 @@
     });
 
     document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
-      await fetch('/api/admin/logout', { method: 'POST' });
+      await fetch('/api/admin/login', { method: 'DELETE' });
       await checkSession();
     });
 
@@ -967,7 +967,7 @@
 
     async function loadTestimonialsAdmin() {
       try {
-        const res = await fetch('/api/admin/testimonials');
+        const res = await fetch('/api/testimonials?admin=1');
         if (!res.ok) return;
         const data = await res.json();
         const list = data.testimonials || [];
@@ -997,7 +997,7 @@
             document.getElementById('testStatusMsg').textContent = '';
           };
           tr.querySelector('[data-t-toggle]').onclick = async () => {
-            await fetch('/api/admin/testimonials', {
+            await fetch('/api/testimonials', {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ id: item.id, status: item.status === 'published' ? 'draft' : 'published' })
@@ -1006,7 +1006,7 @@
           };
           tr.querySelector('[data-t-del]').onclick = async () => {
             if (!confirm('Delete this feedback permanently?')) return;
-            await fetch(`/api/admin/testimonials?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' });
+            await fetch(`/api/testimonials?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' });
             await loadTestimonialsAdmin();
           };
           tbody.appendChild(tr);
@@ -1034,7 +1034,7 @@
         quote: document.getElementById('editTestQuote').value.trim()
       };
       if (!payload.quote) { msg.textContent = 'Feedback text is required.'; return; }
-      const res = await fetch('/api/admin/testimonials', {
+      const res = await fetch('/api/testimonials', {
         method: payload.id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

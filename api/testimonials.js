@@ -1,8 +1,12 @@
-const { requireAdmin } = require('../_lib/auth');
-const { getAllTestimonials, saveTestimonial, deleteTestimonial } = require('../_lib/store');
+const { requireAdmin } = require('./_lib/auth');
+const {
+  getPublishedTestimonials,
+  getAllTestimonials,
+  saveTestimonial,
+  deleteTestimonial
+} = require('./_lib/store');
 
 module.exports = async function handler(req, res) {
-  if (!requireAdmin(req, res)) return;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
 
@@ -13,9 +17,18 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
+      const isAdmin = req.query && (req.query.admin === '1' || req.query.admin === 'true');
+      if (isAdmin) {
+        if (!requireAdmin(req, res)) return;
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ ok: true, testimonials: await getAllTestimonials() }));
+      }
+      const category = req.query && req.query.category ? String(req.query.category).trim() : '';
       res.statusCode = 200;
-      return res.end(JSON.stringify({ ok: true, testimonials: await getAllTestimonials() }));
+      return res.end(JSON.stringify({ ok: true, testimonials: await getPublishedTestimonials(category) }));
     }
+
+    if (!requireAdmin(req, res)) return;
 
     if (req.method === 'POST' || req.method === 'PUT') {
       const isUpdate = Boolean(body && body.id);
@@ -42,6 +55,6 @@ module.exports = async function handler(req, res) {
     return res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
   } catch (err) {
     res.statusCode = 500;
-    return res.end(JSON.stringify({ ok: false, error: 'Unable to save testimonial.' }));
+    return res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to process testimonials.' }));
   }
 };

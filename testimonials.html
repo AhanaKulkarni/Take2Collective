@@ -448,7 +448,7 @@
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-    fetch('/api/testimonials/public')
+    fetch('/api/testimonials')
       .then(r => r.json())
       .then(data => {
         if (!data || !data.ok || !Array.isArray(data.testimonials) || !data.testimonials.length) return;
