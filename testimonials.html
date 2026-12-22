@@ -438,5 +438,42 @@
   </footer>
 
   <script src="script.js?v=5.0"></script>
+  <script>
+  (function () {
+    const SECTION_MAP = {
+      therapy: 'therapy-testimonials',
+      aspirants: 'aspirants-testimonials',
+      workshops: 'workshops-projects-testimonials'
+    };
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    fetch('/api/testimonials/public')
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.ok || !Array.isArray(data.testimonials) || !data.testimonials.length) return;
+        const grouped = { therapy: [], aspirants: [], workshops: [] };
+        data.testimonials.forEach(t => { if (grouped[t.category]) grouped[t.category].push(t); });
+        Object.keys(grouped).forEach(cat => {
+          const items = grouped[cat];
+          if (!items.length) return;
+          const section = document.getElementById(SECTION_MAP[cat]);
+          const wrap = section && section.querySelector('.wrap');
+          if (!wrap) return;
+          const grid = document.createElement('div');
+          grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px;';
+          grid.innerHTML = items.map(t => `
+            <article class="testimonial-slide is-active" style="position:relative;opacity:1;transform:none;pointer-events:auto;background:#F8EFDF;border:1px solid #E8DCC5;border-radius:18px;padding:24px;">
+              <p class="testimonial-quote" style="margin:0 0 14px;">${esc(t.quote)}</p>
+              <div class="testimonial-author-row">
+                <div class="author-context">${esc(t.attribution || '')}${t.subtitle ? `<br><span style="font-size:13px;opacity:0.8;">${esc(t.subtitle)}</span>` : ''}</div>
+              </div>
+            </article>`).join('');
+          wrap.appendChild(grid);
+        });
+      })
+      .catch(() => {});
+  })();
+  </script>
 </body>
 </html>

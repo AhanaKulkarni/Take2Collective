@@ -14,7 +14,9 @@ const routes = {
   '/api/admin/session': require('./api/admin/session'),
   '/api/admin/articles': require('./api/admin/articles'),
   '/api/admin/images': require('./api/admin/images'),
-  '/api/admin/analytics': require('./api/admin/analytics')
+  '/api/admin/analytics': require('./api/admin/analytics'),
+  '/api/testimonials/public': require('./api/testimonials/public'),
+  '/api/admin/testimonials': require('./api/admin/testimonials')
 };
 
 const ROOT = __dirname;

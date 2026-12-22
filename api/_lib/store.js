@@ -836,6 +836,154 @@ async function getAnalyticsSummary() {
   });
 }
 
+// ============================================================================
+// TESTIMONIALS / FEEDBACKS (Therapy, Aspirants, Workshops & Projects)
+// ============================================================================
+const TESTIMONIAL_CATEGORIES = new Set(['therapy', 'aspirants', 'workshops']);
+
+function mapTestimonialFromRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    category: TESTIMONIAL_CATEGORIES.has(row.category) ? row.category : 'therapy',
+    quote: row.quote || '',
+    attribution: row.attribution || '',
+    subtitle: row.subtitle || '',
+    status: row.status === 'draft' ? 'draft' : 'published',
+    sortOrder: Number(row.sort_order || 0),
+    createdAt: row.created_at || '',
+    updatedAt: row.updated_at || ''
+  };
+}
+
+async function getAllTestimonials() {
+  if (getSupabaseConfig()) {
+    const res = await sbFetch('/rest/v1/testimonials?select=*&order=sort_order.asc,created_at.desc');
+    if (!res.ok) throw new Error(`Failed to fetch testimonials (${res.status})`);
+    const rows = await res.json();
+    return (Array.isArray(rows) ? rows : []).map(mapTestimonialFromRow);
+  }
+  const store = readLocalStore();
+  return Array.isArray(store.testimonials) ? store.testimonials : [];
+}
+
+async function getPublishedTestimonials(category) {
+  const cat = TESTIMONIAL_CATEGORIES.has(category) ? category : '';
+  if (getSupabaseConfig()) {
+    const filter = cat ? `&category=eq.${encodeURIComponent(cat)}` : '';
+    const res = await sbFetch(`/rest/v1/testimonials?select=*&status=eq.published${filter}&order=sort_order.asc,created_at.desc`);
+    if (!res.ok) throw new Error(`Failed to fetch public testimonials (${res.status})`);
+    const rows = await res.json();
+    return (Array.isArray(rows) ? rows : []).map(mapTestimonialFromRow);
+  }
+  const store = readLocalStore();
+  const list = (Array.isArray(store.testimonials) ? store.testimonials : []).filter(t => t.status === 'published');
+  return cat ? list.filter(t => t.category === cat) : list;
+}
+
+async function saveTestimonial(payload) {
+  const now = new Date().toISOString();
+  const category = TESTIMONIAL_CATEGORIES.has(payload.category) ? payload.category : 'therapy';
+  const status = payload.status === 'draft' ? 'draft' : 'published';
+  const sortOrder = clampInt(payload.sortOrder, 0, 9999);
+
+  if (getSupabaseConfig()) {
+    if (payload.id) {
+      const existingRes = await sbFetch(`/rest/v1/testimonials?id=eq.${encodeURIComponent(payload.id)}&select=*`);
+      const existingRows = existingRes.ok ? await existingRes.json() : [];
+      if (Array.isArray(existingRows) && existingRows.length) {
+        const existing = existingRows[0];
+        const patch = {
+          category: payload.category && TESTIMONIAL_CATEGORIES.has(payload.category) ? payload.category : existing.category,
+          quote: payload.quote !== undefined ? String(payload.quote).trim() : existing.quote,
+          attribution: payload.attribution !== undefined ? String(payload.attribution).trim() : existing.attribution,
+          subtitle: payload.subtitle !== undefined ? String(payload.subtitle).trim() : existing.subtitle,
+          status: payload.status ? status : existing.status,
+          sort_order: payload.sortOrder !== undefined ? sortOrder : existing.sort_order,
+          updated_at: now
+        };
+        const updRes = await sbFetch(`/rest/v1/testimonials?id=eq.${encodeURIComponent(payload.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify(patch)
+        });
+        if (!updRes.ok) throw new Error(`Failed to update testimonial (${updRes.status})`);
+        const updated = await updRes.json();
+        return mapTestimonialFromRow(updated[0]);
+      }
+    }
+    const id = payload.id || `test_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const row = {
+      id,
+      category,
+      quote: String(payload.quote || '').trim(),
+      attribution: String(payload.attribution || '').trim(),
+      subtitle: String(payload.subtitle || '').trim(),
+      status,
+      sort_order: sortOrder,
+      created_at: now,
+      updated_at: now
+    };
+    const insRes = await sbFetch('/rest/v1/testimonials', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify(row)
+    });
+    if (!insRes.ok) throw new Error(`Failed to create testimonial (${insRes.status})`);
+    const created = await insRes.json();
+    return mapTestimonialFromRow(created[0]);
+  }
+
+  const store = readLocalStore();
+  if (!Array.isArray(store.testimonials)) store.testimonials = [];
+  const id = payload.id || `test_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const idx = store.testimonials.findIndex(t => t.id === id);
+  if (idx >= 0) {
+    const existing = store.testimonials[idx];
+    store.testimonials[idx] = {
+      ...existing,
+      category: payload.category && TESTIMONIAL_CATEGORIES.has(payload.category) ? payload.category : existing.category,
+      quote: payload.quote !== undefined ? String(payload.quote).trim() : existing.quote,
+      attribution: payload.attribution !== undefined ? String(payload.attribution).trim() : existing.attribution,
+      subtitle: payload.subtitle !== undefined ? String(payload.subtitle).trim() : existing.subtitle,
+      status: payload.status ? status : existing.status,
+      sortOrder: payload.sortOrder !== undefined ? sortOrder : existing.sortOrder,
+      updatedAt: now
+    };
+    writeLocalStore(store);
+    return store.testimonials[idx];
+  }
+  const created = {
+    id, category,
+    quote: String(payload.quote || '').trim(),
+    attribution: String(payload.attribution || '').trim(),
+    subtitle: String(payload.subtitle || '').trim(),
+    status, sortOrder, createdAt: now, updatedAt: now
+  };
+  store.testimonials.unshift(created);
+  writeLocalStore(store);
+  return created;
+}
+
+async function deleteTestimonial(id) {
+  if (getSupabaseConfig()) {
+    const res = await sbFetch(`/rest/v1/testimonials?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { Prefer: 'return=representation' }
+    });
+    if (!res.ok) return false;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length > 0;
+  }
+  const store = readLocalStore();
+  if (!Array.isArray(store.testimonials)) return false;
+  const idx = store.testimonials.findIndex(t => t.id === id);
+  if (idx < 0) return false;
+  store.testimonials.splice(idx, 1);
+  writeLocalStore(store);
+  return true;
+}
+
 module.exports = {
   COLLECTIONS,
   addSubscriber,
@@ -850,5 +998,9 @@ module.exports = {
   getImages,
   getImageById,
   deleteImage,
-  getAnalyticsSummary
+  getAnalyticsSummary,
+  getAllTestimonials,
+  getPublishedTestimonials,
+  saveTestimonial,
+  deleteTestimonial
 };

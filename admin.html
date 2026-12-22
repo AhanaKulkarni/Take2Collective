@@ -115,6 +115,7 @@
         <button type="button" class="admin-nav-btn" data-tab="articles">All Articles &amp; Newsletters</button>
         <button type="button" class="admin-nav-btn" data-tab="editor">+ Create / Edit Article</button>
         <button type="button" class="admin-nav-btn" data-tab="images">Media Library (Images &amp; PDFs)</button>
+        <button type="button" class="admin-nav-btn" data-tab="testimonials">Feedbacks / Testimonials</button>
         <button type="button" class="admin-nav-btn" data-tab="analytics">Analytics</button>
       </aside>
 
@@ -348,6 +349,61 @@
             </form>
           </div>
           <div class="admin-img-grid" id="adminImageGrid"></div>
+        </section>
+
+        <!-- Feedbacks / Testimonials -->
+        <section id="tab-testimonials" class="admin-tab-panel" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h2 style="font-family: var(--serif-display); color: var(--forest-green); margin: 0;">Feedbacks &amp; Testimonials</h2>
+            <button type="button" class="button button-outline admin-btn-sm" id="clearTestimonialBtn">Clear Form</button>
+          </div>
+          <div class="admin-card">
+            <form id="testimonialForm">
+              <input type="hidden" id="editTestId">
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="editTestCategory">Show on Page / Section *</label>
+                  <select id="editTestCategory">
+                    <option value="therapy">Therapy</option>
+                    <option value="aspirants">Aspirants</option>
+                    <option value="workshops">Workshops &amp; Projects</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="editTestStatus">Status</label>
+                  <select id="editTestStatus">
+                    <option value="published">Published (Visible publicly)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="editTestAttribution">Attribution (e.g. 24F, Mumbai)</label>
+                  <input type="text" id="editTestAttribution" placeholder="e.g. 25M | IIT Graduate | Mumbai">
+                </div>
+                <div class="admin-field">
+                  <label for="editTestSubtitle">Workshop / Context Subtitle (optional)</label>
+                  <input type="text" id="editTestSubtitle" placeholder="e.g. Brain Health X Mental Health Workshop">
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="editTestQuote">Feedback Text *</label>
+                <textarea id="editTestQuote" rows="4" required placeholder="Paste the exact client feedback here..."></textarea>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="submit" class="button button-primary">Save Feedback</button>
+              </div>
+              <p id="testStatusMsg" style="font-size:13.5px;margin:10px 0 0;font-weight:600;"></p>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h3 style="margin-top:0;font-family:var(--serif-display);color:var(--forest-green);">Added Feedbacks</h3>
+            <div style="overflow-x:auto;">
+              <table class="admin-table" id="testimonialsAdminTable">
+                <thead><tr><th>Section</th><th>Feedback</th><th>Attribution</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <!-- Analytics -->
@@ -906,7 +962,95 @@
           grid.appendChild(card);
         });
       }
+      await loadTestimonialsAdmin();
     }
+
+    async function loadTestimonialsAdmin() {
+      try {
+        const res = await fetch('/api/admin/testimonials');
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = data.testimonials || [];
+        const tbody = document.querySelector('#testimonialsAdminTable tbody');
+        const LABELS = { therapy: 'Therapy', aspirants: 'Aspirants', workshops: 'Workshops & Projects' };
+        tbody.innerHTML = list.length ? '' : '<tr><td colspan="5" style="color:#6D6657;">No custom feedbacks added yet.</td></tr>';
+        list.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="admin-badge col">${esc(LABELS[item.category] || item.category)}</span></td>
+            <td style="max-width:340px;">${esc(item.quote)}</td>
+            <td>${esc(item.attribution || '—')}${item.subtitle ? `<br><span style="font-size:12px;color:#6D6657;">${esc(item.subtitle)}</span>` : ''}</td>
+            <td><span class="admin-badge ${esc(item.status)}">${esc(item.status)}</span></td>
+            <td style="display:flex;flex-wrap:wrap;gap:5px;">
+              <button type="button" class="button button-outline admin-btn-sm" data-t-edit>Edit</button>
+              <button type="button" class="button button-outline admin-btn-sm" data-t-toggle>${item.status === 'published' ? 'Hide' : 'Publish'}</button>
+              <button type="button" class="button button-outline admin-btn-sm" data-t-del>Delete</button>
+            </td>
+          `;
+          tr.querySelector('[data-t-edit]').onclick = () => {
+            document.getElementById('editTestId').value = item.id;
+            document.getElementById('editTestCategory').value = item.category;
+            document.getElementById('editTestStatus').value = item.status;
+            document.getElementById('editTestAttribution').value = item.attribution || '';
+            document.getElementById('editTestSubtitle').value = item.subtitle || '';
+            document.getElementById('editTestQuote').value = item.quote || '';
+            document.getElementById('testStatusMsg').textContent = '';
+          };
+          tr.querySelector('[data-t-toggle]').onclick = async () => {
+            await fetch('/api/admin/testimonials', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: item.id, status: item.status === 'published' ? 'draft' : 'published' })
+            });
+            await loadTestimonialsAdmin();
+          };
+          tr.querySelector('[data-t-del]').onclick = async () => {
+            if (!confirm('Delete this feedback permanently?')) return;
+            await fetch(`/api/admin/testimonials?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' });
+            await loadTestimonialsAdmin();
+          };
+          tbody.appendChild(tr);
+        });
+      } catch {}
+    }
+
+    document.getElementById('clearTestimonialBtn').addEventListener('click', () => {
+      document.getElementById('editTestId').value = '';
+      document.getElementById('editTestAttribution').value = '';
+      document.getElementById('editTestSubtitle').value = '';
+      document.getElementById('editTestQuote').value = '';
+      document.getElementById('testStatusMsg').textContent = '';
+    });
+
+    document.getElementById('testimonialForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('testStatusMsg');
+      const payload = {
+        id: document.getElementById('editTestId').value || undefined,
+        category: document.getElementById('editTestCategory').value,
+        status: document.getElementById('editTestStatus').value,
+        attribution: document.getElementById('editTestAttribution').value.trim(),
+        subtitle: document.getElementById('editTestSubtitle').value.trim(),
+        quote: document.getElementById('editTestQuote').value.trim()
+      };
+      if (!payload.quote) { msg.textContent = 'Feedback text is required.'; return; }
+      const res = await fetch('/api/admin/testimonials', {
+        method: payload.id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        msg.textContent = 'Saved! Visible on Testimonials page when published.';
+        document.getElementById('editTestId').value = '';
+        document.getElementById('editTestAttribution').value = '';
+        document.getElementById('editTestSubtitle').value = '';
+        document.getElementById('editTestQuote').value = '';
+        await loadTestimonialsAdmin();
+      } else {
+        msg.textContent = data.error || 'Error saving feedback.';
+      }
+    });
 
     checkSession();
   })();
