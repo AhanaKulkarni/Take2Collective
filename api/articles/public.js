@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
     return res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
   }
   const slug = req.query && req.query.slug ? String(req.query.slug).trim() : '';
-  const articles = getPublishedArticles();
+  const articles = await getPublishedArticles();
   if (slug) {
     const found = articles.find(a => a.slug === slug);
     if (!found) {

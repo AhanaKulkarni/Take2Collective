@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     res.statusCode = 400;
     return res.end('Missing image id');
   }
-  const img = getImageById(id);
+  const img = await getImageById(id);
   if (!img || !img.dataUrl) {
     res.statusCode = 404;
     return res.end('Image not found');

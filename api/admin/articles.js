@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'GET') {
     res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, articles: getAllArticles() }));
+    return res.end(JSON.stringify({ ok: true, articles: await getAllArticles() }));
   }
 
   if (req.method === 'POST' || req.method === 'PUT') {
@@ -22,14 +22,14 @@ module.exports = async function handler(req, res) {
       res.statusCode = 400;
       return res.end(JSON.stringify({ ok: false, error: 'Article title is required.' }));
     }
-    const article = saveArticle(body);
+    const article = await saveArticle(body);
     res.statusCode = req.method === 'POST' && !isUpdate ? 201 : 200;
     return res.end(JSON.stringify({ ok: true, article }));
   }
 
   if (req.method === 'DELETE') {
     const id = (req.query && req.query.id) || (body && body.id);
-    if (!id || !deleteArticle(id)) {
+    if (!id || !(await deleteArticle(id))) {
       res.statusCode = 404;
       return res.end(JSON.stringify({ ok: false, error: 'Article not found.' }));
     }

@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'GET') {
     res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, images: getImages() }));
+    return res.end(JSON.stringify({ ok: true, images: await getImages() }));
   }
 
   if (req.method === 'POST') {
@@ -27,14 +27,14 @@ module.exports = async function handler(req, res) {
       res.statusCode = 413;
       return res.end(JSON.stringify({ ok: false, error: 'File is too large (max ~8 MB).' }));
     }
-    const image = saveImage(body);
+    const image = await saveImage(body);
     res.statusCode = 201;
     return res.end(JSON.stringify({ ok: true, image }));
   }
 
   if (req.method === 'DELETE') {
     const id = (req.query && req.query.id) || (body && body.id);
-    if (!id || !deleteImage(id)) {
+    if (!id || !(await deleteImage(id))) {
       res.statusCode = 404;
       return res.end(JSON.stringify({ ok: false, error: 'Image not found.' }));
     }

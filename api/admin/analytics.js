@@ -10,5 +10,5 @@ module.exports = async function handler(req, res) {
     return res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
   }
   res.statusCode = 200;
-  return res.end(JSON.stringify({ ok: true, analytics: getAnalyticsSummary() }));
+  return res.end(JSON.stringify({ ok: true, analytics: await getAnalyticsSummary() }));
 };
