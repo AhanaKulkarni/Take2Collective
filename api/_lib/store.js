@@ -57,6 +57,12 @@ async function sbFetch(pathname, options = {}) {
   return res;
 }
 
+async function sbError(label, res) {
+  let detail = '';
+  try { detail = (await res.text()).slice(0, 300); } catch {}
+  return new Error(`${label} (${res.status}): ${detail}`);
+}
+
 function mapArticleFromRow(row) {
   if (!row) return null;
   const col = COLLECTIONS[row.collection] ? row.collection : 'english_notes_perspectives';
@@ -311,7 +317,7 @@ async function addSubscriber({ name, email, edition, source }) {
 async function getAllArticles() {
   if (getSupabaseConfig()) {
     const res = await sbFetch('/rest/v1/articles?select=*&order=published_at.desc,created_at.desc');
-    if (!res.ok) throw new Error(`Failed to fetch articles (${res.status})`);
+    if (!res.ok) throw await sbError('Failed to fetch articles', res);
     const rows = await res.json();
     return (Array.isArray(rows) ? rows : []).map(mapArticleFromRow);
   }
@@ -321,7 +327,7 @@ async function getAllArticles() {
 async function getPublishedArticles() {
   if (getSupabaseConfig()) {
     const res = await sbFetch('/rest/v1/articles?select=*&status=eq.published&order=published_at.desc,created_at.desc');
-    if (!res.ok) throw new Error(`Failed to fetch published articles (${res.status})`);
+    if (!res.ok) throw await sbError('Failed to fetch published articles', res);
     const rows = await res.json();
     return (Array.isArray(rows) ? rows : []).map(mapArticleFromRow);
   }
@@ -874,7 +880,7 @@ async function getPublishedTestimonials(category) {
   if (getSupabaseConfig()) {
     const filter = cat ? `&category=eq.${encodeURIComponent(cat)}` : '';
     const res = await sbFetch(`/rest/v1/testimonials?select=*&status=eq.published${filter}&order=sort_order.asc,created_at.desc`);
-    if (!res.ok) throw new Error(`Failed to fetch public testimonials (${res.status})`);
+    if (!res.ok) throw await sbError('Failed to fetch public testimonials', res);
     const rows = await res.json();
     return (Array.isArray(rows) ? rows : []).map(mapTestimonialFromRow);
   }
