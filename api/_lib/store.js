@@ -38,11 +38,13 @@ function getSupabaseConfig() {
 }
 
 function supabaseHeaders(key, extra = {}) {
-  return {
-    apikey: key,
-    Authorization: `Bearer ${key}`,
-    ...extra
-  };
+  const headers = { apikey: key, ...extra };
+  // Legacy Supabase JWT keys (service_role) require Authorization: Bearer <jwt>.
+  // New opaque sb_secret_... / sb_publishable_... keys must NOT be sent as Bearer JWTs.
+  if (key && key.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
 }
 
 async function sbFetch(pathname, options = {}) {
